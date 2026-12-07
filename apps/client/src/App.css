@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "driver.js/dist/driver.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Inter Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-dash-accent: var(--dash-accent);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-skeleton: var(--skeleton);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-butter: #fceba8;
+  --color-butter-tag: #f9d85a;
+  --color-butter-ink: #5a4300;
+  --color-lavender: #e7e1fd;
+  --color-lavender-tag: #cbc1fb;
+  --color-lavender-ink: #3d3199;
+  --color-lime: #ecefb9;
+  --color-lime-tag: #d5dc6e;
+  --color-lime-ink: #465010;
+  --color-pink: #f8d6f1;
+  --color-pink-tag: #efb2e3;
+  --color-pink-ink: #83206f;
+  --color-sky: #ddf0fc;
+  --color-sky-tag: #aedcf8;
+  --color-sky-ink: #0b5d8c;
+  --color-peach: #ffe0cf;
+  --color-peach-tag: #ffc2a0;
+  --color-peach-ink: #94330e;
+  --color-success: #e2f4e8;
+  --color-success-ink: #17703d;
+  --color-danger: #fce3e3;
+  --color-danger-ink: #b42318;
+  --color-line-dashed: #d8d0c8;
+  --shadow-card: 0 1px 2px rgb(29 36 51 / 0.04), 0 10px 30px -14px rgb(29 36 51 / 0.14);
+  --shadow-pop: 0 24px 60px -20px rgb(29 36 51 / 0.25);
+  --shadow-cta: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 6px 16px -6px rgb(14 154 224 / 0.55);
+
+  /* Micro animations: a slow bob for mascots, and bars that grow in from the left. */
+  --animate-float: float 3.2s ease-in-out infinite;
+  --animate-bar-grow: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(-3deg); }
+  }
+  @keyframes bar-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/*
+  openReach "Warm Paper" palette (docs/design/DESIGN.md): warm paper background, white cards,
+  ink-navy text, a sky-blue primary and pastel tiles. Light only.
+ */
+:root {
+  --radius: 0.75rem;
+  --background: #faf7f4;
+  --foreground: #1d2433;
+  --card: #ffffff;
+  --card-foreground: #1d2433;
+  --popover: #ffffff;
+  --popover-foreground: #1d2433;
+  --primary: #0e93d8;
+  --primary-foreground: #ffffff;
+  --secondary: #f2eeea;
+  --secondary-foreground: #1d2433;
+  --muted: #f2eeea;
+  --muted-foreground: #6f6a66;
+  --skeleton: #ece6e0;
+  --accent: #ddf0fc;
+  --accent-foreground: #0b5d8c;
+  --destructive: #c4321f;
+  --border: #ece6e0;
+  --input: #dcd6d0;
+  --ring: #0e93d8;
+  --chart-1: #0e93d8;
+  --chart-2: #6a58e8;
+  --chart-3: #b7800a;
+  --chart-4: #c23ea5;
+  --chart-5: #e2571c;
+  --dash-accent: var(--chart-1);
+  --sidebar: #f4f0ec;
+  --sidebar-foreground: #1d2433;
+  --sidebar-primary: #0e93d8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9e4df;
+  --sidebar-accent-foreground: #1d2433;
+  --sidebar-border: #ebe5df;
+  --sidebar-ring: #0e93d8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  /* Tailwind 4 resets buttons to the default arrow; everything clickable gets the hand cursor. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="switch"],
+  select,
+  summary,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgb(29 36 51 / 14%); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(29 36 51 / 24%); background-clip: padding-box; }
+
+  /* Respect the OS "reduce motion" setting: every animation and transition becomes instant. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* driver.js tour, restyled to the palette */
+.driver-popover.openreach-tour {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.4);
+  box-shadow: var(--shadow-pop);
+}
+.driver-popover.openreach-tour .driver-popover-title { font-size: 1.05rem; font-weight: 600; }
+.driver-popover.openreach-tour .driver-popover-description { color: var(--muted-foreground); line-height: 1.5; }
+.driver-popover.openreach-tour .driver-popover-footer button {
+  background: var(--secondary); color: var(--secondary-foreground); text-shadow: none; border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.35rem 0.8rem;
+}
+.driver-popover.openreach-tour .driver-popover-footer .driver-popover-next-btn { background: linear-gradient(#38b1ee, #0e9ae0); color: var(--primary-foreground); border-color: transparent; }
+.driver-popover.openreach-tour .driver-popover-arrow { border-color: var(--popover); border-top-color: transparent; border-left-color: transparent; }
+
+/* The primary call to action: a sky gradient with a soft glow. */
+@utility bg-cta {
+  background-image: linear-gradient(180deg, #38b1ee 0%, #0e9ae0 100%);
+  box-shadow: var(--shadow-cta);
+}
+
+.route-fallback { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; max-width: 72rem; margin: 0 auto; }
+
+/* "Waking up our server" notice (free Render instance cold start). */
+.server-notice { position: fixed; left: 50%; bottom: 1.25rem; z-index: 90; transform: translateX(-50%); display: flex; gap: 0.75rem; align-items: flex-start; width: min(26rem, calc(100vw - 2rem)); padding: 1rem 1.1rem; border-radius: 1.25rem; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-pop); }
+.server-notice-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: 0.1rem; color: var(--primary); }
+.server-notice-icon-ready { color: var(--color-success-ink); }
+.server-notice-icon-spin { animation: spin 1s linear infinite; }
+.server-notice-title { font-size: 0.9rem; font-weight: 600; }
+.server-notice-text { margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.5; color: var(--muted-foreground); }
+.server-notice-track { margin-top: 0.6rem; height: 0.35rem; overflow: hidden; border-radius: 999px; background: var(--muted); }
+.server-notice-bar { height: 100%; width: 40%; border-radius: 999px; background: linear-gradient(90deg, #7cc9f3, #0e93d8); animation: server-notice-slide 1.4s ease-in-out infinite; }
+@keyframes server-notice-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
