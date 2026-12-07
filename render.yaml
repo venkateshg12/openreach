@@ -13,6 +13,19 @@ services:
     buildCommand: corepack enable && NODE_ENV=development pnpm install --frozen-lockfile && pnpm --filter @repo/types build
     startCommand: pnpm --filter server start
     healthCheckPath: /health
+    # Redeploy only when a push changes something the API uses. Client, docs and data changes are skipped.
+    buildFilter:
+      paths:
+        - apps/server/**
+        - packages/types/**
+        - packages/typescript-config/**
+        - package.json
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+        - .npmrc
+      ignoredPaths:
+        - "**/*.test.ts"
+        - "**/.env.example"
     envVars:
       - key: NODE_VERSION
         value: "22"
