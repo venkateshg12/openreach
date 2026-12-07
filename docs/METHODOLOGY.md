@@ -1,6 +1,6 @@
 # openReach: Methodology
 
-openReach is a cold-email tool for reaching founders of Indian startups. It is modelled on Mapped's flow: add your background, find people, review and send, track. Live app: `<hosted link>` · Code: `<GitHub link>`.
+openReach is a cold-email tool for reaching founders of Indian startups. It is modelled on Mapped's flow: add your background, find people, review and send, track. Live app: [openreach-tau.vercel.app](https://openreach-tau.vercel.app/) · Code: [github.com/venkateshg12/openreach](https://github.com/venkateshg12/openreach).
 
 > Every number below comes from the shipped database, a test in the repo, a measurement from 6–7 Dec 2026, or a source read on 6 Dec 2026, and I link where each one lives. Nothing was emailed to a real founder: the server rewrites every recipient to the signed-in user's own address.
 
@@ -244,7 +244,7 @@ So a few thousand users drafting a few thousand emails a month would cost tens o
 - **The real moat is the "why", not the "who".** Contact data is a commodity at $15–40 per 1,000. A trustworthy reason to write is not. I'd invest in better facts (school and employer histories from Wikidata, talks, company engineering blogs) before more names.
 - **Learn the weights from replies.** The scorer is hand-weighted today. Once replies are tracked, a simple logistic model per signal type (does a shared employer beat a shared school?) would tune it on real outcomes, and the evidence-based design keeps it explainable.
 - **Warm intros over cold.** The same data finds second-degree paths, such as "your senior from IIT Bombay works at this startup". An intro request to that person converts far better than a cold email.
-- **Engineering it to scale.** The pieces that grow are already behind one interface each (ranking signals, model providers, mail channels), and the API is stateless. Next: run the queue workers as their own service; move the topic match to pgvector and score candidates in batches; refresh startup facts with scheduled jobs; and replace the per-IP rate limits with per-user ones behind the proxy. The Render config now puts the API in the database's region, which should cut each query from about 220 ms to a few milliseconds once deployed.
+- **Engineering it to scale.** The pieces that grow are already behind one interface each (ranking signals, model providers, mail channels), and the API is stateless. Next: run the queue workers as their own service; move the topic match to pgvector and score candidates in batches; refresh startup facts with scheduled jobs; and replace the per-IP rate limits with per-user ones behind the proxy. The API already runs in the database's region (Ohio), so a query no longer crosses the world.
 - **Protect the founders' inbox.** One email plus one follow-up per founder per sender, and a shared opt-out across all users. A tool that spams founders burns the channel for every user.
 - **For Proofr:** Proofr helps startups hire from its community. The same pipeline runs in the other direction: a startup posts a role, community members are structured profiles, the matcher explains why each candidate fits with evidence on both sides, and the introduction the startup receives can only state what the candidate's profile proves. That keeps community-sourced intros trustworthy as volume grows.
 
@@ -269,5 +269,3 @@ I compared openReach with the tools that write to founders and hiring managers f
 - **Fresh triggers (next).** Backdoor starts from news ("raised last week", "hiring now"). openReach's `hiring` and funding facts are curated by hand at one point in time; a daily job that checks each company's careers page and its press page for changes would make "why now" a fact rather than a guess.
 
 **Where openReach is different on purpose:** every claim in an email traces back to a fact with a source; addresses are labelled by how sure we are instead of all being called "verified"; and in this build every email goes to the user's own inbox.
-
-Time spent: `<fill in>` hours.
