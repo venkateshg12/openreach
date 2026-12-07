@@ -5,7 +5,6 @@ import type { LoginInSchema, RegisterSchema, ResetPasswordSchema } from "@repo/t
 
 export const register = async (data: RegisterSchema): Promise<SuccessResponse<RegisterResponse>> => {
     const response = await API.post<SuccessResponse<RegisterResponse>>("/auth/register", data);
-    console.log(response);
     return response.data;
 }
 

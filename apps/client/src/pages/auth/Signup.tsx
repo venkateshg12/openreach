@@ -41,14 +41,10 @@ const Signup = () => {
                 name, email, password, confirmPassword
             }, {
             onSuccess: (response) => {
-                console.log(response);
-                
-                console.log(response.data.title);
-                
                 setPopup({
                     isOpen: true,
-                    type: "info",
-                    title: response?.data?.title || "Registration Successfull",
+                    type: "success",
+                    title: response?.data?.title || "Account created",
                     description: response?.data?.message || "Check your email, and your spam folder too."
                 })
             },
@@ -110,7 +106,14 @@ const Signup = () => {
                 type={popup.type}
                 title={popup.title}
                 description={popup.description}
-                onClose={() => setPopup((prev) => ({ ...prev, isOpen: false }))}
+                // After signing up there's nothing left to do here until the email link is opened, so closing
+                // the message (or 8 seconds) leads to the main page. An error stays on the form.
+                actionLabel={popup.type === "success" ? "Go to home page" : "Close"}
+                autoCloseDuration={popup.type === "success" ? 8000 : undefined}
+                onClose={() => {
+                    setPopup((prev) => ({ ...prev, isOpen: false }));
+                    if (popup.type === "success") navigate("/", { replace: true });
+                }}
                 onAction={popup.onAction}
             />
         </div>
