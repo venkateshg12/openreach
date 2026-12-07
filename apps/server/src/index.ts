@@ -14,6 +14,7 @@ import {
     QUEUE_DASHBOARD_USER,
 } from "./constants/env";
 import { ok } from "./utils/api/apiEnvelope";
+import { redactTokens } from "./utils/auth/verificationToken";
 import { notFound } from "./middleware/notFound";
 import { errorHandler } from "./middleware/errorHandler";
 import { db, pool } from "./config/db";
@@ -109,7 +110,7 @@ async function main() {
     app.use(cors({ origin: corsOrigin, credentials: true }));
 
     app.use(express.json());
-    app.use(morgan(NODE_ENV === "production" ? "combined" : "dev"));
+    app.use(morgan(NODE_ENV === "production" ? "combined" : "dev", { stream: { write: (line) => process.stdout.write(redactTokens(line)) } }));
     app.use(cookieParser());
     app.use(visitorIdMiddleware);
     app.use(globalLimiter);

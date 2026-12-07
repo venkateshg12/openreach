@@ -22,7 +22,7 @@ const dummyPasswordHash = hashValue(crypto.randomBytes(32).toString("hex"));
 const REFRESH_REUSE_GRACE_MS = 30 * 1000;
 
 const GENERIC_RESEND_MESSAGE =
-    "If that account exists and is not yet verified, a new verification link has been sent.";
+    "If that account exists and is not yet verified, a new verification link has been sent. Can't find it? Check your Spam folder.";
 
 
 const issueEmailVerificationLink = async (user: Pick<Models.public_User, "id" | "email" | "verified">) => {
@@ -144,7 +144,7 @@ export const loginUser = async ({ email, password, userAgent }: LoginInSchema) =
 
     if (!user.verified) {
         await issueEmailVerificationLink(user);
-        appAssert(false, UNAUTHORIZED, "you are not verified , please look into the email");
+        appAssert(false, UNAUTHORIZED, "Your email isn't verified yet. We've sent you a new link. Can't find it? Check your Spam folder.");
     }
 
     const { accessToken, refreshToken } = await createSessionAndTokens(user, userAgent);
@@ -269,7 +269,7 @@ export const resendVeficationEmail = resendVerificationEmail;
 
 
 export const sendResetPasswordEmail = async (email: string) => {
-    const genericMessage = "If an account with that email exists, a password reset link has been sent.";
+    const genericMessage = "If an account with that email exists, a password reset link has been sent. Can't find it? Check your Spam folder.";
 
     const user = await orm.User
         .where({ email })

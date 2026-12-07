@@ -331,7 +331,7 @@ All configuration is read from environment variables. The full list, with commen
 | `NVIDIA_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` | | — | Model providers. Any provider without a key is skipped. |
 | `LOCAL_BASE_URL` / `LOCAL_MODEL` | | — | Optional local Ollama model (add `local` to `LLM_ORDER`) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GMAIL_REDIRECT_URI` | | — | "Connect Gmail" and "Sign in with Google" |
-| `GMAIL_SENDER_REFRESH_TOKEN` / `GMAIL_SENDER_EMAIL` | | — | The app's Gmail sender for verification and reset emails. Without it, links are printed to the API log. |
+| `GMAIL_SENDER_REFRESH_TOKEN` / `GMAIL_SENDER_EMAIL` | | — | The app's Gmail sender for verification and reset emails. Without it, links are printed to the API log (not in production). |
 | `EMBEDDINGS_ENABLED` | | `true` | MiniLM topic matching |
 | `COOKIE_PATH_PREFIX` | | empty | Set to `/api` when the client proxies `/api/*` (hosted) |
 

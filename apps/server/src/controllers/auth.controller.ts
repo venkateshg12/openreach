@@ -22,7 +22,7 @@ export const registerHandler = catchError(async (req, res) => {
     const { user } = await createAccount(request);
 
     // return response
-    return res.status(CREATED).json(ok({ title: "Account created successfully", message: "We've sent an account activation link to your email address. Please check your inbox to activate your account." }))
+    return res.status(CREATED).json(ok({ title: "Account created successfully", message: "We've sent an activation link to your email. Can't find it? Check your Spam folder. The link expires in 10 minutes." }))
 });
 
 export const loginHandler = catchError(async (req, res) => {

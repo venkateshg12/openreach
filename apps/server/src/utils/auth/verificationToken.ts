@@ -17,3 +17,6 @@ export const createVerificationToken = () => {
 
 export const hashVerificationToken = (token: string) =>
     crypto.createHash("sha256").update(token).digest("hex");
+
+/** Hides link tokens (64 hex characters) in a log line: they appear in request URLs and in the Referer. */
+export const redactTokens = (line: string) => line.replace(/[0-9a-f]{64}/gi, "[token]");
