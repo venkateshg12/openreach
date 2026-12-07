@@ -1,0 +1,88 @@
+# Render Blueprint for the openReach API (API + BullMQ worker in one free web service).
+# The client is on Vercel and proxies /api/* here (apps/client/vercel.json), so cookies stay first-party.
+# Secrets are marked sync: false — Render asks for them when the Blueprint is applied; none live in git.
+services:
+  - type: web
+    name: openreach-api
+    runtime: node
+    plan: free
+    # Same AWS region as the Neon database (us-east-2, Ohio): each query is ~1 ms instead of ~220 ms from
+    # Singapore. A page makes several queries but only one browser round trip, so this is much faster overall.
+    region: ohio
+    # NODE_ENV=development for the install only: the build needs devDependencies (tsc); the API still runs as production.
+    buildCommand: corepack enable && NODE_ENV=development pnpm install --frozen-lockfile && pnpm --filter @repo/types build
+    startCommand: pnpm --filter server start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: RUN_WORKER_IN_API
+        value: "true"
+      - key: COOKIE_PATH_PREFIX
+        value: /api
+      - key: CORS_ORIGIN
+        sync: false # https://<your-app>.vercel.app
+      - key: CLIENT_URL
+        sync: false # https://<your-app>.vercel.app
+      - key: DATABASE_URL
+        sync: false # Neon pooled connection string, ?sslmode=verify-full
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_USERNAME
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_TLS
+        value: "false" # Redis Cloud's free plan has no TLS; set "true" for a provider that requires it
+      - key: CACHE_ENABLED
+        value: "true" # a second Redis database; set "false" to run with only the queue
+      - key: CACHE_REDIS_HOST
+        sync: false
+      - key: CACHE_REDIS_PORT
+        sync: false
+      - key: CACHE_REDIS_USERNAME
+        sync: false
+      - key: CACHE_REDIS_PASSWORD
+        sync: false
+      - key: CACHE_REDIS_TLS
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false # 64 hex chars: openssl rand -hex 32
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_REDIRECT_URI
+        sync: false # https://<your-app>.vercel.app/api/gmail/callback
+      - key: GMAIL_SENDER_EMAIL
+        sync: false # the app's own Gmail, used for verification emails and as the test-send fallback
+      - key: GMAIL_SENDER_REFRESH_TOKEN
+        sync: false
+      - key: SEND_MODE
+        value: self_only
+      - key: DAILY_SEND_CAP
+        value: "25"
+      - key: LLM_ORDER
+        value: groq,nvidia,openrouter
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_MODEL
+        value: nvidia/nemotron-3-ultra-550b-a55b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: nvidia/nemotron-3-ultra-550b-a55b:free
+      - key: EMBEDDINGS_ENABLED
+        value: "true" # set "false" if the 512 MB instance runs out of memory

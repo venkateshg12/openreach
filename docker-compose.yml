@@ -1,0 +1,54 @@
+# Host ports differ from the user's other projects so every project can run at once.
+# Redis 6386 (queue), Redis 6387 (cache). Postgres is on Neon; the local one (5436) is commented out below.
+services:
+  redis:
+    image: redis:latest
+    container_name: openreach-redis
+    ports:
+      - "6386:6379"
+    volumes:
+      - redis_data:/data
+    # BullMQ loses jobs if Redis evicts keys, so this instance never evicts.
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Response cache. A separate instance because the one above must stay `noeviction`, while a cache
+  # has to evict to stay bounded. No persistence: an empty cache after a restart is correct.
+  redis-cache:
+    image: redis:7
+    container_name: openreach-redis-cache
+    ports:
+      - "6387:6379"
+    command: redis-server --save "" --appendonly no --maxmemory 128mb --maxmemory-policy volatile-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Postgres now runs on Neon (DATABASE_URL in apps/server/.env).
+  # Uncomment to go back to a local database on :5436.
+  # postgres:
+  #   image: postgres:16
+  #   container_name: openreach-postgres
+  #   ports:
+  #     - "5436:5432"
+  #   environment:
+  #     POSTGRES_USER: openreach
+  #     POSTGRES_PASSWORD: openreach
+  #     POSTGRES_DB: openreach
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U openreach -d openreach"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 5
+
+volumes:
+  redis_data:
+  # postgres_data:
