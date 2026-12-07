@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# Environment files: secrets live here or in the hosting dashboards, never in git
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Turborepo and Vercel
+.turbo/
+.vercel/
+
+# Testing
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Keys and certificates
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+
+# Model downloads (Transformers.js cache)
+.cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docs: only the public write-ups are pushed; working notes, screenshots and the demo CV stay local
+/docs/*
+!/docs/METHODOLOGY.md
+!/docs/DATA_SOURCING.md
+!/docs/EMAIL_FINDING.md
+
+# Claude Code and private working notes (CLAUDE.md itself is tracked)
+/.claude/
+/tracker.md
+/memory.md
+/require.md
+/answer.md
+
+# Local design references
+/design-preferences/
+/inspiration/
+
+# Office lock files
+~$*
