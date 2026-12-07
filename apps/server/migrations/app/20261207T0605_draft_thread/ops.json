@@ -1,0 +1,182 @@
+[
+  {
+    "id": "column.public.Draft.gmailThreadId",
+    "label": "Add column \"gmailThreadId\" to \"Draft\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "gmailThreadId",
+        "table": "Draft"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"gmailThreadId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "gmailThreadId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"gmailThreadId\" on \"Draft\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"gmailThreadId\"",
+        "sql": "ALTER TABLE \"public\".\"Draft\" ADD COLUMN \"gmailThreadId\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"gmailThreadId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "gmailThreadId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"gmailThreadId\" on \"Draft\""
+        }
+      },
+      {
+        "description": "verify column \"gmailThreadId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "gmailThreadId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Draft.rfcMessageId",
+    "label": "Add column \"rfcMessageId\" to \"Draft\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "rfcMessageId",
+        "table": "Draft"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"rfcMessageId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "rfcMessageId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"rfcMessageId\" on \"Draft\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"rfcMessageId\"",
+        "sql": "ALTER TABLE \"public\".\"Draft\" ADD COLUMN \"rfcMessageId\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"rfcMessageId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "rfcMessageId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"rfcMessageId\" on \"Draft\""
+        }
+      },
+      {
+        "description": "verify column \"rfcMessageId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "rfcMessageId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Draft.sentFrom",
+    "label": "Add column \"sentFrom\" to \"Draft\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "sentFrom",
+        "table": "Draft"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"sentFrom\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "sentFrom"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"sentFrom\" on \"Draft\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"sentFrom\"",
+        "sql": "ALTER TABLE \"public\".\"Draft\" ADD COLUMN \"sentFrom\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"sentFrom\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "sentFrom"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"sentFrom\" on \"Draft\""
+        }
+      },
+      {
+        "description": "verify column \"sentFrom\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Draft",
+          "sentFrom",
+          "text"
+        ]
+      }
+    ]
+  }
+]
