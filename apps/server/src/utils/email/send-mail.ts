@@ -9,23 +9,26 @@ export interface MailOptions {
 
 /*
   Account emails (verification, password reset). They go out from the app's own Gmail sender
-  (GMAIL_SENDER_REFRESH_TOKEN + GMAIL_SENDER_EMAIL). If that isn't configured, or a send fails,
-  the email is printed to the API log instead, so the link is never lost in development.
+  (GMAIL_SENDER_REFRESH_TOKEN + GMAIL_SENDER_EMAIL). Without it, or when a send fails, the
+  email is printed to the API log so the link isn't lost. A failed send also returns its error, so the
+  queue retries it.
  */
-export const sendMail = async (options: MailOptions) => {
+export const sendMail = async (options: MailOptions): Promise<{ data: { id: string } | null; error: Error | null }> => {
+    let failure: Error | null = null;
     if (appSenderConfigured()) {
         try {
             const { messageId } = await sendAsApp({ to: options.to, subject: options.subject, text: options.text, html: options.html, fromName: "openReach" });
             return { data: { id: messageId }, error: null };
         } catch (error) {
-            console.error("[gmail] account email failed, printing it to the log instead:", (error as Error).message);
+            failure = error as Error;
+            console.error("[gmail] account email failed, printing it to the log:", failure.message);
         }
     }
 
-    console.log("--- DEVELOPMENT MAIL SEND ---");
+    console.log("--- ACCOUNT EMAIL (not sent) ---");
     console.log(`To: ${options.to}`);
     console.log(`Subject: ${options.subject}`);
     console.log(`Body: ${options.text}`);
     console.log("------------------------------");
-    return { data: null, error: null };
+    return { data: null, error: failure };
 };

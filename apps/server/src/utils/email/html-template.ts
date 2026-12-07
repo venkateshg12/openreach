@@ -1,198 +1,58 @@
-import { CORS_ORIGIN } from "../../constants/env";
+/*
+  Account emails, in openReach's Warm Paper colours. Email clients ignore stylesheets, so every style is
+  inline and the layout is a table. Both emails share one layout; only the words and the link differ.
+ */
+interface AccountEmail {
+    title: string;
+    intro: string;
+    button: string;
+    link: string;
+    ignore: string;
+}
 
-export const passwordResetTemplate = (resetLink: string) => (
-    `<!DOCTYPE html>
-    <html>
-    <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Password Reset</title>
-    </head>
-    <body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,sans-serif;">
-    
-    <table width="100%" cellpadding="0" cellspacing="0">
-    <tr>
-    <td align="center" style="padding:40px 20px;">
-                        
-    <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.08);">
-    
-    <!-- Header -->
-    <tr>
-    <td style="background:#111827;padding:30px;text-align:center;">
-    <h1 style="margin:0;color:#ffffff;">
-    openReach
-    </h1>
-    </td>
-    </tr>
-    
-    <!-- Content -->
-    <tr>
-    <td style="padding:40px;">
-    
-    <h2 style="margin-top:0;color:#111827;">
-    Reset Your Password
-    </h2>
-    
-    <p style="color:#4b5563;font-size:16px;line-height:1.6;">
-    We received a request to reset your password.
-    Click the button below to choose a new password.
-    </p>
-    
-    <div style="text-align:center;margin:35px 0;">
-    <a
-    href="${resetLink}"
-    style="
-    background:#2563eb;
-    color:#ffffff;
-    text-decoration:none;
-    padding:14px 28px;
-    border-radius:8px;
-    display:inline-block;
-    font-weight:bold;
-    "
-    >
-    Reset Password
-    </a>
-    </div>
-    
-    <p style="color:#6b7280;font-size:14px;">
-    This link will expire in 10 minutes.
-    </p>
-    
-    <p style="color:#6b7280;font-size:14px;">
-    If you did not request a password reset,
-    you can safely ignore this email.
-    </p>
-    
-    <hr style="border:none;border-top:1px solid #e5e7eb;margin:30px 0;" />
-    
-    <p style="font-size:13px;color:#9ca3af;word-break:break-all;">
-    If the button doesn't work, copy and paste this link into your browser:
-    <br /><br />
-    ${resetLink}
-    </p>
-    
-    </td>
-    </tr>
-    
-    <!-- Footer -->
-    <tr>
-    <td style="background:#f9fafb;padding:20px;text-align:center;">
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-    © ${new Date().getFullYear()} openReach.
-    All rights reserved.
-    </p>
-    </td>
-    </tr>
-    
-    </table>
-    
-    </td>
-    </tr>
-    </table>
-    
-    </body>
-    </html>
-    `
-);
-
-export const emailVerificationTemplate = (verificationLink: string) => (
-    `<!DOCTYPE html>
-    <html>
-    <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    </head>
-    
-    <body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,sans-serif;">
-    
-    <table width="100%" cellpadding="0" cellspacing="0">
-    <tr>
-    <td align="center" style="padding:40px 20px;">
-    
-    <table width="600" cellpadding="0" cellspacing="0"
-    style="
-    background:#ffffff;
-    border-radius:12px;
-    overflow:hidden;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-    ">
-    
-    <!-- Header -->
-    <tr>
-    <td style="background:#111827;padding:30px;text-align:center;">
-    <h1 style="margin:0;color:#ffffff;">
-    openReach
-    </h1>
-    </td>
-    </tr>
-    
-    <!-- Content -->
-    <tr>
-    <td style="padding:40px;">
-    
-    <h2 style="margin-top:0;color:#111827;">
-    Verify Your Email Address
-    </h2>
-    
-    <p style="color:#4b5563;font-size:16px;line-height:1.6;">
-    Thank you for creating your account.
-    Please verify your email address to activate your account and start shopping.
-    </p>
-    
-    <div style="text-align:center;margin:35px 0;">
-    <a
-    href="${verificationLink}"
-    style="
-    background:#16a34a;
-    color:#ffffff;
-    text-decoration:none;
-    padding:14px 28px;
-    border-radius:8px;
-    display:inline-block;
-    font-weight:bold;
-    "
-    >
-    Verify Email
-    </a>
-    </div>
-    
-    <p style="color:#6b7280;font-size:14px;">
-    This verification link will expire in 10 minutes.
-    </p>
-    
-    <p style="color:#6b7280;font-size:14px;">
-    If you didn't create this account, you can safely ignore this email.
-    </p>
-    
-    <hr style="border:none;border-top:1px solid #e5e7eb;margin:30px 0;" />
-    
-    <p style="font-size:13px;color:#9ca3af;word-break:break-all;">
-    If the button doesn't work, copy and paste the following link into your browser:
-    <br /><br />
-    ${verificationLink}
-    </p>
-    
-    </td>
-    </tr>
-
-    <!-- Footer -->
-    <tr>
-    <td style="background:#f9fafb;padding:20px;text-align:center;">
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-    © ${new Date().getFullYear()} openReach.
-    All rights reserved.
-    </p>
-</td>
-</tr>
-
-</table>
-
+const accountEmail = ({ title, intro, button, link, ignore }: AccountEmail) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title}</title>
+</head>
+<body style="margin:0;padding:0;background:#faf7f4;font-family:Arial,Helvetica,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center" style="padding:40px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #ece6e0;border-radius:20px;">
+<tr>
+<td style="padding:36px 32px;">
+<p style="margin:0 0 28px;color:#1d2433;font-size:20px;font-weight:bold;">openReach</p>
+<h1 style="margin:0 0 12px;color:#1d2433;font-size:24px;line-height:1.3;">${title}</h1>
+<p style="margin:0 0 28px;color:#6f6a66;font-size:16px;line-height:1.6;">${intro}</p>
+<a href="${link}" style="display:inline-block;background:#1d2433;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:bold;">${button}</a>
+<p style="margin:28px 0 0;color:#6f6a66;font-size:14px;line-height:1.6;">This link works once and expires in 10 minutes. ${ignore}</p>
+<p style="margin:24px 0 0;padding-top:20px;border-top:1px solid #ece6e0;color:#6f6a66;font-size:13px;line-height:1.6;word-break:break-all;">If the button doesn't work, open this link:<br /><a href="${link}" style="color:#0b6fa4;">${link}</a></p>
 </td>
 </tr>
 </table>
-
+</td>
+</tr>
+</table>
 </body>
-</html>
-`
-);
+</html>`;
+
+export const emailVerificationTemplate = (link: string) =>
+    accountEmail({
+        title: "Activate your account",
+        intro: "Thanks for signing up. Confirm your email address, then upload your CV to see which founders you have the most in common with.",
+        button: "Activate account",
+        link,
+        ignore: "If you didn't create this account, you can ignore this email.",
+    });
+
+export const passwordResetTemplate = (link: string) =>
+    accountEmail({
+        title: "Reset your password",
+        intro: "We received a request to reset your openReach password. Use the button below to choose a new one.",
+        button: "Choose a new password",
+        link,
+        ignore: "If you didn't ask for this, you can ignore this email and your password stays the same.",
+    });
