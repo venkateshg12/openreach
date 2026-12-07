@@ -1,0 +1,334 @@
+// use prisma-8
+
+enum AuthProvider {
+    @@type("pg/text@1")
+
+    local
+    google
+}
+
+enum Role {
+    @@type("pg/text@1")
+
+    user
+    admin
+}
+
+enum VerificationLinkType {
+    @@type("pg/text@1")
+
+    email_verification
+    password_reset
+}
+
+model User {
+    id Uuid @id @onCreate(uuid())
+    email String @unique
+    passwordHash String?
+    name String?
+    googleId String? @unique
+    authProvider AuthProvider @default(local)
+    avatar String?
+    role Role @default(user)
+    verified Boolean @default(false)
+    createdAt TimestamptzString @default(now())
+    updatedAt TimestamptzString @default(now())
+}
+
+model Session {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid
+    userAgent String?
+    createdAt TimestamptzString @default(now())
+    expiresAt TimestamptzString @default(sql`(CURRENT_TIMESTAMP + '30 days'::interval)`)
+    refreshJti String
+    prevRefreshJti String?
+    rotatedAt TimestamptzString?
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId])
+    @@index([expiresAt])
+}
+
+model VerificationLink {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid
+    type VerificationLinkType
+    token String @unique
+    createdAt TimestamptzString @default(now())
+    expiresAt TimestamptzString
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId])
+    @@index([expiresAt])
+}
+
+// ---- Model calls: one ledger row per request, answers cached ----
+
+// Every request sent to a model provider, even at $0 (C1). A cache hit sends nothing and writes no row.
+model CallLedger {
+    id Uuid @id @onCreate(uuid())
+    provider String
+    modelId String
+    purpose String
+    // ok | unparseable | rate_limited | server_error | client_error | network_error
+    outcome String
+    // UTC calendar day, for daily quotas
+    day String
+    promptTokens Int?
+    completionTokens Int?
+    latencyMs Int
+    // List-price estimate only, labelled as such in reports; free tiers cost nothing.
+    estUsd Float?
+    createdAt TimestamptzString @default(now())
+
+    @@index([provider, day])
+}
+
+// Answers keyed by (provider, model, prompt id and version, messages hash, temperature, sample index).
+model ModelCache {
+    key String @id
+    provider String
+    modelId String
+    responseText String
+    promptTokens Int?
+    completionTokens Int?
+    // "length": cut off at maxTokens
+    finishReason String?
+    createdAt TimestamptzString @default(now())
+}
+
+// ---- Phase 01: model registry (lineage of every trained model) ----
+// ---- openReach: the user's background ----
+
+// One per user. Lists are Json arrays (Prisma 8 has no list columns); their shapes are the zod
+// schemas in @repo/types (profile.ts). Everything here was confirmed or edited by the user.
+model Profile {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid @unique
+    fullName String
+    headline String?
+    location String?
+    // [{ institution, degree, field, startYear, endYear }]
+    education Json
+    // [{ company, title, startYear, endYear, description }]
+    experience Json
+    skills Json
+    interests Json
+    targetRoles Json
+    preferredSectors Json
+    preferredCities Json
+    // any | early | growth
+    stagePreference String @default("any")
+    // free text: what the user wants from a conversation
+    lookingFor String?
+    // cv | manual
+    source String @default("manual")
+    cvText String?
+    // all-MiniLM-L6-v2 sentence embedding of interests + target roles (384 floats), null until computed
+    embedding Json?
+    createdAt TimestamptzString @default(now())
+    updatedAt TimestamptzString @default(now())
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---- openReach: the hand-built database of Indian startups and their founders ----
+
+model Startup {
+    id Uuid @id @onCreate(uuid())
+    slug String @unique
+    name String
+    website String
+    domain String
+    sector String
+    tags Json
+    // pre-seed | seed | series-a | series-b | series-c | growth | public
+    stage String
+    city String
+    foundedYear Int?
+    teamSize String?
+    fundingNote String?
+    description String
+    techTags Json
+    hiring Boolean @default(false)
+    careersUrl String?
+    ycBatch String?
+    // why it made the list, and its 0-100 "would I work there" score (docs/DATA_SOURCING.md)
+    whyListed String
+    wantScore Int
+    // every fact has a public source
+    sourceUrls Json
+    embedding Json?
+    createdAt TimestamptzString @default(now())
+
+    founders Founder[]
+
+    @@index([sector])
+}
+
+model Founder {
+    id Uuid @id @onCreate(uuid())
+    slug String @unique
+    startupId Uuid
+    name String
+    // CEO | CTO | COO | CPO | Co-founder ...
+    role String
+    location String?
+    bio String?
+    // [{ institution, degree, field, startYear, endYear }]
+    education Json
+    // [{ company, title, startYear, endYear }]
+    experience Json
+    // [{ kind: "github" | "x" | "website" | "linkedin", url }]
+    links Json
+    sourceUrls Json
+    createdAt TimestamptzString @default(now())
+
+    startup Startup @relation(fields: [startupId], references: [id], onDelete: Cascade)
+    emails FounderEmail[]
+
+    @@index([startupId])
+}
+
+// A candidate address and what verification said about it. Never sent to (SEND_MODE=self_only).
+model FounderEmail {
+    id Uuid @id @onCreate(uuid())
+    founderId Uuid
+    address String
+    // public_page | site_format | pattern
+    method String
+    // pattern rank or source strength, 0..1
+    confidence Float
+    // unchecked | valid | catch_all | invalid | unknown | no_mx
+    status String @default("unchecked")
+    mxHost String?
+    detail String?
+    evidenceUrl String?
+    checkedAt TimestamptzString?
+    createdAt TimestamptzString @default(now())
+
+    founder Founder @relation(fields: [founderId], references: [id], onDelete: Cascade)
+
+    @@unique([founderId, address])
+}
+
+// ---- openReach: matching, drafts, sending, tracking ----
+
+model Match {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid
+    founderId Uuid
+    score Float
+    rank Int
+    // the strongest signal's short label, e.g. "IIT Madras"
+    connection String
+    // [{ type, label, weight, evidence: { user, person } }]
+    signals Json
+    computedAt TimestamptzString @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+    founder Founder @relation(fields: [founderId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, founderId])
+    @@index([userId, rank])
+}
+
+model Draft {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid
+    founderId Uuid
+    // initial | follow_up
+    kind String @default("initial")
+    // generating | draft | scheduled | sending | sent | failed
+    status String @default("generating")
+    subject String @default("")
+    body String @default("")
+    // the facts the model was allowed to use, and what the grounding check found
+    groundingFacts Json
+    checkReport Json
+    // e.g. "local:qwen2.5:3b", "groq:llama-3.1-8b-instant", "template"
+    modelUsed String @default("")
+    // the founder's address it would go to; sentTo is where it really went (the user's own inbox)
+    intendedTo String?
+    sentTo String?
+    gmailMessageId String?
+    // so a follow-up replies in the same Gmail thread: Gmail's thread id, the RFC 2822 Message-ID we
+    // set, and the mailbox it went from (a thread id only works in the mailbox that owns it)
+    gmailThreadId String?
+    rfcMessageId String?
+    sentFrom String?
+    scheduledAt TimestamptzString?
+    sentAt TimestamptzString?
+    error String?
+    createdAt TimestamptzString @default(now())
+    updatedAt TimestamptzString @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+    founder Founder @relation(fields: [founderId], references: [id], onDelete: Cascade)
+    attachments DraftAttachment[]
+
+    @@index([userId, status])
+}
+
+// A file attached to a draft: fewer than 10 per draft, each under 1 MB (ATTACHMENT_LIMITS in
+// @repo/types). The bytes are kept base64-encoded, since they are small and go out as base64 in the
+// email anyway. Deleted with the draft.
+model DraftAttachment {
+    id Uuid @id @onCreate(uuid())
+    draftId Uuid
+    filename String
+    mimeType String
+    size Int
+    dataBase64 String
+    createdAt TimestamptzString @default(now())
+
+    draft Draft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+    @@index([draftId])
+}
+
+model PipelineCard {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid
+    founderId Uuid
+    // contacted | replied | meeting_set | completed | closed
+    stage String @default("contacted")
+    nextStep String?
+    dueAt TimestamptzString?
+    meetingAt TimestamptzString?
+    notes String?
+    // [{ at, stage, note }]
+    history Json
+    lastContactAt TimestamptzString?
+    createdAt TimestamptzString @default(now())
+    updatedAt TimestamptzString @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+    founder Founder @relation(fields: [founderId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, founderId])
+    @@index([userId, stage])
+}
+
+// The wording every new draft starts from. {{slots}} are filled from matched facts only.
+model Template {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid @unique
+    subject String
+    body String
+    updatedAt TimestamptzString @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// The user's own Gmail, connected with the gmail.send scope only. The refresh token is AES-256-GCM
+// encrypted with TOKEN_ENCRYPTION_KEY and never leaves the server.
+model GmailAccount {
+    id Uuid @id @onCreate(uuid())
+    userId Uuid @unique
+    email String
+    refreshTokenEnc String
+    connectedAt TimestamptzString @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
