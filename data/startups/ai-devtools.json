@@ -1,0 +1,2836 @@
+[
+  {
+    "slug": "sarvam-ai",
+    "name": "Sarvam AI",
+    "website": "https://www.sarvam.ai",
+    "domain": "sarvam.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "llm",
+      "foundation-models",
+      "indic-languages",
+      "speech"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2023,
+    "teamSize": null,
+    "fundingNote": "~$41M seed + Series A led by Lightspeed with Peak XV and Khosla Ventures (Dec 2023); $234M Series B at ~$1.5B valuation with HCLTech as lead strategic investor (Jun 2026, per Wikipedia)",
+    "description": "Builds full-stack generative AI for Indian languages: open-weight LLMs (Sarvam-30B, Sarvam-105B), speech recognition and text-to-speech models, document vision models and developer APIs.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.sarvam.ai/careers",
+    "ycBatch": null,
+    "whyListed": "India's leading sovereign-LLM lab; 14 open engineering roles (API platform, data infrastructure, telephony, frontend, MLOps) in Bengaluru and Delhi.",
+    "wantScore": 94,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Sarvam_AI",
+      "https://www.sarvam.ai/about-us",
+      "https://www.sarvam.ai/careers",
+      "https://techcrunch.com/2023/12/06/indias-sarvam-ai-raises-41-million-from-lightspeed-khosla-peak-xv"
+    ],
+    "founders": [
+      {
+        "slug": "pratyush-kumar-sarvam-ai",
+        "name": "Pratyush Kumar",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Sarvam AI; previously co-founded AI4Bharat and One Fourth Labs and taught at IIT Madras.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": "B.Tech",
+            "field": "Electrical and Electronics Engineering",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "ETH Zurich",
+            "degree": "PhD",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "IBM Research",
+            "title": "Researcher",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Microsoft Research",
+            "title": "Researcher",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "IIT Madras",
+            "title": "Adjunct Faculty",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "AI4Bharat",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "One Fourth Labs",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10",
+          "https://www.digit.in/news/general/who-is-pratyush-kumar-how-sarvam-ai-is-outpacing-google-gemini-and-chatgpt-in-india-under-his-leadership.html"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vivek-raghavan-sarvam-ai",
+        "name": "Vivek Raghavan",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Sarvam AI who spent nearly 12 years volunteering on Aadhaar's biometric systems at UIDAI.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Carnegie Mellon University",
+            "degree": "PhD",
+            "field": "Electrical and Computer Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Magma Design Automation",
+            "title": "Vice President",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "UIDAI (Aadhaar)",
+            "title": "Volunteer, biometric systems",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "EkStep Foundation",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Khosla Labs",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10",
+          "https://www.sarvam.ai/about-us"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "gnani-ai",
+    "name": "Gnani.ai",
+    "website": "https://www.gnani.ai",
+    "domain": "gnani.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "voice-ai",
+      "speech-recognition",
+      "conversational-ai",
+      "indic-languages"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2016,
+    "teamSize": null,
+    "fundingNote": "$4M Series A led by Info Edge Ventures, with Samsung Ventures as existing investor (Jul 2024); selected under the IndiaAI Mission (2025) to build an indigenous foundation model",
+    "description": "Builds voice-first conversational AI for enterprise contact centres, with its own speech-to-text, text-to-speech and language models for Indian languages.",
+    "techTags": [
+      "pipecat",
+      "livekit",
+      "rest-api"
+    ],
+    "hiring": null,
+    "careersUrl": "https://www.gnani.ai/careers",
+    "ycBatch": null,
+    "whyListed": "Deep-tech voice AI company training its own Indic speech and language models; one of the IndiaAI Mission foundation-model picks.",
+    "wantScore": 78,
+    "sourceUrls": [
+      "https://www.gnani.ai/about-us",
+      "https://www.gnani.ai/careers",
+      "https://www.outlookbusiness.com/start-up/policy/gnaniai-secures-4-million-in-series-a-funding-to-fuel-growth-and-expansion",
+      "https://inc42.com/buzz/indiaai-mission-soket-ai-gnani-ai-gan-ai-to-develop-indigenous-ai-models/"
+    ],
+    "founders": [
+      {
+        "slug": "ganesh-gopalan-gnani-ai",
+        "name": "Ganesh Gopalan",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Gnani.ai, previously in leadership roles at IBM and Texas Instruments.",
+        "education": [],
+        "experience": [
+          {
+            "company": "IBM",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Texas Instruments",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://pulse2.com/gnani-ai-profile-ganesh-gopalan-interview/",
+          "https://www.gnani.ai/about-us"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "ananth-nagaraj-gnani-ai",
+        "name": "Ananth Nagaraj",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Gnani.ai; built 4G software at Texas Instruments, where he met his co-founder.",
+        "education": [
+          {
+            "institution": "Visvesvaraya Technological University",
+            "degree": "B.E.",
+            "field": "Electronics and Communication Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Kyocera Wireless",
+            "title": null,
+            "startYear": 2008,
+            "endYear": null
+          },
+          {
+            "company": "Aricent Group",
+            "title": "Signal Processing Engineer",
+            "startYear": 2010,
+            "endYear": 2012
+          },
+          {
+            "company": "Texas Instruments India",
+            "title": null,
+            "startYear": 2012,
+            "endYear": null
+          },
+          {
+            "company": "300 Feet Eco Solutions",
+            "title": "Co-founder",
+            "startYear": 2012,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2020/01/techie-tuesday-ananth-nagaraj-gnani-speech-recognition",
+          "https://www.gnani.ai/about-us"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "bharath-shankar-gnani-ai",
+        "name": "Bharath Shankar",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder and Chief Product & Engineering Officer at Gnani.ai.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.gnani.ai/about-us"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "simplismart",
+    "name": "Simplismart",
+    "website": "https://www.simplismart.ai",
+    "domain": "simplismart.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "inference",
+      "mlops",
+      "llm-infra"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2022,
+    "teamSize": "51-200",
+    "fundingNote": "$7M Series A led by Accel with Shastra VC and Titan Capital (Oct 2024); $14M Series B led by Dallas Venture Capital with Nvidia, Accel, Shastra VC and Micromax at ~$100M valuation (Oct 2026)",
+    "description": "MLOps and inference platform for fine-tuning, deploying and monitoring generative AI models at scale, with its own optimised inference engine that runs on-prem or in any cloud.",
+    "techTags": [
+      "cuda",
+      "vllm",
+      "tensorrt",
+      "triton"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Low-level LLM inference infrastructure (custom CUDA kernels) backed by Nvidia and Accel; 58-person Bengaluru team.",
+    "wantScore": 88,
+    "sourceUrls": [
+      "https://techcrunch.com/?p=3181625",
+      "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel",
+      "https://www.simplismart.ai/careers"
+    ],
+    "founders": [
+      {
+        "slug": "amritanshu-jain-simplismart",
+        "name": "Amritanshu Jain",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Simplismart and a former Oracle engineer.",
+        "education": [
+          {
+            "institution": "BITS Pilani",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Oracle",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://techcrunch.com/?p=3181625",
+          "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "devansh-ghatak-simplismart",
+        "name": "Devansh Ghatak",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Simplismart and a former Google engineer.",
+        "education": [
+          {
+            "institution": "BITS Pilani",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Google",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://techcrunch.com/?p=3181625"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "scalekit",
+    "name": "Scalekit",
+    "website": "https://www.scalekit.com",
+    "domain": "scalekit.com",
+    "sector": "Developer Tools",
+    "tags": [
+      "auth",
+      "ai-agents",
+      "mcp",
+      "sso"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2023,
+    "teamSize": null,
+    "fundingNote": "$5.5M seed co-led by Together Fund and Z47 (Sep 2025)",
+    "description": "Authentication stack for AI agents and B2B apps: agent identity, drop-in OAuth 2.1 for MCP servers, plus SSO, 2FA and magic links.",
+    "techTags": [
+      "oauth",
+      "mcp"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Auth infrastructure for the AI-agent era, built by the team behind Freshworks' auth platform.",
+    "wantScore": 82,
+    "sourceUrls": [
+      "https://inc42.com/buzz/scalekit-nets-5-5-mn-to-bolster-its-authentication-stack-for-ai-apps",
+      "https://www.z47.com/news/scalekit-raises-5-5m-to-launch-authentication-stack-for-ai-agents",
+      "https://scalekit.com/about"
+    ],
+    "founders": [
+      {
+        "slug": "satya-devarakonda-scalekit",
+        "name": "Satya Devarakonda",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Scalekit; previously held leadership roles at Freshworks (Chief of Staff, Corp Dev, BU lead).",
+        "education": [],
+        "experience": [
+          {
+            "company": "Freshworks",
+            "title": "Chief of Staff / Corporate Development / BU lead",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://scalekit.com/about",
+          "https://inc42.com/buzz/scalekit-nets-5-5-mn-to-bolster-its-authentication-stack-for-ai-apps"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "ravi-madabhushi-scalekit",
+        "name": "Ravi Madabhushi",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Scalekit; previously in product management leadership at Freshworks.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Freshworks",
+            "title": "Product management leadership",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://scalekit.com/about"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "devtron",
+    "name": "Devtron",
+    "website": "https://devtron.ai",
+    "domain": "devtron.ai",
+    "sector": "Developer Tools",
+    "tags": [
+      "kubernetes",
+      "devops",
+      "open-source",
+      "ci-cd"
+    ],
+    "stage": "series-a",
+    "city": "Delhi NCR",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$12M Series A led by Insight Partners with Leo Capital (Oct 2022)",
+    "description": "Open-source software delivery platform for Kubernetes, built on tools like Argo, that bundles CI/CD, deployments and operations.",
+    "techTags": [
+      "kubernetes",
+      "argo"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Gurugram-based open-source Kubernetes platform backed by Insight Partners.",
+    "wantScore": 70,
+    "sourceUrls": [
+      "https://yourstory.com/2022/10/gurugram-startup-devtron-devops-platform-funding-insight-partners-kubernetes",
+      "https://devtron.ai/blog/devtron-series-a-funding-12m/"
+    ],
+    "founders": [
+      {
+        "slug": "prashant-ghildiyal-devtron",
+        "name": "Prashant Ghildiyal",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of Devtron.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/10/gurugram-startup-devtron-devops-platform-funding-insight-partners-kubernetes"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "nishant-kumar-devtron",
+        "name": "Nishant Kumar",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of Devtron.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/10/gurugram-startup-devtron-devops-platform-funding-insight-partners-kubernetes"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "rajesh-razdan-devtron",
+        "name": "Rajesh Razdan",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of Devtron.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/10/gurugram-startup-devtron-devops-platform-funding-insight-partners-kubernetes"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "qpiai",
+    "name": "QpiAI",
+    "website": "https://www.qpiai.tech",
+    "domain": "qpiai.tech",
+    "sector": "Deeptech",
+    "tags": [
+      "quantum-computing",
+      "ai",
+      "hardware"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$6.5M pre-Series A led by YourNest and SVCL (2024); $32M Series A co-led by Avataar Ventures and India's National Quantum Mission at ~$162M post-money (Jul 2025)",
+    "description": "Builds full-stack quantum computers (QpiAI-Indus) and AI + quantum software for enterprises.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "India's government-backed quantum computing company; rare hardware + AI deep-tech team in Bengaluru.",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://techcrunch.com/2025/07/16/india-eyes-global-quantum-computer-push-and-qpiai-is-its-chosen-vehicle",
+      "https://www.qpiai.tech/about",
+      "https://en.wikipedia.org/wiki/Nagendra_Nagaraja"
+    ],
+    "founders": [
+      {
+        "slug": "nagendra-nagaraja-qpiai",
+        "name": "Nagendra Nagaraja",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder, CEO and chairman of QpiAI; previously co-founded AI chip startup AlphaICs and held technical leadership roles at Qualcomm, ST-Ericsson and Nvidia.",
+        "education": [
+          {
+            "institution": "Bangalore University",
+            "degree": "Bachelor's",
+            "field": "Electronics and Communication Engineering",
+            "startYear": null,
+            "endYear": 2000
+          },
+          {
+            "institution": "Illinois Institute of Technology",
+            "degree": "Master's",
+            "field": "Electronics and Computer Engineering",
+            "startYear": null,
+            "endYear": 2008
+          },
+          {
+            "institution": "IIM Bangalore",
+            "degree": "Management programme",
+            "field": "Entrepreneurship",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Coventry University",
+            "degree": "PhD",
+            "field": "Wireless, Machine Learning and AI",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Lucent Microelectronics",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Qualcomm",
+            "title": "Technical leadership",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "ST-Ericsson",
+            "title": "Technical leadership",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Nvidia",
+            "title": "Technical leadership",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "AlphaICs",
+            "title": "Co-founder",
+            "startYear": 2016,
+            "endYear": null
+          },
+          {
+            "company": "QpiAI",
+            "title": "Founder & CEO",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Nagendra_Nagaraja",
+          "https://nasscomdesignengineeringsummit.sched.com/speaker/dr_nagendra_nagaraja.2a0ki2p2",
+          "https://www.qpiai.tech/about"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "neysa",
+    "name": "Neysa",
+    "website": "https://neysa.ai",
+    "domain": "neysa.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "gpu-cloud",
+      "ai-infrastructure"
+    ],
+    "stage": "growth",
+    "city": "Mumbai",
+    "foundedYear": 2023,
+    "teamSize": null,
+    "fundingNote": "$20M seed led by Matrix Partners India, Nexus and NTTVC (2024); $30M Series A co-led by NTTVC, Z47 and Nexus (Oct 2024); up to $1.2B ($600M equity + $600M debt) led by Blackstone at ~$1.4B enterprise value (Feb 2026)",
+    "description": "AI acceleration cloud: GPU infrastructure and a platform for enterprises and government to train, fine-tune and deploy AI models within India.",
+    "techTags": [
+      "gpu"
+    ],
+    "hiring": null,
+    "careersUrl": "https://neysa.ai/careers/",
+    "ycBatch": null,
+    "whyListed": "India's largest independent GPU-cloud build-out, run by the founder of Netmagic.",
+    "wantScore": 66,
+    "sourceUrls": [
+      "https://neysa.ai/about-us/",
+      "https://techcrunch.com/2024/10/21/indias-neysa-bags-30m-to-compete-with-global-ai-hyperscalers",
+      "https://www.blackstone.com/news/press/blackstone-leads-funding-of-over-1-billion-to-neysa-to-work-towards-building-indias-leading-ai-infrastructure-platform/"
+    ],
+    "founders": [
+      {
+        "slug": "sharad-sanghi-neysa",
+        "name": "Sharad Sanghi",
+        "role": "CEO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CEO of Neysa; founded data-centre company Netmagic in 1998 and ran it through its sale to NTT Communications.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": "Bachelor's",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Columbia University",
+            "degree": "M.S.",
+            "field": "Electrical Engineering",
+            "startYear": null,
+            "endYear": 1991
+          }
+        ],
+        "experience": [
+          {
+            "company": "VSNL / Reliance",
+            "title": "Consultant",
+            "startYear": 1995,
+            "endYear": 1998
+          },
+          {
+            "company": "Netmagic Solutions",
+            "title": "Founder, MD & CEO",
+            "startYear": 1998,
+            "endYear": 2023
+          },
+          {
+            "company": "Neysa",
+            "title": "Co-founder & CEO",
+            "startYear": 2023,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2019/08/netmagic-sharad-sanghi-acquisition-ntt-startups-india",
+          "https://www.engineering.columbia.edu/board-of-visitors/sharad-sanghi",
+          "https://neysa.ai/about-us/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anindya-das-neysa",
+        "name": "Anindya Das",
+        "role": "CTO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CTO of Neysa.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://neysa.ai/about-us/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "nuplay-ai",
+    "name": "NuPlay AI (formerly Nurix AI)",
+    "website": "https://www.nuplay.ai",
+    "domain": "nuplay.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "ai-agents",
+      "voice-ai",
+      "enterprise"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2024,
+    "teamSize": null,
+    "fundingNote": "$27.5M seed + Series A co-led by General Catalyst and Accel with Meraki Labs (Sep 2024); later round with Prosus participating (INR 135 Cr, reported by Inc42)",
+    "description": "Builds enterprise AI agents (voice and chat) deployed on live business systems, with its own Axon small-language-model family; rebranded from Nurix AI in 2026.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://nurix.keka.com/careers",
+    "ycBatch": null,
+    "whyListed": "Well-funded enterprise agent company from Myntra/Cult.fit founder Mukesh Bansal, training its own conversational models.",
+    "wantScore": 80,
+    "sourceUrls": [
+      "https://www.nuplay.ai/company",
+      "https://yourstory.com/2024/09/mukesh-bansal-nurix-ai-funding-general-catalyst-accel",
+      "https://entrackr.com/2024/09/mukesh-bansals-nurix-ai-bags-27-5-mn-from-accel-general-catalyst-meraki-labs"
+    ],
+    "founders": [
+      {
+        "slug": "mukesh-bansal-nuplay-ai",
+        "name": "Mukesh Bansal",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO of NuPlay AI; previously co-founded Myntra and Cure.fit and the startup studio Meraki Labs.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "B.Tech",
+            "field": "Computer Science and Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Deloitte",
+            "title": "Systems Analyst",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "NexTag",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Centrata",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "NewScale",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Myntra",
+            "title": "Co-founder",
+            "startYear": 2007,
+            "endYear": null
+          },
+          {
+            "company": "Flipkart",
+            "title": "Head of Commerce and Advertising",
+            "startYear": 2014,
+            "endYear": null
+          },
+          {
+            "company": "Cure.fit",
+            "title": "Co-founder",
+            "startYear": 2016,
+            "endYear": null
+          },
+          {
+            "company": "Meraki Labs",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Mukesh_Bansal",
+          "https://www.nuplay.ai/company"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "hoppscotch",
+    "name": "Hoppscotch",
+    "website": "https://hoppscotch.com",
+    "domain": "hoppscotch.com",
+    "sector": "Developer Tools",
+    "tags": [
+      "api-client",
+      "open-source"
+    ],
+    "stage": "seed",
+    "city": "Kochi",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$3M seed (announced Dec 2021)",
+    "description": "Open-source API development ecosystem: a lightweight web/desktop API client (an open-source Postman alternative) used by hundreds of thousands of developers.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": "https://hoppscotch.com/careers",
+    "ycBatch": null,
+    "whyListed": "One of India's best-known open-source devtools, built in Kerala; careers page currently says not hiring.",
+    "wantScore": 60,
+    "sourceUrls": [
+      "https://github.com/readme/stories/liyas-thomas",
+      "https://hoppscotch.com/careers",
+      "https://www.indiehackers.com/post/hoppscotch-raises-3m-in-seed-funding-to-build-open-source-api-development-ecosystem-3ab1ef9278"
+    ],
+    "founders": [
+      {
+        "slug": "liyas-thomas-hoppscotch",
+        "name": "Liyas Thomas",
+        "role": "CEO",
+        "location": "Kochi",
+        "bio": "Founder and CEO of Hoppscotch, which he open-sourced in 2019 after finding API testing tools painful at his first job.",
+        "education": [
+          {
+            "institution": null,
+            "degree": "Engineering degree",
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": 2019
+          }
+        ],
+        "experience": [
+          {
+            "company": "Zartek",
+            "title": "Developer (API testing)",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "github",
+            "url": "https://github.com/liyasthomas"
+          }
+        ],
+        "sourceUrls": [
+          "https://github.com/readme/stories/liyas-thomas",
+          "https://github.com/liyasthomas"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "andrew-bastin-hoppscotch",
+        "name": "Andrew Bastin",
+        "role": "Co-founder",
+        "location": "Kochi",
+        "bio": "Co-founder of Hoppscotch who helps run the project with Liyas Thomas and the open-source community.",
+        "education": [],
+        "experience": [],
+        "links": [
+          {
+            "kind": "github",
+            "url": "https://github.com/AndrewBastin"
+          }
+        ],
+        "sourceUrls": [
+          "https://github.com/readme/stories/liyas-thomas",
+          "https://github.com/AndrewBastin"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "plane",
+    "name": "Plane",
+    "website": "https://plane.so",
+    "domain": "plane.so",
+    "sector": "Developer Tools",
+    "tags": [
+      "project-management",
+      "open-source"
+    ],
+    "stage": "seed",
+    "city": "Hyderabad",
+    "foundedYear": 2022,
+    "teamSize": null,
+    "fundingNote": "$4M seed from OSS Capital (reported Nov 2023)",
+    "description": "Open-source (AGPL-3.0) project and work management tool for software teams, an alternative to Jira and Linear.",
+    "techTags": [
+      "node.js",
+      "react",
+      "python",
+      "flutter"
+    ],
+    "hiring": true,
+    "careersUrl": "https://plane.so/careers",
+    "ycBatch": null,
+    "whyListed": "Top open-source PM tool on GitHub; ~20 engineering openings (backend, frontend, full-stack, AI application, mobile) in India and the US.",
+    "wantScore": 85,
+    "sourceUrls": [
+      "https://plane.so/careers",
+      "https://plane.so/blog/plane-raises-4m-seed",
+      "https://techcrunch.com/2023/11/28/plane-takes-on-jira-with-open-source-project-management-tools-for-software-teams/",
+      "https://www.outlookbusiness.com/amp/story/corporate/plane-raises-4-million-in-seed-round-from-oss-capital"
+    ],
+    "founders": [
+      {
+        "slug": "vamsi-kurama-plane",
+        "name": "Vamsi Kurama",
+        "role": "CEO",
+        "location": "Hyderabad",
+        "bio": "Co-founder and CEO of Plane.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.outlookbusiness.com/amp/story/corporate/plane-raises-4-million-in-seed-round-from-oss-capital"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vihar-kurama-plane",
+        "name": "Vihar Kurama",
+        "role": "COO",
+        "location": "Hyderabad",
+        "bio": "Co-founder and COO of Plane; Plane is his third startup.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.outlookbusiness.com/amp/story/corporate/plane-raises-4-million-in-seed-round-from-oss-capital"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "bolna-ai",
+    "name": "Bolna AI",
+    "website": "https://bolna.ai",
+    "domain": "bolna.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "voice-ai",
+      "orchestration",
+      "indic-languages"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2024,
+    "teamSize": "11-50",
+    "fundingNote": "$6.3M seed led by General Catalyst with Y Combinator, Blume Ventures and others (Jan 2026)",
+    "description": "Voice AI orchestration platform for Indian enterprises that combines speech-to-text, LLM, text-to-speech and telephony to automate calls in 10+ Indian languages.",
+    "techTags": [
+      "whisper",
+      "llama",
+      "telephony"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/bolna-ai/jobs",
+    "ycBatch": "F25",
+    "whyListed": "Fast-growing YC voice-infra startup, profitable per founders, adding 2-3 forward-deployed engineers a month.",
+    "wantScore": 92,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/bolna-ai",
+      "https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/",
+      "https://inc42.com/startups/how-bolna-ai-is-helping-enterprises-to-win-the-voice-ai-race/"
+    ],
+    "founders": [
+      {
+        "slug": "maitreya-wagh-bolna-ai",
+        "name": "Maitreya Wagh",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Bolna; an engineer turned consultant who started at Bain & Company before Probo's founder's office.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Bain & Company",
+            "title": "Consultant",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Probo",
+            "title": "Founder's Office",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/maitreya_wagh"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/bolna-ai",
+          "https://yourstory.com/2025/11/bengaluru-startup-bolna-ai-voice-infrastructure-enterprises-indian-languages",
+          "https://inc42.com/startups/how-bolna-ai-is-helping-enterprises-to-win-the-voice-ai-race/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "prateek-sachan-bolna-ai",
+        "name": "Prateek Sachan",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Bolna; previously built and scaled products at Zomato, Tata 1mg, BrowserStack and Atlassian.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Zomato",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Tata 1mg",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "BrowserStack",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Atlassian",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/xan_ps"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/bolna-ai",
+          "https://inc42.com/startups/how-bolna-ai-is-helping-enterprises-to-win-the-voice-ai-race/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "drdroid",
+    "name": "DrDroid (Doctor Droid)",
+    "website": "https://drdroid.io",
+    "domain": "drdroid.io",
+    "sector": "Developer Tools",
+    "tags": [
+      "observability",
+      "sre",
+      "ai-agents",
+      "open-source"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2022,
+    "teamSize": "1-10",
+    "fundingNote": "Seed led by Accel with Y Combinator (Jun 2024), amount undisclosed",
+    "description": "AI agents for platform and infrastructure teams that automate on-call triage, debugging and remediation; also maintains open-source runbook-automation (Playbooks) tools.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://www.ycombinator.com/companies/drdroid/jobs",
+    "ycBatch": "W23",
+    "whyListed": "Small YC devtools team doing AI for SRE/on-call with open-source projects.",
+    "wantScore": 78,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/drdroid",
+      "https://pubt.io/view/8F3D84C1EF5AF749DACD58E6B878D8EED048DCE6"
+    ],
+    "founders": [
+      {
+        "slug": "siddarth-jain-drdroid",
+        "name": "Siddarth Jain",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Doctor Droid; previously on Accel's investment team and a data scientist and Chief of Staff at Shadowfax.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": "Electrical Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Shadowfax",
+            "title": "Data Scientist & Chief of Staff",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Accel",
+            "title": "Investment team",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/TheBengaluruGuy"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/drdroid",
+          "https://pubt.io/view/8F3D84C1EF5AF749DACD58E6B878D8EED048DCE6"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "dipesh-mittal-drdroid",
+        "name": "Dipesh Mittal",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder and architect of Doctor Droid with 10 years in software engineering across PayPal, Labstreet and Shadowfax.",
+        "education": [],
+        "experience": [
+          {
+            "company": "PayPal",
+            "title": "Software Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Labstreet",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Shadowfax",
+            "title": "Engineering lead, hyperlocal food delivery",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/dipmetal"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/drdroid",
+          "https://pubt.io/view/8F3D84C1EF5AF749DACD58E6B878D8EED048DCE6"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "clueso",
+    "name": "Clueso",
+    "website": "https://clueso.io",
+    "domain": "clueso.io",
+    "sector": "AI/ML",
+    "tags": [
+      "generative-ai",
+      "video",
+      "documentation"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2023,
+    "teamSize": "11-50",
+    "fundingNote": "YC W23; $10M Series A led by Dharana Capital (Oct 2026)",
+    "description": "AI that turns screen recordings, documents and slide decks into polished product videos and step-by-step documentation.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://www.ycombinator.com/companies/clueso/jobs",
+    "ycBatch": "W23",
+    "whyListed": "Young IIT Madras founding team, just raised a $10M Series A for agentic video creation.",
+    "wantScore": 84,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/clueso",
+      "https://yourstory.com/2025/01/yc-backed-startup-clueso-transfoms-raw-footage-instructional-videos",
+      "https://inc42.com/buzz/clueso-bags-10-mn-to-automate-enterprise-video-creation-with-ai-agents/"
+    ],
+    "founders": [
+      {
+        "slug": "akash-anand-clueso",
+        "name": "Akash Anand",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Clueso; co-founded the student note-taking app Desklamp at IIT Madras before Clueso.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Desklamp",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/realAkashAnand"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/clueso",
+          "https://yourstory.com/2025/01/yc-backed-startup-clueso-transfoms-raw-footage-instructional-videos",
+          "https://inc42.com/startups/how-clueso-is-deploying-ai-to-help-businesses-automate-video-production-documentation"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "neel-balar-clueso",
+        "name": "Neel Balar",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CBO of Clueso; previously led IIT Madras's student Hyperloop team and scaled a note-taking app to 20K+ users.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": null,
+            "field": "Engineering Design and Data Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Desklamp",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Student Hyperloop team",
+            "title": "Team lead",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/BalarNeel"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/clueso"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "prajwal-prakash-clueso",
+        "name": "Prajwal Prakash",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Clueso; 2022 IIT Madras CS graduate who interned at Adobe AI.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": 2022
+          }
+        ],
+        "experience": [
+          {
+            "company": "Adobe",
+            "title": "AI Intern",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Desklamp",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/clueso"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "adalat-ai",
+    "name": "Adalat AI",
+    "website": "https://adalat.ai",
+    "domain": "adalat.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "legal-ai",
+      "speech-recognition",
+      "nlp",
+      "govtech",
+      "nonprofit"
+    ],
+    "stage": null,
+    "city": "Bengaluru",
+    "foundedYear": 2023,
+    "teamSize": "51-200",
+    "fundingNote": "Nonprofit funded by philanthropic grants (MIT Solve, Echoing Green, Fast Forward and others); YC F26",
+    "description": "Nonprofit building AI infrastructure for India's courts, including real-time speech-to-text transcription for judges and stenographers, live in thousands of courtrooms.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/adalat-ai/jobs",
+    "ycBatch": "F26",
+    "whyListed": "High-impact Indic speech + NLP deployment; hiring full-stack and ML (NLP research, runtime) engineers, remote in India.",
+    "wantScore": 85,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/adalat-ai",
+      "https://ssir.org/articles/entry/legal-tech-nonprofit-court-ai-injustices-india-court-system",
+      "https://www.barandbench.com/news/law-policy/legal-tech-nonprofit-adalat-ai-joins-y-combinator"
+    ],
+    "founders": [
+      {
+        "slug": "utkarsh-saxena-adalat-ai",
+        "name": "Utkarsh Saxena",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO of Adalat AI; former Supreme Court of India law clerk and economist to India's Chief Economic Adviser.",
+        "education": [
+          {
+            "institution": "Harvard Law School",
+            "degree": "LLM",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Harvard Kennedy School",
+            "degree": "MPA/ID",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "University of Oxford",
+            "degree": "PhD",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Supreme Court of India",
+            "title": "Law Clerk",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Government of India (Chief Economist of India)",
+            "title": "Economist",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/utkarsh__saxena"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/adalat-ai"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "arghya-bhattacharya-adalat-ai",
+        "name": "Arghya Bhattacharya",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Adalat AI; first engineer at Enterpret and published NLP / Indic speech researcher.",
+        "education": [
+          {
+            "institution": "IIIT Hyderabad",
+            "degree": "B.Tech + MS",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Equal",
+            "title": "ML Engineering Lead",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Enterpret",
+            "title": "First Engineer",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/orgho12"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/adalat-ai"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "floworks",
+    "name": "Floworks",
+    "website": "https://floworks.ai",
+    "domain": "floworks.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "ai-agents",
+      "sales",
+      "ai-sdr"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2022,
+    "teamSize": "11-50",
+    "fundingNote": "$1.5M seed led by Y Combinator and Sense AI with Gaingels, Entrepreneur First and ThinKuvate (closed May 2023)",
+    "description": "Builds autonomous AI sales employees; its flagship AI SDR 'Alisha' researches prospects, writes personalised outreach and books meetings, running on its ThorV2 agent model.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": "W23",
+    "whyListed": "YC agent startup with its own agent model; US entity in Delaware, team in Bengaluru.",
+    "wantScore": 66,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/floworks",
+      "https://techcrunch.com/2023/08/31/floworks-is-building-an-ai-assistant-to-change-how-workers-use-software/",
+      "https://floworks.ai/"
+    ],
+    "founders": [
+      {
+        "slug": "sarthak-shrivastava-floworks",
+        "name": "Sarthak Shrivastava",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Two-time entrepreneur who built and scaled business verticals at Indian unicorns across e-commerce, logistics and financial services.",
+        "education": [],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/sarthaks92"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/floworks"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sudipta-biswas-floworks",
+        "name": "Sudipta Biswas",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "IIT Kharagpur graduate who started at Goldman Sachs as a quant strat, founded AI sports-umpiring startup Engphile Labs and built tax products at ClearTax.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Goldman Sachs",
+            "title": "Quantitative Strategist",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Engphile Labs",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "ClearTax",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/floworks"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "lab0",
+    "name": "Lab0",
+    "website": "https://lab0.ai",
+    "domain": "lab0.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "ai-agents",
+      "erp",
+      "enterprise"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2026,
+    "teamSize": "1-10",
+    "fundingNote": "Y Combinator (Spring 2026 batch); no other round disclosed",
+    "description": "Builds an agent harness that automates ERP implementations (Oracle, SAP S/4HANA, Dynamics 365, ServiceNow, Salesforce) for system integrators and enterprises.",
+    "techTags": [
+      "oracle",
+      "sap",
+      "llm-agents"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/lab0/jobs",
+    "ycBatch": "P26",
+    "whyListed": "Very early IIT Bombay / IIT Madras team hiring Members of Technical Staff and FDEs in Bengaluru to build reliable enterprise agents.",
+    "wantScore": 88,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/lab0",
+      "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+      "https://lab0.ai"
+    ],
+    "founders": [
+      {
+        "slug": "onkar-borade-lab0",
+        "name": "Onkar Borade",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Lab0; IIT Bombay CS graduate who worked at Oracle, where implementation teams outnumbered developers.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Oracle",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/onkar_borade_10"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/lab0",
+          "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "lakshya-gupta-lab0",
+        "name": "Lakshya Gupta",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Lab0; previously a founding engineer at Emergent (YC S24) leading integrations, evals and deployments.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Emergent",
+            "title": "Founding Engineer",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/tokenaware"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/lab0",
+          "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sujay-srivastava-lab0",
+        "name": "Sujay Srivastava",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Lab0; IIT Madras quantum-computing graduate who previously built an AI startup for BFSI.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": null,
+            "field": "Quantum Computing",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "AI startup for BFSI (unnamed)",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/SujaySriv"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/lab0",
+          "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "rowboat-labs",
+    "name": "Rowboat Labs",
+    "website": "https://www.rowboatlabs.com",
+    "domain": "rowboatlabs.com",
+    "sector": "AI/ML",
+    "tags": [
+      "ai-agents",
+      "open-source",
+      "productivity"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2024,
+    "teamSize": "1-10",
+    "fundingNote": "Y Combinator (Summer 2024); no other round disclosed",
+    "description": "Open-source AI coworker that builds a local knowledge graph from email, meetings and projects to draft emails, prep meetings and get work done, with MCP support.",
+    "techTags": [
+      "mcp"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": "S24",
+    "whyListed": "Open-source agent product from the team behind Agara AI (acquired by Coinbase).",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/rowboat-labs",
+      "https://www.ycombinator.com/launches/Rma-rowboat-your-ai-coworker-with-memory",
+      "https://github.com/rowboatlabs/rowboat"
+    ],
+    "founders": [
+      {
+        "slug": "arjun-maheswaran-rowboat-labs",
+        "name": "Arjun Maheswaran",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Rowboat Labs; previously co-founded Agara AI (acquired by Coinbase in 2021) and worked at Twitter.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Twitter",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Agara AI",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/segmenta"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/rowboat-labs",
+          "https://www.ycombinator.com/launches/Rma-rowboat-your-ai-coworker-with-memory"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "ramnique-singh-rowboat-labs",
+        "name": "Ramnique Singh",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Rowboat Labs and of its founders' previous startup, acquired by Coinbase in 2021.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/rowboat-labs",
+          "https://www.ycombinator.com/launches/Rma-rowboat-your-ai-coworker-with-memory"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "facets-cloud",
+    "name": "Facets.cloud",
+    "website": "https://www.facets.cloud",
+    "domain": "facets.cloud",
+    "sector": "Developer Tools",
+    "tags": [
+      "platform-engineering",
+      "devops",
+      "infrastructure-as-code"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2021,
+    "teamSize": null,
+    "fundingNote": "$4M seed led by 3one4 Capital with Neon (Sep 2023)",
+    "description": "Self-serve infrastructure management / internal developer platform that lets teams model, provision and operate cloud environments without bespoke DevOps tooling.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://wellfound.com/company/facets-cloud/jobs",
+    "ycBatch": null,
+    "whyListed": "Platform-engineering product from Capillary's former CTO and architects; US parent in Delaware with the team in Bengaluru.",
+    "wantScore": 74,
+    "sourceUrls": [
+      "https://www.facets.cloud/company",
+      "https://inc42.com/?p=413019"
+    ],
+    "founders": [
+      {
+        "slug": "pravanjan-choudhury-facets-cloud",
+        "name": "Pravanjan Choudhury",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Facets; previously CTO of Capillary Technologies.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Capillary Technologies",
+            "title": "CTO",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.facets.cloud/company",
+          "https://inc42.com/?p=413019"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anshul-sao-facets-cloud",
+        "name": "Anshul Sao",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Facets; previously Chief Architect at Capillary Technologies.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Capillary Technologies",
+            "title": "Chief Architect",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.facets.cloud/company",
+          "https://inc42.com/?p=413019"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "rohit-raveendran-facets-cloud",
+        "name": "Rohit Raveendran",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder and VP Engineering of Facets; previously Principal Architect at Capillary Technologies.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Capillary Technologies",
+            "title": "Principal Architect",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.facets.cloud/company",
+          "https://inc42.com/?p=413019"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "soket-ai",
+    "name": "Soket AI",
+    "website": "https://soket.ai",
+    "domain": "soket.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "llm",
+      "foundation-models",
+      "open-weights",
+      "indic-languages"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": "11-50",
+    "fundingNote": "~$27M seed led by the government's IndiaAI Mission (mostly as GPU compute and storage), with Bajaj Finance, Pennant Technologies, Finvolve and others (Dec 2026)",
+    "description": "Frontier AI research lab building open-weight foundation models under Project EKA; EKA-1 is a 26B-parameter mixture-style model for math, code and reasoning released under Apache 2.0.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://soket.ai/careers/jobs",
+    "ycBatch": null,
+    "whyListed": "~20-person team training sovereign LLMs on 1,000+ H100s allocated by the IndiaAI Mission.",
+    "wantScore": 80,
+    "sourceUrls": [
+      "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+      "https://soket.ai",
+      "https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission"
+    ],
+    "founders": [
+      {
+        "slug": "abhishek-upperwal-soket-ai",
+        "name": "Abhishek Upperwal",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO of Soket AI; architect of the Pragna-1B model and principal investigator of Project EKA.",
+        "education": [
+          {
+            "institution": "Indian Institute of Science (IISc) Bangalore",
+            "degree": "Master's",
+            "field": "Computational Data Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Smart Cities project, Ministry of Housing and Urban Affairs",
+            "title": "Data / HPC work",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Soket AI",
+            "title": "Founder & CEO",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://cypher.analyticsindiamag.com/speakers/abhishek-upperwal",
+          "https://analyticsindiamag.com/deep-tech/soket-ai-labs-becomes-the-first-indian-startup-to-build-solutions-towards-ethical-agi",
+          "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "cloudsek",
+    "name": "CloudSEK",
+    "website": "https://www.cloudsek.com",
+    "domain": "cloudsek.com",
+    "sector": "AI/ML",
+    "tags": [
+      "cybersecurity",
+      "threat-intelligence",
+      "ai"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2015,
+    "teamSize": null,
+    "fundingNote": "$19M Series A2/B1 with Commvault, MassMutual Ventures, Inflexor and others (May 2025); $10M Series B2 from Connecticut Innovations (Jan 2026); ~$39M total",
+    "description": "AI-driven predictive cybersecurity and threat-intelligence platform that monitors digital risk, brand threats and attack surfaces for enterprises.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://www.cloudsek.com/careers",
+    "ycBatch": null,
+    "whyListed": "Security + ML engineering in Bengaluru with growing US revenue.",
+    "wantScore": 68,
+    "sourceUrls": [
+      "https://www.cloudsek.com/about-us",
+      "https://cloudsek.com/blog/cloudsek-raises-19-million-in-series-b1-funding-to-scale-predictive-cybersecurity-platform",
+      "https://inc42.com/buzz/cloudsek-raises-10-mn-to-accelerate-us-expansion"
+    ],
+    "founders": [
+      {
+        "slug": "rahul-sasi-cloudsek",
+        "name": "Rahul Sasi",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Founder of CloudSEK (2015), a cybersecurity researcher turned entrepreneur; the company's about page lists him as Founder and CTO.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.cloudsek.com/about-us",
+          "https://inc42.com/buzz/cloudsek-raises-10-mn-to-accelerate-us-expansion"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "corover",
+    "name": "CoRover",
+    "website": "https://corover.ai",
+    "domain": "corover.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "conversational-ai",
+      "llm",
+      "govtech"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": null,
+    "teamSize": null,
+    "fundingNote": "$4M Series A led by Venture Catalysts (Sep 2024); undisclosed strategic investment from HDFC Bank (Aug 2025)",
+    "description": "Conversational AI platform and the BharatGPT LLM, powering public-sector assistants such as AskDISHA for IRCTC and assistants for NPCI, LIC and DMRC.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://corover.ai/company/careers",
+    "ycBatch": null,
+    "whyListed": "Builder of BharatGPT with large public-sector chatbot deployments.",
+    "wantScore": 60,
+    "sourceUrls": [
+      "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops",
+      "https://corover.ai/about-us/"
+    ],
+    "founders": [
+      {
+        "slug": "ankush-sabharwal-corover",
+        "name": "Ankush Sabharwal",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO of CoRover.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "kunal-bhakhri-corover",
+        "name": "Kunal Bhakhri",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of CoRover.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "manav-gandotra-corover",
+        "name": "Manav Gandotra",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of CoRover.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "dubverse",
+    "name": "Dubverse",
+    "website": "https://dubverse.ai",
+    "domain": "dubverse.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "dubbing",
+      "speech",
+      "generative-ai"
+    ],
+    "stage": "seed",
+    "city": "Delhi NCR",
+    "foundedYear": 2021,
+    "teamSize": null,
+    "fundingNote": "$800K seed led by Kalaari Capital (Jun 2022)",
+    "description": "AI video dubbing platform that translates and voices video content into multiple languages using speech synthesis.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://dubverse-ai.notion.site/dubverse-ai/Careers-at-Dubverse-afd52b8d135f44cab3f94124a00b5582",
+    "ycBatch": null,
+    "whyListed": "Small Gurugram generative speech team; no newer funding found, so check traction before applying.",
+    "wantScore": 55,
+    "sourceUrls": [
+      "https://yourstory.com/2022/07/dubverse-saas-startup-breaking-language-barriers-ai",
+      "https://yourstory.com/2022/06/funding-dubverse-ai-gurugram-startup-automated-video-dubbing",
+      "https://dubverse.ai/about"
+    ],
+    "founders": [
+      {
+        "slug": "varshul-gupta-dubverse",
+        "name": "Varshul Gupta",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of Dubverse who leads technology and engineering; previously founded an algorithm-creation firm.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/07/dubverse-saas-startup-breaking-language-barriers-ai"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anuja-dhawan-dubverse",
+        "name": "Anuja Dhawan",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of Dubverse leading product and marketing; joined full time in October 2021 from Freshworks.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Freshworks",
+            "title": null,
+            "startYear": null,
+            "endYear": 2021
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/07/dubverse-saas-startup-breaking-language-barriers-ai"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "neuralgarage",
+    "name": "NeuralGarage",
+    "website": "https://www.neuralgarage.com",
+    "domain": "neuralgarage.com",
+    "sector": "AI/ML",
+    "tags": [
+      "generative-video",
+      "lip-sync",
+      "dubbing"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2021,
+    "teamSize": null,
+    "fundingNote": "$1.45M seed led by Exfinity Ventures (2022); $3M Series A led by Navam Capital with Exfinity co-leading (Dec 2026)",
+    "description": "Generative video models for film and advertising; VisualDub syncs actors' lip and jaw movements to dubbed audio and has been used in Indian films and series.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Research-led generative video team (IIT Kanpur CS founders) with real film production use.",
+    "wantScore": 68,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/NeuralGarage",
+      "https://shaastramag.iitm.ac.in/start-ups/green-screen-clean",
+      "https://inc42.com/?p=582822"
+    ],
+    "founders": [
+      {
+        "slug": "mandar-natekar-neuralgarage",
+        "name": "Mandar Natekar",
+        "role": "CEO",
+        "location": null,
+        "bio": "Co-founder and CEO of NeuralGarage; media and entertainment professional with over two decades of industry experience.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://shaastramag.iitm.ac.in/start-ups/green-screen-clean",
+          "https://en.wikipedia.org/wiki/NeuralGarage"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "subhabrata-debnath-neuralgarage",
+        "name": "Subhabrata Debnath",
+        "role": "CTO",
+        "location": null,
+        "bio": "Co-founder and CTO of NeuralGarage.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "Master's",
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://shaastramag.iitm.ac.in/start-ups/green-screen-clean"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anjan-banerjee-neuralgarage",
+        "name": "Anjan Banerjee",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of NeuralGarage.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "Master's",
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://shaastramag.iitm.ac.in/start-ups/green-screen-clean"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "subhashish-saha-neuralgarage",
+        "name": "Subhashish Saha",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of NeuralGarage.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "Master's",
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://shaastramag.iitm.ac.in/start-ups/green-screen-clean"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "craftifai",
+    "name": "CraftifAI",
+    "website": "https://www.craftifai.com",
+    "domain": "craftifai.com",
+    "sector": "Developer Tools",
+    "tags": [
+      "embedded",
+      "edge-ai",
+      "firmware",
+      "fpga",
+      "ai-agents"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2025,
+    "teamSize": "11-50",
+    "fundingNote": "$3M seed with Ankur Capital, IvyCap Ventures, Capital-A and Antler (Feb 2026)",
+    "description": "Agentic platform (CraftifAI Orbit) that generates vision pipelines, firmware and FPGA designs for physical devices such as robots, drones and IoT hardware.",
+    "techTags": [
+      "fpga",
+      "firmware",
+      "edge-ai"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Unusual AI-for-embedded devtool with ~40 people, 85%+ in R&D.",
+    "wantScore": 76,
+    "sourceUrls": [
+      "https://yourstory.com/2026/10/tech30-craftifai-agentic-ai-software-development-physical-devices",
+      "https://entrackr.com/snippets/craftifai-secures-3-mn-in-seed-round-led-by-ankur-capital-11121741"
+    ],
+    "founders": [
+      {
+        "slug": "pratik-sharda-craftifai",
+        "name": "Pratik Sharda",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of CraftifAI; previously led the hardware portfolio (sound boxes, POS terminals) at PhonePe.",
+        "education": [],
+        "experience": [
+          {
+            "company": "PhonePe",
+            "title": "Hardware portfolio lead",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2026/10/tech30-craftifai-agentic-ai-software-development-physical-devices"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "yashwant-dagar-craftifai",
+        "name": "Yashwant Dagar",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of CraftifAI; previously built applications for semiconductor customers.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2026/10/tech30-craftifai-agentic-ai-software-development-physical-devices"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "codekarma",
+    "name": "CodeKarma",
+    "website": "https://www.codekarma.ai",
+    "domain": "codekarma.ai",
+    "sector": "Developer Tools",
+    "tags": [
+      "production-intelligence",
+      "observability",
+      "dead-code",
+      "mcp"
+    ],
+    "stage": "pre-seed",
+    "city": "Bengaluru",
+    "foundedYear": 2024,
+    "teamSize": null,
+    "fundingNote": "$2.5M pre-seed co-led by Prosus, Accel and Xeed Ventures (Aug 2025)",
+    "description": "Maps runtime production behaviour to source code to find dead, dormant, slow and risky code paths, via an IDE plugin, topology graph, dashboard and an MCP server for AI coding agents.",
+    "techTags": [
+      "java",
+      "go",
+      "python",
+      ".net",
+      "kubernetes",
+      "grpc"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Accel/Prosus-backed devtool working on runtime analysis and MCP context for coding agents.",
+    "wantScore": 76,
+    "sourceUrls": [
+      "https://www.codekarma.ai/",
+      "https://www.outlookbusiness.com/start-up/investors/accel-prosus-bet-on-codekarma-with-25-mn-to-tackle-software-complexity"
+    ],
+    "founders": [
+      {
+        "slug": "anantharam-vanchi-prakash-codekarma",
+        "name": "Anantharam Vanchi Prakash",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of CodeKarma.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.codekarma.ai/",
+          "https://www.outlookbusiness.com/start-up/investors/accel-prosus-bet-on-codekarma-with-25-mn-to-tackle-software-complexity"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "ramain",
+    "name": "RamAIn",
+    "website": "https://ramain.ai",
+    "domain": "ramain.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "computer-use-agents",
+      "automation",
+      "rpa"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2025,
+    "teamSize": "1-10",
+    "fundingNote": "Y Combinator (Winter 2026); no other round disclosed",
+    "description": "Builds AI employees with their own computer that learn business workflows across systems like a new hire and run them autonomously.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/ramain/jobs",
+    "ycBatch": "W26",
+    "whyListed": "Research-heavy IIT Delhi founders building fast computer-use agents; YC lists Bengaluru but current openings are in San Francisco.",
+    "wantScore": 74,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/ramain"
+    ],
+    "founders": [
+      {
+        "slug": "shourya-vir-jain-ramain",
+        "name": "Shourya Vir Jain",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of RamAIn; IIT Delhi electrical engineering graduate and ex-McKinsey.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": "Electrical Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "McKinsey & Company",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/SveeVJ"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/ramain"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vansh-ramani-ramain",
+        "name": "Vansh Ramani",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of RamAIn; IIT Delhi CS, AI researcher at CMU with papers at ICLR and ICML.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Carnegie Mellon University",
+            "title": "AI Researcher",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/vansh_ramani"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/ramain"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "ressl-ai",
+    "name": "Ressl AI",
+    "website": "https://ressl.ai",
+    "domain": "ressl.ai",
+    "sector": "AI/ML",
+    "tags": [
+      "ai-agents",
+      "evals",
+      "enterprise"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2025,
+    "teamSize": "1-10",
+    "fundingNote": "Y Combinator (Winter 2026); no other round disclosed",
+    "description": "Platform to train, benchmark and deploy autonomous agents ('AI teammates') for operations work such as CRM delivery, lead response and bids.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": "W26",
+    "whyListed": "Three-person YC agent-evals startup; very early.",
+    "wantScore": 68,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/ressl-ai",
+      "https://ressl.ai"
+    ],
+    "founders": [
+      {
+        "slug": "arushi-gandhi-ressl-ai",
+        "name": "Arushi Gandhi",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Ressl AI; former Google scholar and ex-Microsoft.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Microsoft",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/arushi_ressl"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/ressl-ai"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "abhishek-e-ressl-ai",
+        "name": "Abhishek E",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Ressl AI; IIT Bombay alumnus.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/AbhishekEswaran"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/ressl-ai"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "efficient-computation",
+    "name": "Efficient Computation Inc.",
+    "website": "https://ecomp.so",
+    "domain": "ecomp.so",
+    "sector": "AI/ML",
+    "tags": [
+      "reinforcement-learning",
+      "rl-environments",
+      "research"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2025,
+    "teamSize": "1-10",
+    "fundingNote": "Y Combinator (Fall 2025); no other round disclosed",
+    "description": "Research company building principled reinforcement-learning environments (e.g. causal biology, verifiable exploit systems) and studying how capabilities form during pretraining.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": "F25",
+    "whyListed": "Tiny research-first RL-environments lab; good fit for ML-research-leaning engineers.",
+    "wantScore": 66,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/efficient-computation-inc",
+      "https://ecomp.so/"
+    ],
+    "founders": [
+      {
+        "slug": "samrath-chadha-efficient-computation",
+        "name": "Samrath Chadha",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Founder of Efficient Computation Inc.",
+        "education": [],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/samrathchadha"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/efficient-computation-inc",
+          "https://ecomp.so/"
+        ],
+        "publicEmail": {
+          "address": "samrath@ecomp.so",
+          "evidenceUrl": "https://ecomp.so/"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "keploy",
+    "name": "Keploy",
+    "website": "https://keploy.io",
+    "domain": "keploy.io",
+    "sector": "Developer Tools",
+    "tags": [
+      "testing",
+      "api-testing",
+      "open-source"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2021,
+    "teamSize": null,
+    "fundingNote": "Amount undisclosed in sources checked",
+    "description": "Open-source (Apache 2.0) API and integration testing platform that generates tests and mocks from real traffic.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://keploy.io/about#career",
+    "ycBatch": null,
+    "whyListed": "Popular open-source testing tool hiring SDE I-III and a principal engineer in Bengaluru/remote; legal address is in Delaware.",
+    "wantScore": 80,
+    "sourceUrls": [
+      "https://keploy.io/about",
+      "https://keploy.io/docs/leadership",
+      "https://osseu2024.sched.com/speaker/neha65"
+    ],
+    "founders": [
+      {
+        "slug": "neha-gupta-keploy",
+        "name": "Neha Gupta",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder and core maintainer of Keploy; former CERN openlab developer who led data and platform engineering teams at FarEye and Lenskart.",
+        "education": [],
+        "experience": [
+          {
+            "company": "CERN",
+            "title": "Openlab Developer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "FarEye",
+            "title": "Data/Platform Engineering Lead",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Lenskart",
+            "title": "Data/Platform Engineering Lead",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/know_neha"
+          }
+        ],
+        "sourceUrls": [
+          "https://keploy.io/docs/leadership",
+          "https://sessionize.com/neha-gupta"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "shubham-jain-keploy",
+        "name": "Shubham Jain",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder and maintainer of Keploy; former consultant at AWS India and XWiki open-source contributor.",
+        "education": [],
+        "experience": [
+          {
+            "company": "AWS India",
+            "title": "Consultant",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/slayerjain"
+          }
+        ],
+        "sourceUrls": [
+          "https://keploy.io/docs/leadership",
+          "https://testguild.com/podcast/a486-shubham/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "browserstack",
+    "name": "BrowserStack",
+    "website": "https://www.browserstack.com",
+    "domain": "browserstack.com",
+    "sector": "Developer Tools",
+    "tags": [
+      "testing",
+      "qa",
+      "cloud"
+    ],
+    "stage": "growth",
+    "city": "Mumbai",
+    "foundedYear": 2011,
+    "teamSize": "500+",
+    "fundingNote": "Bootstrapped early; $50M Series A led by Accel (2018); $200M Series B led by BOND at $4B valuation (2021); acquired Requestly (2025)",
+    "description": "Cloud testing platform for web and mobile apps (Live, Automate, App Automate, Percy visual testing, test observability, AI agents).",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "The one large, well-known Indian devtools company in this list; 1,200+ people.",
+    "wantScore": 64,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/BrowserStack"
+    ],
+    "founders": [
+      {
+        "slug": "ritesh-arora-browserstack",
+        "name": "Ritesh Arora",
+        "role": "CEO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CEO of BrowserStack; the idea grew out of a consulting project, Downcase, with Nakul Aggarwal.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Downcase (consulting project)",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/BrowserStack"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "nakul-aggarwal-browserstack",
+        "name": "Nakul Aggarwal",
+        "role": "CTO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CTO of BrowserStack.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Downcase (consulting project)",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/BrowserStack"
+        ],
+        "publicEmail": null
+      }
+    ]
+  }
+]
