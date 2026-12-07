@@ -175,7 +175,10 @@ export default function Landing() {
       <footer className="border-t py-8 text-center">
         <Logo />
         <p className="mt-2 text-xs text-muted-foreground">Open-source tools only · founder data from public sources, each fact linked</p>
-        <a href="/privacy.html" className="mt-2 inline-block text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground">Privacy policy</a>
+        <p className="mt-2 flex justify-center gap-4 text-xs text-muted-foreground">
+          <a href="/privacy.html" className="underline underline-offset-4 hover:text-foreground">Privacy policy</a>
+          <a href="/terms.html" className="underline underline-offset-4 hover:text-foreground">Terms of service</a>
+        </p>
       </footer>
     </div>
   );
