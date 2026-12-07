@@ -1,0 +1,2924 @@
+[
+  {
+    "slug": "skyroot-aerospace",
+    "name": "Skyroot Aerospace",
+    "website": "https://skyroot.in",
+    "domain": "skyroot.in",
+    "sector": "Deeptech",
+    "tags": [
+      "space",
+      "launch-vehicles",
+      "rockets"
+    ],
+    "stage": "growth",
+    "city": "Hyderabad",
+    "foundedYear": 2018,
+    "teamSize": "500+",
+    "fundingNote": "$27.5M pre-Series C led by Temasek (Oct 2023, ~$95M cumulative); ~$60M round in May 2026 at >$1.1B valuation (India's first space-tech unicorn per Wikipedia)",
+    "description": "Builds the Vikram series of small-satellite orbital launch vehicles in Hyderabad.",
+    "techTags": [
+      "avionics",
+      "embedded-firmware",
+      "cryogenic-propulsion",
+      "composites"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.skyroot.in/careers",
+    "ycBatch": null,
+    "whyListed": "India's leading private launch-vehicle company founded by ex-ISRO engineers; careers page lists avionics hardware and propulsion roles in Hyderabad.",
+    "wantScore": 80,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Skyroot_Aerospace",
+      "https://www.outlookbusiness.com/news/pawan-chandana-the-iit-graduate-who-left-isro-to-build-indias-first-private-orbital-rocket",
+      "https://www.theweekendleader.com/Headlines/77717/rocket-boys-at-skyroot-have-roots-in-isro.html",
+      "https://www.skyroot.in/careers"
+    ],
+    "founders": [
+      {
+        "slug": "pawan-kumar-chandana-skyroot-aerospace",
+        "name": "Pawan Kumar Chandana",
+        "role": "CEO",
+        "location": "Hyderabad",
+        "bio": "Former ISRO (VSSC) engineer who co-founded Skyroot in 2018 and leads it as CEO.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": "Dual degree (B.Tech + M.Tech)",
+            "field": "Mechanical Engineering / Thermal Science and Engineering",
+            "startYear": 2007,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "ISRO - Vikram Sarabhai Space Centre",
+            "title": "Engineer; later deputy project manager, Small Satellite Launch Vehicle",
+            "startYear": 2012,
+            "endYear": 2018
+          },
+          {
+            "company": "Skyroot Aerospace",
+            "title": "Co-founder & CEO",
+            "startYear": 2018,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.outlookbusiness.com/news/pawan-chandana-the-iit-graduate-who-left-isro-to-build-indias-first-private-orbital-rocket",
+          "https://www.theweekendleader.com/Headlines/77717/rocket-boys-at-skyroot-have-roots-in-isro.html"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "naga-bharath-daka-skyroot-aerospace",
+        "name": "Naga Bharath Daka",
+        "role": "COO",
+        "location": "Hyderabad",
+        "bio": "Former ISRO flight-computer (avionics) engineer who co-founded Skyroot and leads operations and avionics.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "ISRO - Vikram Sarabhai Space Centre",
+            "title": "Flight computer engineer (avionics)",
+            "startYear": 2012,
+            "endYear": 2015
+          },
+          {
+            "company": "Xilinx",
+            "title": "Senior Product Applications Engineer",
+            "startYear": 2015,
+            "endYear": null
+          },
+          {
+            "company": "Skyroot Aerospace",
+            "title": "Co-founder & COO",
+            "startYear": 2018,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.theweekendleader.com/Headlines/77717/rocket-boys-at-skyroot-have-roots-in-isro.html"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "agnikul-cosmos",
+    "name": "Agnikul Cosmos",
+    "website": "https://agnikul.in",
+    "domain": "agnikul.in",
+    "sector": "Deeptech",
+    "tags": [
+      "space",
+      "launch-vehicles",
+      "3d-printing"
+    ],
+    "stage": "series-b",
+    "city": "Chennai",
+    "foundedYear": 2017,
+    "teamSize": null,
+    "fundingNote": "$26.7M Series B (Oct 2023, $40M total); reported $17M at ~$500M valuation (late 2025); Rs 25 cr from Tamil Nadu govt via TIDCO (2026)",
+    "description": "IIT Madras-incubated company building the Agnibaan small-satellite launch vehicle with single-piece 3D-printed rocket engines.",
+    "techTags": [
+      "additive-manufacturing",
+      "propulsion"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Deep-tech launch startup out of IIT Madras's combustion research centre; 3D-printed engine work is engineering-heavy.",
+    "wantScore": 77,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Agnikul_Cosmos",
+      "https://respark.iitm.ac.in/Agnikul-Cosmos"
+    ],
+    "founders": [
+      {
+        "slug": "srinath-ravichandran-agnikul-cosmos",
+        "name": "Srinath Ravichandran",
+        "role": "CEO",
+        "location": "Chennai",
+        "bio": "Co-founder and CEO; trained as an electrical and aerospace engineer and previously worked in risk management on Wall Street.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Agnikul_Cosmos",
+          "https://respark.iitm.ac.in/Agnikul-Cosmos"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "moin-spm-agnikul-cosmos",
+        "name": "Moin SPM",
+        "role": "COO",
+        "location": "Chennai",
+        "bio": "Co-founder and COO; trained as an aeronautical engineer with an operations and manufacturing background.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Agnikul_Cosmos",
+          "https://respark.iitm.ac.in/Agnikul-Cosmos"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "satyanarayanan-chakravarthy-agnikul-cosmos",
+        "name": "Satyanarayanan Chakravarthy",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Listed as a co-founder of Agnikul on Wikipedia.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Agnikul_Cosmos"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "janardhana-raju-agnikul-cosmos",
+        "name": "Janardhana Raju",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Listed as a co-founder of Agnikul on Wikipedia.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Agnikul_Cosmos"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "pixxel",
+    "name": "Pixxel",
+    "website": "https://www.pixxel.space",
+    "domain": "pixxel.space",
+    "sector": "Deeptech",
+    "tags": [
+      "space",
+      "hyperspectral-imaging",
+      "earth-observation",
+      "climate"
+    ],
+    "stage": "series-c",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$8M seed (2020, Lightspeed/Blume); Series A (2022, Radical Ventures); $24M Series B extension (Dec 2024); $100M Series C co-led by Temasek and Seraphim (Sept 2026)",
+    "description": "Builds and operates hyperspectral earth-imaging satellites and an analytics platform; HQ in Bengaluru with an office in El Segundo, CA.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.pixxel.space/careers",
+    "ycBatch": null,
+    "whyListed": "Satellite + data platform company founded by BITS Pilani engineers; careers page says it is hiring (listings load dynamically).",
+    "wantScore": 82,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Pixxel",
+      "https://india.entrepreneur.com/en-in/entrepreneurs/the-satellite-heroes/469719",
+      "https://www.entrepreneurindia.com/techshow/2023/kshitij.php",
+      "https://www.pixxel.space/careers"
+    ],
+    "founders": [
+      {
+        "slug": "awais-ahmed-pixxel",
+        "name": "Awais Ahmed",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO of Pixxel; was a founding member and engineering lead of Hyperloop India as a BITS Pilani student.",
+        "education": [
+          {
+            "institution": "BITS Pilani",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Hyperloop India",
+            "title": "Founding member & engineering lead",
+            "startYear": 2017,
+            "endYear": null
+          },
+          {
+            "company": "Pixxel",
+            "title": "Founder & CEO",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Pixxel",
+          "https://india.entrepreneur.com/en-in/entrepreneurs/the-satellite-heroes/469719"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "kshitij-khandelwal-pixxel",
+        "name": "Kshitij Khandelwal",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Pixxel; BITS Pilani engineering graduate.",
+        "education": [
+          {
+            "institution": "BITS Pilani",
+            "degree": "B.E.",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Solid State Physics Laboratory (DRDO)",
+            "title": "Research intern",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Hyperloop India",
+            "title": "Control Systems Engineer",
+            "startYear": 2017,
+            "endYear": null
+          },
+          {
+            "company": "BITS Pilani",
+            "title": "Teaching assistant",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Pixxel",
+            "title": "Co-founder & CTO",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Pixxel",
+          "https://www.entrepreneurindia.com/techshow/2023/kshitij.php"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "digantara",
+    "name": "Digantara",
+    "website": "https://www.digantara.co.in",
+    "domain": "digantara.co.in",
+    "sector": "Deeptech",
+    "tags": [
+      "space",
+      "space-situational-awareness",
+      "satellites",
+      "defence"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2018,
+    "teamSize": null,
+    "fundingNote": "$50M Series B (Dec 2025) with 360 ONE Asset, SBI Investment, Peak XV, Kalaari; ~$64.5M total raised (TechCrunch)",
+    "description": "Space surveillance and intelligence company building space-based (SCOT) and ground sensors plus software to track objects in orbit.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://www.digantara.co.in/careers",
+    "ycBatch": null,
+    "whyListed": "Full-stack space-surveillance company (satellites + data software) in Bengaluru, backed by Peak XV and Kalaari.",
+    "wantScore": 80,
+    "sourceUrls": [
+      "https://techcrunch.com/2025/12/16/indias-digantara-raises-50m-for-space-based-missile-defence-tech",
+      "https://yourstory.com/2021/12/tech50-digantara-spacetech-startup-",
+      "https://happenings.lpu.in/?p=29495"
+    ],
+    "founders": [
+      {
+        "slug": "anirudh-sharma-digantara",
+        "name": "Anirudh Sharma",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO; started Digantara with Rahul Rawat from their Lovely Professional University dorm in 2018.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://techcrunch.com/2025/12/16/indias-digantara-raises-50m-for-space-based-missile-defence-tech",
+          "https://yourstory.com/2021/12/tech50-digantara-spacetech-startup-",
+          "https://happenings.lpu.in/?p=29495"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "rahul-rawat-digantara",
+        "name": "Rahul Rawat",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; LPU alumnus who designed nanosatellites as a student with Anirudh Sharma.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/12/tech50-digantara-spacetech-startup-",
+          "https://happenings.lpu.in/?p=29495"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "tanveer-ahmed-digantara",
+        "name": "Tanveer Ahmed",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Digantara.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/12/tech50-digantara-spacetech-startup-"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "bellatrix-aerospace",
+    "name": "Bellatrix Aerospace",
+    "website": "https://www.bellatrix.aero",
+    "domain": "bellatrix.aero",
+    "sector": "Deeptech",
+    "tags": [
+      "space",
+      "in-space-propulsion",
+      "thrusters"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2015,
+    "teamSize": null,
+    "fundingNote": "$3M pre-Series A (2019); $8M Series A led by BASF Venture Capital and Inflexor (2022); $20M pre-Series B led by Cactus Partners (reported 2026)",
+    "description": "Develops in-space electric and chemical propulsion (thruster modules) for satellites.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Bengaluru propulsion deep-tech company with BASF VC and Inflexor backing.",
+    "wantScore": 76,
+    "sourceUrls": [
+      "https://yourstory.com/2022/06/funding-alert-bellatrix-aerospace-raises-8-million-series-a/amp",
+      "https://india.entrepreneur.com/news-and-trends/bellatrix-aerospace-secures-commitment-for-8-mn-in-funding/428628",
+      "https://india.entrepreneur.com/?p=94921"
+    ],
+    "founders": [
+      {
+        "slug": "rohan-m-ganapathy-bellatrix-aerospace",
+        "name": "Rohan M Ganapathy",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder; CEO and CTO of Bellatrix Aerospace.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/06/funding-alert-bellatrix-aerospace-raises-8-million-series-a/amp",
+          "https://india.entrepreneur.com/news-and-trends/bellatrix-aerospace-secures-commitment-for-8-mn-in-funding/428628"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "yashas-karanam-bellatrix-aerospace",
+        "name": "Yashas Karanam",
+        "role": "COO",
+        "location": "Bengaluru",
+        "bio": "Co-founder; described as COO in 2019 reporting.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/06/funding-alert-bellatrix-aerospace-raises-8-million-series-a/amp",
+          "https://india.entrepreneur.com/news-and-trends/bellatrix-aerospace-secures-commitment-for-8-mn-in-funding/428628"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "cynlr",
+    "name": "CynLr",
+    "website": "https://www.cynlr.com",
+    "domain": "cynlr.com",
+    "sector": "Deeptech",
+    "tags": [
+      "robotics",
+      "machine-vision",
+      "manufacturing-automation"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$4.5M pre-Series A (Speciale Invest, growX); $10M Series A led by Pavestone and Athera Venture Partners (Nov 2024)",
+    "description": "Builds visual object intelligence for robot arms so they can pick and manipulate unknown objects in factories.",
+    "techTags": [
+      "c++",
+      "cuda",
+      "opencl",
+      "openmp",
+      "linux",
+      "windows"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.cynlr.com/careers",
+    "ycBatch": null,
+    "whyListed": "Robotics vision deep-tech in Bengaluru with open C++/CUDA software engineering roles.",
+    "wantScore": 88,
+    "sourceUrls": [
+      "https://yourstory.com/2024/11/cynlr-indian-deeptech-robotics-company-raises-10m-series-a-round",
+      "https://www.therobotreport.com/cynlr-raises-series-a-funding-to-realize-robot-vision-for-universal-factory/",
+      "https://www.cynlr.com/careers"
+    ],
+    "founders": [
+      {
+        "slug": "gokul-na-cynlr",
+        "name": "Gokul NA",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder handling design, product and brand.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2024/11/cynlr-indian-deeptech-robotics-company-raises-10m-series-a-round",
+          "https://www.therobotreport.com/cynlr-raises-series-a-funding-to-realize-robot-vision-for-universal-factory/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "nikhil-ramaswamy-cynlr",
+        "name": "Nikhil Ramaswamy",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder handling go-to-market, sales and investment.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2024/11/cynlr-indian-deeptech-robotics-company-raises-10m-series-a-round",
+          "https://www.therobotreport.com/cynlr-raises-series-a-funding-to-realize-robot-vision-for-universal-factory/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "mindgrove-technologies",
+    "name": "Mindgrove Technologies",
+    "website": "https://www.mindgrovetech.in",
+    "domain": "mindgrovetech.in",
+    "sector": "Deeptech",
+    "tags": [
+      "semiconductors",
+      "risc-v",
+      "soc",
+      "iot"
+    ],
+    "stage": "seed",
+    "city": "Chennai",
+    "foundedYear": 2021,
+    "teamSize": null,
+    "fundingNote": "$2.32M seed led by Sequoia Capital India / Peak XV (per AIM); also backed by Speciale Invest and Whiteboard Capital",
+    "description": "Designs RISC-V (Shakti-based) system-on-chips; its first product, Secure IoT, is a 28nm 700MHz SoC for embedded devices.",
+    "techTags": [
+      "risc-v",
+      "soc-design"
+    ],
+    "hiring": null,
+    "careersUrl": "https://mindgrovetech.zohorecruit.in/jobs/Careers",
+    "ycBatch": null,
+    "whyListed": "One of India's few fabless chip startups shipping silicon; incubated at IIT Madras.",
+    "wantScore": 78,
+    "sourceUrls": [
+      "https://surge.peakxv.com/companies/mindgrove-ac1fd",
+      "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-m-start-mindgrove-technologies-launches-first",
+      "https://analyticsindiamag.com/ai-features/exclusive-mindgrove-technologies-shashwath-tr-on-making-indias-most-secure-chip/"
+    ],
+    "founders": [
+      {
+        "slug": "shashwath-t-r-mindgrove-technologies",
+        "name": "Shashwath T R",
+        "role": "CEO",
+        "location": "Chennai",
+        "bio": "Co-founder and CEO; electronics engineer who earlier built ultrasound devices, drivers and computer-vision algorithms for nuclear, oil & gas and aerospace industries.",
+        "education": [
+          {
+            "institution": null,
+            "degree": null,
+            "field": "Electronics engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Industrial ultrasound / computer vision work (employer not named in source)",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Lucid",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": 2021
+          },
+          {
+            "company": "Mindgrove Technologies",
+            "title": "Co-founder & CEO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://surge.peakxv.com/companies/mindgrove-ac1fd",
+          "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-m-start-mindgrove-technologies-launches-first"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sharan-srinivas-j-mindgrove-technologies",
+        "name": "Sharan Srinivas J",
+        "role": "CTO",
+        "location": "Chennai",
+        "bio": "Co-founder and CTO; computer scientist pursuing a PhD at IIT Madras.",
+        "education": [
+          {
+            "institution": "ETH Zurich",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "IIT Madras",
+            "degree": "PhD (in progress)",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Lucid",
+            "title": "Engineer",
+            "startYear": null,
+            "endYear": 2021
+          },
+          {
+            "company": "Mindgrove Technologies",
+            "title": "Co-founder & CTO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://surge.peakxv.com/companies/mindgrove-ac1fd",
+          "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-m-start-mindgrove-technologies-launches-first"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "netrasemi",
+    "name": "Netrasemi",
+    "website": "https://www.netrasemi.com",
+    "domain": "netrasemi.com",
+    "sector": "Deeptech",
+    "tags": [
+      "semiconductors",
+      "edge-ai",
+      "soc"
+    ],
+    "stage": "series-a",
+    "city": "Thiruvananthapuram",
+    "foundedYear": 2020,
+    "teamSize": null,
+    "fundingNote": "Rs 107 cr (~$12.5M) Series A led by Zoho with Unicorn India Ventures (2025); ~$74M post-money reported",
+    "description": "Fabless semiconductor startup designing edge-AI system-on-chips for IoT and smart-vision products.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Zoho-backed Kerala chip-design startup working on edge-AI silicon.",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://india.entrepreneur.com/news-and-trends/netrasemi-raises-inr-107-cr-in-series-a-round-from-zoho-and/494988",
+      "https://india.entrepreneur.com/news-and-trends/semiconductor-startup-netrasemi-sees-66x-surge-in/496474"
+    ],
+    "founders": [
+      {
+        "slug": "jyothis-indirabhai-netrasemi",
+        "name": "Jyothis Indirabhai",
+        "role": "CEO",
+        "location": null,
+        "bio": "Co-founder and CEO of Netrasemi.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/news-and-trends/netrasemi-raises-inr-107-cr-in-series-a-round-from-zoho-and/494988",
+          "https://india.entrepreneur.com/news-and-trends/semiconductor-startup-netrasemi-sees-66x-surge-in/496474"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sreejith-varma-netrasemi",
+        "name": "Sreejith Varma",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Netrasemi.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/news-and-trends/netrasemi-raises-inr-107-cr-in-series-a-round-from-zoho-and/494988",
+          "https://india.entrepreneur.com/news-and-trends/semiconductor-startup-netrasemi-sees-66x-surge-in/496474"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "deepa-geetha-netrasemi",
+        "name": "Deepa Geetha",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Netrasemi.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/news-and-trends/netrasemi-raises-inr-107-cr-in-series-a-round-from-zoho-and/494988",
+          "https://india.entrepreneur.com/news-and-trends/semiconductor-startup-netrasemi-sees-66x-surge-in/496474"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "kalam-labs",
+    "name": "Kalam Labs",
+    "website": "http://www.kalamlabs.in",
+    "domain": "kalamlabs.in",
+    "sector": "Deeptech",
+    "tags": [
+      "drones",
+      "aerospace",
+      "stratospheric-uav",
+      "defence"
+    ],
+    "stage": "seed",
+    "city": "Lucknow",
+    "foundedYear": 2021,
+    "teamSize": "1-10",
+    "fundingNote": "Pre-seed from Y Combinator (S21), Lightspeed and others; reported ~$2M raised (figures vary by source)",
+    "description": "Builds autonomous stratospheric UAVs flying above 100,000 ft for upper-atmosphere sensing and surveillance.",
+    "techTags": [
+      "control-systems",
+      "pcb-design"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/kalam-labs/jobs",
+    "ycBatch": "S21",
+    "whyListed": "YC hardware startup; YC page lists control-system and PCB roles open to new grads.",
+    "wantScore": 76,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/kalam-labs",
+      "https://yourstory.com/2025/11/classroom-to-battlefield-kalam-labs-takes-a-defencetech-pivot-to-the-stratosphere"
+    ],
+    "founders": [
+      {
+        "slug": "ahmad-faraaz-kalam-labs",
+        "name": "Ahmad Faraaz",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; YC profile tagline 'Building ambitious space missions'.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/kalam-labs",
+          "https://yourstory.com/2025/11/classroom-to-battlefield-kalam-labs-takes-a-defencetech-pivot-to-the-stratosphere"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sashakt-tripathi-kalam-labs",
+        "name": "Sashakt Tripathi",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Kalam Labs.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/kalam-labs",
+          "https://yourstory.com/2025/11/classroom-to-battlefield-kalam-labs-takes-a-defencetech-pivot-to-the-stratosphere"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "harshit-awasthi-kalam-labs",
+        "name": "Harshit Awasthi",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Kalam Labs.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/kalam-labs",
+          "https://yourstory.com/2025/11/classroom-to-battlefield-kalam-labs-takes-a-defencetech-pivot-to-the-stratosphere"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "flux-auto",
+    "name": "Flux Auto",
+    "website": "https://fluxauto.ai",
+    "domain": "fluxauto.ai",
+    "sector": "Deeptech",
+    "tags": [
+      "robotics",
+      "autonomous-vehicles",
+      "warehouses",
+      "physical-ai"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "51-200",
+    "fundingNote": "Y Combinator (W21); further amounts not consistently reported",
+    "description": "Retrofits autonomy ('physical AI') onto existing vehicle fleets to automate material movement in warehouses and factories.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": "https://www.ycombinator.com/companies/flux-auto/jobs",
+    "ycBatch": "W21",
+    "whyListed": "Autonomy/robotics engineering in Bengaluru deploying with large logistics and manufacturing customers.",
+    "wantScore": 74,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/flux-auto",
+      "https://techcrunch.com/2017/08/10/flux-auto/"
+    ],
+    "founders": [
+      {
+        "slug": "pranav-manpuria-flux-auto",
+        "name": "Pranav Manpuria",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO; previously built a payment startup in India.",
+        "education": [
+          {
+            "institution": "Illinois Institute of Technology",
+            "degree": null,
+            "field": "Business administration",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Payments startup (name not given)",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/flux-auto",
+          "https://techcrunch.com/2017/08/10/flux-auto/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "abhishek-gupta-flux-auto",
+        "name": "Abhishek Gupta",
+        "role": "COO",
+        "location": "Bengaluru",
+        "bio": "Founder and COO; earlier built a drone platform with custom cameras for crop-health analysis.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Agricultural drone platform (name not given)",
+            "title": "Builder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/flux-auto"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "battery-smart",
+    "name": "Battery Smart",
+    "website": "https://www.batterysmart.in",
+    "domain": "batterysmart.in",
+    "sector": "Climate",
+    "tags": [
+      "ev",
+      "battery-swapping",
+      "mobility"
+    ],
+    "stage": "series-b",
+    "city": "Delhi NCR",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$25M Series A led by Tiger Global (2022); $33M pre-Series B (2023); $65M Series B led by LeapFrog (2024); Series B extension led by Rising Tide Energy",
+    "description": "Runs a battery-swapping network for electric two- and three-wheelers in Indian cities.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://www.batterysmart.in/careers",
+    "ycBatch": null,
+    "whyListed": "Large EV battery-swapping network founded by IIT Kanpur alumni, well funded.",
+    "wantScore": 66,
+    "sourceUrls": [
+      "https://fortuneindia-web.quintype.io/40under40/pulkit-khurana-siddharth-sikka?year=2022",
+      "https://shaastramag.iitm.ac.in/start-ups/all-charged-reduce-waste",
+      "https://www.theweekendleader.com/Headlines/78636/ev-battery-swapping-startup-smart-founded-by-iit-kanpur-alumni-secures-33m-in-funding.html",
+      "https://india.entrepreneur.com/news-and-trends/battery-smart-raises-usd-65-mn-in-series-b-to-boost-ev/475434"
+    ],
+    "founders": [
+      {
+        "slug": "pulkit-khurana-battery-smart",
+        "name": "Pulkit Khurana",
+        "role": "CEO",
+        "location": "Delhi NCR",
+        "bio": "Co-founder and CEO; IIT Kanpur civil engineering graduate who spent about four years at Shuttl.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": null,
+            "field": "Civil Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Management consulting (firm not named)",
+            "title": "Consultant",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Pods",
+            "title": "Co-founder",
+            "startYear": 2015,
+            "endYear": null
+          },
+          {
+            "company": "Shuttl",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Battery Smart",
+            "title": "Co-founder & CEO",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://fortuneindia-web.quintype.io/40under40/pulkit-khurana-siddharth-sikka?year=2022",
+          "https://shaastramag.iitm.ac.in/start-ups/all-charged-reduce-waste"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "siddharth-sikka-battery-smart",
+        "name": "Siddharth Sikka",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder; IIT Kanpur chemical engineering graduate with stints at Schlumberger and UrbanClap.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": null,
+            "field": "Chemical Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Schlumberger (Dubai)",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "UrbanClap",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Pods",
+            "title": "Co-founder",
+            "startYear": 2015,
+            "endYear": null
+          },
+          {
+            "company": "ABM (think-tank)",
+            "title": "Founding director",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Battery Smart",
+            "title": "Co-founder",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://fortuneindia-web.quintype.io/40under40/pulkit-khurana-siddharth-sikka?year=2022",
+          "https://shaastramag.iitm.ac.in/start-ups/all-charged-reduce-waste"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "yulu",
+    "name": "Yulu",
+    "website": "https://www.yulu.bike",
+    "domain": "yulu.bike",
+    "sector": "Mobility",
+    "tags": [
+      "ev",
+      "micro-mobility",
+      "battery-swapping"
+    ],
+    "stage": "series-c",
+    "city": "Bengaluru",
+    "foundedYear": 2017,
+    "teamSize": null,
+    "fundingNote": "$82M Series B led by Magna International with Bajaj Auto (Sept 2022); $93M Series C (Aug 2026, per Wikipedia)",
+    "description": "Shared electric two-wheeler (micro-mobility) and battery-swapping platform.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Bengaluru EV mobility company with IoT fleet + swapping infrastructure, backed by Magna and Bajaj.",
+    "wantScore": 58,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Yulu_(transportation_company)",
+      "https://yourstory.com/2022/09/yulu-rasies-82-million-funding-led-magna/amp"
+    ],
+    "founders": [
+      {
+        "slug": "amit-gupta-yulu",
+        "name": "Amit Gupta",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Yulu; earlier co-founded InMobi.",
+        "education": [],
+        "experience": [
+          {
+            "company": "InMobi",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Yulu_(transportation_company)"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "rk-misra-yulu",
+        "name": "RK Misra",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Yulu.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Yulu_(transportation_company)"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "naveen-dachuri-yulu",
+        "name": "Naveen Dachuri",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Yulu.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Yulu_(transportation_company)"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anuj-tewari-yulu",
+        "name": "Anuj Tewari",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Former CFO who was named a co-founder in November 2023.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Yulu_(transportation_company)"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "ather-energy",
+    "name": "Ather Energy",
+    "website": "https://www.atherenergy.com",
+    "domain": "atherenergy.com",
+    "sector": "Mobility",
+    "tags": [
+      "ev",
+      "electric-scooters",
+      "charging"
+    ],
+    "stage": "public",
+    "city": "Bengaluru",
+    "foundedYear": 2013,
+    "teamSize": "500+",
+    "fundingNote": "Listed on NSE/BSE after May 2025 IPO; Hero MotoCorp is a promoter",
+    "description": "Designs and manufactures electric scooters and runs the Ather Grid fast-charging network.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Large, engineering-led EV maker from IIT Madras founders (one of the 4 big companies in this slice).",
+    "wantScore": 64,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Ather_Energy",
+      "https://www.dnaindia.com/business/report-meet-iit-graduates-who-built-rs-6000-crore-company-received-rs-900-crore-from-hero-motocorp-gic-ather-energy-3088311",
+      "https://respark.iitm.ac.in/Ather-Energy"
+    ],
+    "founders": [
+      {
+        "slug": "tarun-mehta-ather-energy",
+        "name": "Tarun Mehta",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO; IIT Madras engineering design dual-degree graduate.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": "Dual degree",
+            "field": "Engineering Design",
+            "startYear": null,
+            "endYear": 2012
+          }
+        ],
+        "experience": [
+          {
+            "company": "Mercedes-Benz",
+            "title": "Intern",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "BHEL",
+            "title": "Intern",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Ashok Leyland",
+            "title": "Deputy Manager",
+            "startYear": null,
+            "endYear": 2013
+          },
+          {
+            "company": "Ather Energy",
+            "title": "Co-founder & CEO",
+            "startYear": 2013,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.dnaindia.com/business/report-meet-iit-graduates-who-built-rs-6000-crore-company-received-rs-900-crore-from-hero-motocorp-gic-ather-energy-3088311",
+          "https://respark.iitm.ac.in/Ather-Energy"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "swapnil-jain-ather-energy",
+        "name": "Swapnil Jain",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO; IIT Madras engineering design graduate.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": "Integrated M.Tech",
+            "field": "Engineering Design",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "General Motors",
+            "title": "Intern",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "BHEL",
+            "title": "Intern",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Ather Energy",
+            "title": "Co-founder & CTO",
+            "startYear": 2013,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.dnaindia.com/business/report-meet-iit-graduates-who-built-rs-6000-crore-company-received-rs-900-crore-from-hero-motocorp-gic-ather-energy-3088311",
+          "https://respark.iitm.ac.in/Ather-Energy"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "statiq",
+    "name": "Statiq",
+    "website": "https://statiq.in",
+    "domain": "statiq.in",
+    "sector": "Climate",
+    "tags": [
+      "ev-charging",
+      "marketplace",
+      "climate"
+    ],
+    "stage": "series-b",
+    "city": "Delhi NCR",
+    "foundedYear": 2020,
+    "teamSize": "51-200",
+    "fundingNote": "$25.7M Series A led by Shell Ventures (June 2022); $18M led by Tenacity Ventures (Feb 2026)",
+    "description": "EV charging network and app: drivers find, book and pay for chargers; property owners host chargers.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": "https://www.ycombinator.com/companies/statiq/jobs",
+    "ycBatch": "S20",
+    "whyListed": "YC-backed EV charging network with Shell Ventures backing; CTO is a former data scientist.",
+    "wantScore": 59,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/statiq",
+      "https://yourstory.com/2022/06/funding-series-a-ev-charging-startup-statiq-shell-ventures",
+      "https://yourstory.com/2026/02/statiq-raises-18m-tenacity-ventures"
+    ],
+    "founders": [
+      {
+        "slug": "akshit-bansal-statiq",
+        "name": "Akshit Bansal",
+        "role": "CEO",
+        "location": "Delhi NCR",
+        "bio": "Founder and CEO; an electrical engineer by education per his YC bio.",
+        "education": [
+          {
+            "institution": null,
+            "degree": null,
+            "field": "Electrical Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/statiq",
+          "https://yourstory.com/2022/06/funding-series-a-ev-charging-startup-statiq-shell-ventures"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "raghav-arora-statiq",
+        "name": "Raghav Arora",
+        "role": "CTO",
+        "location": "Delhi NCR",
+        "bio": "Co-founder and CTO; previously a data scientist at Wipro.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Wipro",
+            "title": "Data Scientist",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/statiq",
+          "https://yourstory.com/2022/06/funding-series-a-ev-charging-startup-statiq-shell-ventures"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "eka-care",
+    "name": "Eka Care",
+    "website": "https://www.eka.care",
+    "domain": "eka.care",
+    "sector": "HealthTech",
+    "tags": [
+      "health-records",
+      "abdm",
+      "ai",
+      "doctors"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "51-200",
+    "fundingNote": "$4.5M seed (2021, 3one4, Eximius, Speciale + angels); $15M led by Hummingbird Ventures (2022)",
+    "description": "Health-AI platform for personal health records and doctor tools, working to standardise India's medical records.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Founded by Goibibo's ex-CTO who led Aarogya Setu's tech; engineering-led health-AI product in Bengaluru.",
+    "wantScore": 77,
+    "sourceUrls": [
+      "https://yourstory.com/2021/05/startups-fight-covid-19-aarogya-setu-vikalp-sahni-healthcare-eka-care",
+      "https://thenasscomgccsummit2026.sched.com/speaker/vikalp_sahni.29ma9sss",
+      "https://www.biospectrumindia.com/features/85/20274/startupoftheday-83-eka-care.html",
+      "https://arival.travel/speakers/deepak-tuli/",
+      "https://yourstory.com/2022/07/healthtech-startup-eka-care-funding-hummingbird-ventures/amp"
+    ],
+    "founders": [
+      {
+        "slug": "vikalp-sahni-eka-care",
+        "name": "Vikalp Sahni",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO; NIT Silchar graduate, co-founder and former CTO of Goibibo, and tech lead on Aarogya Setu.",
+        "education": [
+          {
+            "institution": "NIT Silchar",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Goibibo",
+            "title": "Co-founder & CTO",
+            "startYear": null,
+            "endYear": 2020
+          },
+          {
+            "company": "Aarogya Setu",
+            "title": "Led technical execution",
+            "startYear": 2020,
+            "endYear": 2020
+          },
+          {
+            "company": "Eka Care",
+            "title": "Founder & CEO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/05/startups-fight-covid-19-aarogya-setu-vikalp-sahni-healthcare-eka-care",
+          "https://thenasscomgccsummit2026.sched.com/speaker/vikalp_sahni.29ma9sss"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "deepak-tuli-eka-care",
+        "name": "Deepak Tuli",
+        "role": "COO",
+        "location": null,
+        "bio": "Co-founder and COO; previously co-founder and COO of Goibibo.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Yatra",
+            "title": "Launch team",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Goibibo",
+            "title": "Co-founder & COO",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "MakeMyTrip",
+            "title": "Chief Business Officer, Experiences & Activities",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Eka Care",
+            "title": "Co-founder & COO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.biospectrumindia.com/features/85/20274/startupoftheday-83-eka-care.html",
+          "https://arival.travel/speakers/deepak-tuli/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "even-healthcare",
+    "name": "Even Healthcare",
+    "website": "https://even.in",
+    "domain": "even.in",
+    "sector": "HealthTech",
+    "tags": [
+      "managed-care",
+      "health-insurance",
+      "hospitals"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "500+",
+    "fundingNote": "$5M seed led by Khosla (2021); $30M Series A led by Khosla (Oct 2024) + $20M extension (Jan 2026); $50M Series B led by Khosla at ~$300M valuation (Oct 2026)",
+    "description": "Managed-care provider combining membership health plans with its own hospitals in Bengaluru.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Khosla/Founders Fund-backed managed-care model building its own care stack in Bengaluru.",
+    "wantScore": 67,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Even_Healthcare",
+      "https://yourstory.com/2024/10/even-healthcare-secures-30-million-series-funding"
+    ],
+    "founders": [
+      {
+        "slug": "mayank-banerjee-even-healthcare",
+        "name": "Mayank Banerjee",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; earlier built media-tech ventures in the UK and US with Matilde Giglio, including Compass News.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Compass News",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Even_Healthcare"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "matilde-giglio-even-healthcare",
+        "name": "Matilde Giglio",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; earlier built media-tech ventures including Compass News with Mayank Banerjee.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Compass News",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Even_Healthcare"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "alessandro-ialongo-even-healthcare",
+        "name": "Alessandro Ialongo",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Even Healthcare.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Even_Healthcare",
+          "https://yourstory.com/2024/10/even-healthcare-secures-30-million-series-funding"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "ultrahuman",
+    "name": "Ultrahuman",
+    "website": "https://www.ultrahuman.com",
+    "domain": "ultrahuman.com",
+    "sector": "HealthTech",
+    "tags": [
+      "wearables",
+      "smart-ring",
+      "cgm",
+      "consumer-health"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$7.5M seed (Nexus, Blume); $17.5M (Aug 2021, Alpha Wave, Steadview); $35M Series B incl. $25M equity (Mar 2024)",
+    "description": "Makes the Ultrahuman Ring and metabolic-health wearables with companion apps.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Hardware + firmware + app health-wearable company from second-time founders.",
+    "wantScore": 75,
+    "sourceUrls": [
+      "https://india.entrepreneur.com/finance/ultrahuman-raises-175-mn-series-b-funding/380422",
+      "https://longevity.technology/news/ultrahuman-bags-35m-to-advance-consumer-health-monitoring-technologies/"
+    ],
+    "founders": [
+      {
+        "slug": "mohit-kumar-ultrahuman",
+        "name": "Mohit Kumar",
+        "role": "CEO",
+        "location": null,
+        "bio": "Co-founder and CEO; second-time founder who earlier co-founded hyperlocal logistics startup Runnr (merged with Zomato in 2017).",
+        "education": [],
+        "experience": [
+          {
+            "company": "Runnr",
+            "title": "Co-founder & CEO",
+            "startYear": 2015,
+            "endYear": 2017
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/finance/ultrahuman-raises-175-mn-series-b-funding/380422",
+          "https://longevity.technology/news/ultrahuman-bags-35m-to-advance-consumer-health-monitoring-technologies/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vatsal-singhal-ultrahuman",
+        "name": "Vatsal Singhal",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; previously worked with Mohit Kumar at Runnr.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Runnr",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/finance/ultrahuman-raises-175-mn-series-b-funding/380422",
+          "https://longevity.technology/news/ultrahuman-bags-35m-to-advance-consumer-health-monitoring-technologies/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "morphle-labs",
+    "name": "Morphle Labs",
+    "website": "https://morphlelabs.com",
+    "domain": "morphlelabs.com",
+    "sector": "HealthTech",
+    "tags": [
+      "robotics",
+      "digital-pathology",
+      "medical-devices",
+      "computer-vision"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2017,
+    "teamSize": "51-200",
+    "fundingNote": "Y Combinator (W20); $5M Series A led by Inflexor Ventures (Nov 2025)",
+    "description": "Builds AI-enabled robotic whole-slide scanners and microtomes (MorphoLens, RoboTome) for cancer diagnostics.",
+    "techTags": [
+      "computer-vision",
+      "robotics"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/morphle-labs/jobs",
+    "ycBatch": "W20",
+    "whyListed": "Vision-guided robotics for pathology in Bengaluru; YC page lists a Senior Software Engineer opening.",
+    "wantScore": 83,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/morphle-labs",
+      "https://india.entrepreneur.com/news-and-trends/inflexor-ventures-leads-usd-5-mn-funding-in-healthtech/500036"
+    ],
+    "founders": [
+      {
+        "slug": "rohit-hiwale-morphle-labs",
+        "name": "Rohit Hiwale",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO; describes himself as a product and hard-tech enthusiast working on vision-guided robotics.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/morphle-labs",
+          "https://india.entrepreneur.com/news-and-trends/inflexor-ventures-leads-usd-5-mn-funding-in-healthtech/500036"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anchit-navelkar-morphle-labs",
+        "name": "Anchit Navelkar",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Named as co-founder alongside Rohit Hiwale in funding coverage.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/news-and-trends/inflexor-ventures-leads-usd-5-mn-funding-in-healthtech/500036"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "inito",
+    "name": "Inito",
+    "website": "https://www.inito.com",
+    "domain": "inito.com",
+    "sector": "HealthTech",
+    "tags": [
+      "fertility",
+      "diagnostics",
+      "hardware",
+      "ai"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2015,
+    "teamSize": "51-200",
+    "fundingNote": "$6M Series A led by Fireside Ventures; $29M Series B led by Bertelsmann India (Dec 2025), $45M total equity",
+    "description": "At-home hormone-tracking fertility monitor (smartphone reader + test strips), expanding into broader at-home diagnostics.",
+    "techTags": [
+      "machine-learning"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/inito/jobs",
+    "ycBatch": "W19",
+    "whyListed": "Hardware + ML diagnostics company; YC page lists ML Engineer and Senior Software Engineer roles in Bengaluru.",
+    "wantScore": 88,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/inito",
+      "https://www.theweek.in/health/more/2024/09/28/inito-aims-to-revolutionise-home-diagnostics-with-biotech-and-ai.html",
+      "https://acr.iitm.ac.in/iitm_news_repository/getting-expertise-is-a-big-problem-in-india-initos-aayush-rai",
+      "https://yourstory.com/2025/12/inito-raises-29-mn-to-expand-ai-powered-at-home-diagnostics"
+    ],
+    "founders": [
+      {
+        "slug": "aayush-rai-inito",
+        "name": "Aayush Rai",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO; IIT Roorkee alumnus who worked at Siemens' R&D centre.",
+        "education": [
+          {
+            "institution": "IIT Roorkee",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": 2012
+          }
+        ],
+        "experience": [
+          {
+            "company": "Siemens (R&D centre)",
+            "title": "Product development",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Inito",
+            "title": "Co-founder & CEO",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/inito",
+          "https://www.theweek.in/health/more/2024/09/28/inito-aims-to-revolutionise-home-diagnostics-with-biotech-and-ai.html",
+          "https://acr.iitm.ac.in/iitm_news_repository/getting-expertise-is-a-big-problem-in-india-initos-aayush-rai"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "varun-av-inito",
+        "name": "Varun AV",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO; IIT Madras B.Tech and M.Tech who worked at Siemens' R&D centre.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": "B.Tech + M.Tech",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Siemens (R&D centre)",
+            "title": "Researcher",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Inito",
+            "title": "Co-founder & CTO",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/inito",
+          "https://www.theweek.in/health/more/2024/09/28/inito-aims-to-revolutionise-home-diagnostics-with-biotech-and-ai.html",
+          "https://acr.iitm.ac.in/iitm_news_repository/getting-expertise-is-a-big-problem-in-india-initos-aayush-rai"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "neodocs",
+    "name": "Neodocs",
+    "website": "https://www.neodocs.in",
+    "domain": "neodocs.in",
+    "sector": "HealthTech",
+    "tags": [
+      "diagnostics",
+      "computer-vision",
+      "smartphone-lab-tests"
+    ],
+    "stage": "seed",
+    "city": "Mumbai",
+    "foundedYear": 2020,
+    "teamSize": "11-50",
+    "fundingNote": "Pre-seed from Y Combinator, 9Unicorns, Titan Capital (2021); Rs 16.6 cr seed (2024)",
+    "description": "Smartphone-based instant lab tests: users photograph a test strip and results are generated by computer vision.",
+    "techTags": [
+      "flutter",
+      "computer-vision",
+      "machine-learning"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/neodocs/jobs",
+    "ycBatch": "S21",
+    "whyListed": "YC-backed CV/ML health product by IIT Bombay founders; YC page lists a Flutter developer role.",
+    "wantScore": 74,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/neodocs",
+      "https://www.ycombinator.com/founders/488840-anurag-meena",
+      "https://yourstory.com/2021/08/healthtech-startup-neodocs-raises-pre-seed-round",
+      "https://business-standard.com/companies/start-ups/health-tech-startup-neodocs-raises-rs-16-6-cr-in-a-seed-funding-round-124020800952_1.html"
+    ],
+    "founders": [
+      {
+        "slug": "nikunj-malpani-neodocs",
+        "name": "Nikunj Malpani",
+        "role": "CEO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CEO; IIT Bombay alumnus and ex-Bain & Co.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Bain & Company",
+            "title": "Consultant",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Neodocs",
+            "title": "Co-founder & CEO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/neodocs",
+          "https://yourstory.com/2021/08/healthtech-startup-neodocs-raises-pre-seed-round"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anurag-meena-neodocs",
+        "name": "Anurag Meena",
+        "role": "COO",
+        "location": "Mumbai",
+        "bio": "Co-founder and COO; IIT Bombay alumnus and three-time medtech entrepreneur who has built hardware and software.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Dynasense Technologies",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "CareNX Innovations",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Atomberg Technologies",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Trestor Foundation",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "NanoBios Lab",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Neodocs",
+            "title": "Co-founder & COO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/founders/488840-anurag-meena",
+          "https://yourstory.com/2021/08/healthtech-startup-neodocs-raises-pre-seed-round"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "pratik-lodha-neodocs",
+        "name": "Pratik Lodha",
+        "role": "CTO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CTO; IIT Bombay alumnus and ex-PwC who worked on AI/ML models for US banks.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "PwC",
+            "title": "AI/ML models for US banks",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Neodocs",
+            "title": "Co-founder & CTO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/neodocs",
+          "https://yourstory.com/2021/08/healthtech-startup-neodocs-raises-pre-seed-round"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "seekho",
+    "name": "Seekho",
+    "website": "https://seekho.in",
+    "domain": "seekho.in",
+    "sector": "EdTech",
+    "tags": [
+      "short-video",
+      "vernacular",
+      "edutainment",
+      "consumer"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": null,
+    "fundingNote": "$28M Series B led by Bessemer with Goodwater, Lightspeed, Elevation (Sept 2025); earlier $8M Series A (Lightspeed, Elevation)",
+    "description": "Short-form video learning app in Indian languages for practical skills, on a subscription model.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Fast-growing consumer learning app from IIT Kanpur founders; Inc42 reports FY24 revenue of Rs 150 cr.",
+    "wantScore": 68,
+    "sourceUrls": [
+      "https://inc42.com/startups/how-seekho-escaped-a-near-death-blow-to-build-an-inr-600-cr-edutainment-powerhouse",
+      "https://yourstory.com/2025/09/seekho-short-video-learning-platform-funding-28-million-bessemer"
+    ],
+    "founders": [
+      {
+        "slug": "rohit-choudhary-seekho",
+        "name": "Rohit Choudhary",
+        "role": "CEO",
+        "location": null,
+        "bio": "Co-founder and CEO; IIT Kanpur graduate who was a product lead at Kuku FM.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "B.Tech",
+            "field": null,
+            "startYear": null,
+            "endYear": 2015
+          }
+        ],
+        "experience": [
+          {
+            "company": "Toppr",
+            "title": "Product manager",
+            "startYear": 2015,
+            "endYear": 2018
+          },
+          {
+            "company": "Kuku FM",
+            "title": "Product lead",
+            "startYear": 2018,
+            "endYear": 2020
+          },
+          {
+            "company": "Seekho",
+            "title": "Co-founder & CEO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/startups/how-seekho-escaped-a-near-death-blow-to-build-an-inr-600-cr-edutainment-powerhouse",
+          "https://yourstory.com/2025/09/seekho-short-video-learning-platform-funding-28-million-bessemer"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "keertay-agarwal-seekho",
+        "name": "Keertay Agarwal",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; IIT Kanpur graduate and former product growth analyst at Kuku FM.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "B.Tech",
+            "field": null,
+            "startYear": null,
+            "endYear": 2016
+          }
+        ],
+        "experience": [
+          {
+            "company": "Team Computers",
+            "title": "Business analysis consultant",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kuku FM",
+            "title": "Product growth analyst",
+            "startYear": 2019,
+            "endYear": 2020
+          },
+          {
+            "company": "Seekho",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/startups/how-seekho-escaped-a-near-death-blow-to-build-an-inr-600-cr-edutainment-powerhouse"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "yash-banwani-seekho",
+        "name": "Yash Banwani",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; IIT Kanpur graduate and former senior software developer at Kuku FM.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "B.Tech",
+            "field": null,
+            "startYear": null,
+            "endYear": 2016
+          }
+        ],
+        "experience": [
+          {
+            "company": "Next Education India",
+            "title": "Software engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kuku FM",
+            "title": "Senior software developer",
+            "startYear": 2019,
+            "endYear": 2020
+          },
+          {
+            "company": "Seekho",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/startups/how-seekho-escaped-a-near-death-blow-to-build-an-inr-600-cr-edutainment-powerhouse"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "classplus",
+    "name": "Classplus",
+    "website": "https://classplusapp.com",
+    "domain": "classplusapp.com",
+    "sector": "EdTech",
+    "tags": [
+      "creator-tools",
+      "coaching",
+      "saas"
+    ],
+    "stage": "growth",
+    "city": "Delhi NCR",
+    "foundedYear": 2018,
+    "teamSize": null,
+    "fundingNote": "$65M Series C (2021); ~$62M Series D from Alpha Wave and Tiger Global",
+    "description": "Lets tutors and coaching centres launch their own branded teaching apps for live classes, content and payments.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Large B2B2C edtech SaaS platform (later-stage).",
+    "wantScore": 46,
+    "sourceUrls": [
+      "https://inc42.com/buzz/edtech-startup-classplus-raises-62-mn-from-alpha-wave-tiger-global",
+      "https://entrepreneur.com/en-in/finance/edtech-startup-classplus-raises-65-mn-in-series-c-round/375577"
+    ],
+    "founders": [
+      {
+        "slug": "mukul-rustagi-classplus",
+        "name": "Mukul Rustagi",
+        "role": "CEO",
+        "location": null,
+        "bio": "Co-founder and CEO of Classplus.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/buzz/edtech-startup-classplus-raises-62-mn-from-alpha-wave-tiger-global",
+          "https://entrepreneur.com/en-in/finance/edtech-startup-classplus-raises-65-mn-in-series-c-round/375577"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "bhaswat-agarwal-classplus",
+        "name": "Bhaswat Agarwal",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Classplus.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://inc42.com/buzz/edtech-startup-classplus-raises-62-mn-from-alpha-wave-tiger-global",
+          "https://entrepreneur.com/en-in/finance/edtech-startup-classplus-raises-65-mn-in-series-c-round/375577"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "scaler",
+    "name": "Scaler",
+    "website": "https://www.scaler.com",
+    "domain": "scaler.com",
+    "sector": "EdTech",
+    "tags": [
+      "upskilling",
+      "software-engineering",
+      "interview-prep"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2015,
+    "teamSize": null,
+    "fundingNote": "$20M (Jan 2020, Tiger Global, Sequoia India); $55M Series B led by Lightrock India at ~$710M valuation (Feb 2022)",
+    "description": "Runs InterviewBit and Scaler, online programmes that train working software engineers and students in CS and data skills.",
+    "techTags": [
+      "python"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.scaler.com/careers/",
+    "ycBatch": null,
+    "whyListed": "Tech-education company founded by IIIT Hyderabad engineers (ex-Facebook, Fab.com); currently hiring, though open roles are non-engineering.",
+    "wantScore": 60,
+    "sourceUrls": [
+      "https://blogs.iiit.ac.in/scaler/",
+      "https://yourstory.com/2022/02/edtech-skilling-startup-funding-scaler-55million-lightrock-india-tiger-global",
+      "https://inc42.com/buzz/upskilling-startup-scaler-academy-raises-55-mn-funding-at-710-mn-valuation/",
+      "https://www.scaler.com/careers/"
+    ],
+    "founders": [
+      {
+        "slug": "abhimanyu-saxena-scaler",
+        "name": "Abhimanyu Saxena",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of InterviewBit and Scaler; IIIT Hyderabad CS alumnus who previously worked at Progress Software and Fab.com.",
+        "education": [
+          {
+            "institution": "IIIT Hyderabad",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Progress Software",
+            "title": "Programmer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Fab.com",
+            "title": null,
+            "startYear": null,
+            "endYear": 2014
+          },
+          {
+            "company": "InterviewBit / Scaler",
+            "title": "Co-founder",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://blogs.iiit.ac.in/scaler/",
+          "https://inc42.com/buzz/upskilling-startup-scaler-academy-raises-55-mn-funding-at-710-mn-valuation/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anshuman-singh-scaler",
+        "name": "Anshuman Singh",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of InterviewBit and Scaler; IIIT Hyderabad CS alumnus who helped build Facebook Messenger.",
+        "education": [
+          {
+            "institution": "IIIT Hyderabad",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Facebook",
+            "title": "Engineer (helped build Messenger; helped set up London engineering office)",
+            "startYear": null,
+            "endYear": 2014
+          },
+          {
+            "company": "InterviewBit / Scaler",
+            "title": "Co-founder",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://blogs.iiit.ac.in/scaler/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "masai-school",
+    "name": "Masai School",
+    "website": "https://www.masaischool.com",
+    "domain": "masaischool.com",
+    "sector": "EdTech",
+    "tags": [
+      "coding-bootcamp",
+      "isa",
+      "full-stack"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$2.5M pre-Series A led by Unitus (2020); $5M Series A led by Omidyar Network India (2021); ~Rs 38.6 cr later round led by India Quotient",
+    "description": "Outcome-based tech training (full-stack web and other programmes) where students pay after placement.",
+    "techTags": [
+      "javascript",
+      "react",
+      "node.js"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Full-stack training company with a technical co-founder/CTO.",
+    "wantScore": 55,
+    "sourceUrls": [
+      "https://yourstory.com/2021/03/masai-school-alternate-college-education-india-raises-5million-fund",
+      "https://inc42.com/buzz/masai-school-looks-to-bridge-skill-gap-among-indias-aspiring-techies-with-5-mn-series-a"
+    ],
+    "founders": [
+      {
+        "slug": "prateek-shukla-masai-school",
+        "name": "Prateek Shukla",
+        "role": "CEO",
+        "location": null,
+        "bio": "Co-founder and CEO of Masai School.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/03/masai-school-alternate-college-education-india-raises-5million-fund",
+          "https://inc42.com/buzz/masai-school-looks-to-bridge-skill-gap-among-indias-aspiring-techies-with-5-mn-series-a"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "nrupul-dev-masai-school",
+        "name": "Nrupul Dev",
+        "role": "CTO",
+        "location": null,
+        "bio": "Co-founder and CTO of Masai School.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/03/masai-school-alternate-college-education-india-raises-5million-fund",
+          "https://inc42.com/buzz/masai-school-looks-to-bridge-skill-gap-among-indias-aspiring-techies-with-5-mn-series-a"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "yogesh-bhat-masai-school",
+        "name": "Yogesh Bhat",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Masai School.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/03/masai-school-alternate-college-education-india-raises-5million-fund",
+          "https://inc42.com/buzz/masai-school-looks-to-bridge-skill-gap-among-indias-aspiring-techies-with-5-mn-series-a"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "codingal",
+    "name": "Codingal",
+    "website": "https://www.codingal.com",
+    "domain": "codingal.com",
+    "sector": "EdTech",
+    "tags": [
+      "k12",
+      "coding",
+      "ai-education"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "51-200",
+    "fundingNote": "Y Combinator (W21)",
+    "description": "Online after-school for kids and teens (grades 1-12) to learn AI and coding through live 1:1 and small-group classes.",
+    "techTags": [
+      "python",
+      "scratch"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/codingal/jobs",
+    "ycBatch": "W21",
+    "whyListed": "YC edtech led by HackerEarth's co-founder; hiring, though current YC listings are sales/marketing.",
+    "wantScore": 62,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/codingal"
+    ],
+    "founders": [
+      {
+        "slug": "vivek-prakash-codingal",
+        "name": "Vivek Prakash",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder; IIT Roorkee CS graduate who co-founded HackerEarth.",
+        "education": [
+          {
+            "institution": "IIT Roorkee",
+            "degree": "B.Tech + M.Tech",
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": 2013
+          }
+        ],
+        "experience": [
+          {
+            "company": "HackerEarth",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Codingal",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/codingal"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "satyam-baranwal-codingal",
+        "name": "Satyam Baranwal",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder; IIT Dhanbad alumnus who helped start a Reliance Power coal mine and built kids' coding company Skillovate Learning.",
+        "education": [
+          {
+            "institution": "IIT (ISM) Dhanbad",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Reliance Power",
+            "title": "Helped start a coal mine project",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Skillovate Learning",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Codingal",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/codingal"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "superkalam",
+    "name": "SuperKalam",
+    "website": "https://superkalam.com",
+    "domain": "superkalam.com",
+    "sector": "EdTech",
+    "tags": [
+      "ai-tutor",
+      "test-prep",
+      "llm"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2023,
+    "teamSize": "11-50",
+    "fundingNote": "$2M seed led by Y Combinator and FundersClub with Goodwater, Nurture Ventures, others (May 2024)",
+    "description": "AI-powered personal mentor for competitive-exam test prep (e.g. UPSC).",
+    "techTags": [
+      "react-native",
+      "llm"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/superkalam/jobs",
+    "ycBatch": "W23",
+    "whyListed": "Small YC AI-edtech team in Bengaluru hiring backend/full-stack and React Native (incl. interns, new grads).",
+    "wantScore": 90,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/superkalam",
+      "https://www.outlookbusiness.com/corporate/superkalam-raises-2m-in-seed-funding-led-by-ycombinator-and-fundersclub"
+    ],
+    "founders": [
+      {
+        "slug": "vimal-singh-rathore-superkalam",
+        "name": "Vimal Singh Rathore",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO; previously founded Coursavy (acquired by Unacademy in 2020) and led growth at Unacademy.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Coursavy",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": 2020
+          },
+          {
+            "company": "Unacademy",
+            "title": "Head of growth and strategy",
+            "startYear": 2020,
+            "endYear": 2023
+          },
+          {
+            "company": "SuperKalam",
+            "title": "Founder & CEO",
+            "startYear": 2023,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/superkalam",
+          "https://www.outlookbusiness.com/corporate/superkalam-raises-2m-in-seed-funding-led-by-ycombinator-and-fundersclub"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "aseem-gupta-superkalam",
+        "name": "Aseem Gupta",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Founder and CTO; previously on Razorpay's early engineering team.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Razorpay",
+            "title": "Early engineering team",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "SuperKalam",
+            "title": "Founder & CTO",
+            "startYear": 2023,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/superkalam"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "algouniversity",
+    "name": "AlgoUniversity",
+    "website": "https://algouniversity.com",
+    "domain": "algouniversity.com",
+    "sector": "EdTech",
+    "tags": [
+      "tech-education",
+      "isa",
+      "dsa"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "11-50",
+    "fundingNote": "Y Combinator (S21)",
+    "description": "Live cohort programmes that train college students for tech jobs, paid via income-share agreements.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/algouniversity/jobs",
+    "ycBatch": "S21",
+    "whyListed": "YC-backed tech-education startup; YC lists HQ Bengaluru but open roles are mostly in Hyderabad (non-engineering).",
+    "wantScore": 58,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/algouniversity"
+    ],
+    "founders": [
+      {
+        "slug": "manas-kumar-verma-algouniversity",
+        "name": "Manas Kumar Verma",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Founder of AlgoUniversity.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/algouniversity"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "swapnil-daga-algouniversity",
+        "name": "Swapnil Daga",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder; ex-Apple software engineer and former Google SRE intern who scales AlgoUniversity's teaching infrastructure.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Google",
+            "title": "SRE intern",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Apple",
+            "title": "Software engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "AlgoUniversity",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/algouniversity"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "kuku-fm",
+    "name": "Kuku FM",
+    "website": "https://kukufm.com",
+    "domain": "kukufm.com",
+    "sector": "Media",
+    "tags": [
+      "audio",
+      "micro-drama",
+      "consumer",
+      "vernacular"
+    ],
+    "stage": "series-c",
+    "city": "Mumbai",
+    "foundedYear": 2018,
+    "teamSize": null,
+    "fundingNote": "$25M Series C (Sept 2023, Fundamentum, IFC); $85M Series C led by Granite Asia at ~$500M valuation (Oct 2025)",
+    "description": "Audio-stories and short-video (Kuku TV) subscription platform in Indian languages.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Consumer content platform with an engineering-led founding team from IIT Jodhpur; CTO ex-Toppr engineering lead.",
+    "wantScore": 60,
+    "sourceUrls": [
+      "https://yourstory.com/2020/10/iit-mumbai-podcast-startup-kuku-fm-3one4",
+      "https://techcrunch.com/2025/10/15/indias-kuku-snags-85m-as-mobile-content-wars-intensify/"
+    ],
+    "founders": [
+      {
+        "slug": "lal-chand-bisu-kuku-fm",
+        "name": "Lal Chand Bisu",
+        "role": "CEO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CEO; IIT Jodhpur alumnus who earlier co-founded EasyPrep (acquired by Toppr).",
+        "education": [
+          {
+            "institution": "IIT Jodhpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "EasyPrep",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kuku FM",
+            "title": "Co-founder & CEO",
+            "startYear": 2018,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2020/10/iit-mumbai-podcast-startup-kuku-fm-3one4",
+          "https://techcrunch.com/2025/10/15/indias-kuku-snags-85m-as-mobile-content-wars-intensify/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vinod-kumar-meena-kuku-fm",
+        "name": "Vinod Kumar Meena",
+        "role": "COO",
+        "location": "Mumbai",
+        "bio": "Co-founder; IIT Jodhpur alumnus who co-founded EasyPrep (acquired by Toppr).",
+        "education": [
+          {
+            "institution": "IIT Jodhpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "EasyPrep",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kuku FM",
+            "title": "Co-founder",
+            "startYear": 2018,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2020/10/iit-mumbai-podcast-startup-kuku-fm-3one4"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vikas-goyal-kuku-fm",
+        "name": "Vikas Goyal",
+        "role": "CTO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CTO; IIT Jodhpur alumnus who led engineering for Toppr Doubts.",
+        "education": [
+          {
+            "institution": "IIT Jodhpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Toppr",
+            "title": "Engineering lead, Toppr Doubts",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kuku FM",
+            "title": "Co-founder & CTO",
+            "startYear": 2018,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2020/10/iit-mumbai-podcast-startup-kuku-fm-3one4",
+          "https://techcrunch.com/2025/10/15/indias-kuku-snags-85m-as-mobile-content-wars-intensify/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "zepto",
+    "name": "Zepto",
+    "website": "https://www.zepto.com",
+    "domain": "zepto.com",
+    "sector": "Commerce",
+    "tags": [
+      "quick-commerce",
+      "grocery",
+      "dark-stores"
+    ],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "foundedYear": 2021,
+    "teamSize": "500+",
+    "fundingNote": "$450M at $7B valuation (Oct 2025); IPO deferred in 2026 per Wikipedia",
+    "description": "10-minute grocery and essentials delivery through a network of dark stores across Indian cities.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": "W21",
+    "whyListed": "Large YC-backed quick-commerce company (one of the 4 big companies in this slice); heavy logistics/ops engineering.",
+    "wantScore": 55,
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Zepto_(company)",
+      "https://www.ycombinator.com/companies/zepto"
+    ],
+    "founders": [
+      {
+        "slug": "aadit-palicha-zepto",
+        "name": "Aadit Palicha",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO; left Stanford to build KiranaKart, which became Zepto.",
+        "education": [
+          {
+            "institution": "Stanford University",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "KiranaKart",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": 2021
+          },
+          {
+            "company": "Zepto",
+            "title": "Co-founder & CEO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Zepto_(company)",
+          "https://www.ycombinator.com/companies/zepto"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "kaivalya-vohra-zepto",
+        "name": "Kaivalya Vohra",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder; left Stanford to build KiranaKart, which became Zepto.",
+        "education": [
+          {
+            "institution": "Stanford University",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "KiranaKart",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": 2021
+          },
+          {
+            "company": "Zepto",
+            "title": "Co-founder",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Zepto_(company)",
+          "https://www.ycombinator.com/companies/zepto"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "shiprocket",
+    "name": "Shiprocket",
+    "website": "https://www.shiprocket.in",
+    "domain": "shiprocket.in",
+    "sector": "Logistics",
+    "tags": [
+      "d2c",
+      "shipping-aggregator",
+      "ecommerce-enablement"
+    ],
+    "stage": "public",
+    "city": "Delhi NCR",
+    "foundedYear": 2017,
+    "teamSize": "500+",
+    "fundingNote": "Listed on NSE/BSE on 19 Aug 2026 at a ~35% premium to its Rs 97 IPO price",
+    "description": "E-commerce enablement platform for D2C brands: shipping aggregation, fulfilment, checkout and marketing tools.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Large, recently listed logistics-tech platform (one of the 4 big companies in this slice).",
+    "wantScore": 50,
+    "sourceUrls": [
+      "https://india.entrepreneur.com/news-and-trends/shiprocket-files-updated-ipo-papers-with-sebi-for-inr-2342/500842",
+      "https://inc42.com/buzz/shiprocket-makes-bumper-market-debut-lists-at-35-premium/"
+    ],
+    "founders": [
+      {
+        "slug": "saahil-goel-shiprocket",
+        "name": "Saahil Goel",
+        "role": "CEO",
+        "location": null,
+        "bio": "Co-founder and CEO of Shiprocket.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/news-and-trends/shiprocket-files-updated-ipo-papers-with-sebi-for-inr-2342/500842",
+          "https://inc42.com/buzz/shiprocket-makes-bumper-market-debut-lists-at-35-premium/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "gautam-kapoor-shiprocket",
+        "name": "Gautam Kapoor",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Shiprocket.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/news-and-trends/shiprocket-files-updated-ipo-papers-with-sebi-for-inr-2342/500842"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vishesh-khurana-shiprocket",
+        "name": "Vishesh Khurana",
+        "role": "Co-founder",
+        "location": null,
+        "bio": "Co-founder of Shiprocket.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/news-and-trends/shiprocket-files-updated-ipo-papers-with-sebi-for-inr-2342/500842"
+        ],
+        "publicEmail": null
+      }
+    ]
+  }
+]
