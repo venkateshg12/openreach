@@ -1,0 +1,3116 @@
+[
+  {
+    "slug": "cashfree-payments",
+    "name": "Cashfree Payments",
+    "website": "https://www.cashfree.com",
+    "domain": "cashfree.com",
+    "sector": "Fintech",
+    "tags": [
+      "payments",
+      "payouts",
+      "payment-gateway"
+    ],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "foundedYear": 2015,
+    "teamSize": "51-200",
+    "fundingNote": "YC S17; $35.3M Series B led by Apis Growth Fund II (2020); later rounds reported by aggregators",
+    "description": "Payments and banking-API company for Indian businesses: payment gateway, bulk payouts, and cross-border collections.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/cashfree-payments/jobs",
+    "ycBatch": "S17",
+    "whyListed": "Large API-first payments platform founded by an IIIT-H CS engineer; YC job board lists engineering roles.",
+    "wantScore": 70,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/cashfree-payments",
+      "https://yourstory.com/2022/04/turning-point-bengaluru-fintech-startup-cashfree-payments-gateway-y-combinator",
+      "https://techcrunch.com/2020/11/23/yc-backed-cashfree-raises-35-3-million-for-its-payments-platform",
+      "https://yc-oss.github.io/api/industries/fintech.json"
+    ],
+    "founders": [
+      {
+        "slug": "akash-sinha-cashfree-payments",
+        "name": "Akash Sinha",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Cashfree Payments; IIIT Hyderabad CS graduate who previously worked at Amazon and BankBazaar.",
+        "education": [
+          {
+            "institution": "IIIT Hyderabad",
+            "degree": "Bachelor's",
+            "field": "Computer Science and Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Amazon",
+            "title": "Software engineer / tech team lead",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "BankBazaar",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Cashfree Payments",
+            "title": "Co-founder & CEO",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/cashfree-payments",
+          "https://www.entrepreneurindia.com/techshow/aiw3global/akash.php",
+          "https://startuptalky.com/cashfree-success-story/",
+          "https://cxotoday.com/press-release/cashfree-collaborates-with-ritu-kumar-to-help-the-brand-sell-globally/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "reeju-datta-cashfree-payments",
+        "name": "Reeju Datta",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Cashfree Payments focused on customer experience, sales, marketing, finance and hiring; IIT Kharagpur graduate.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "ZS Associates",
+            "title": "Consultant (data management for pharma clients)",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "FabFurnish",
+            "title": "Head of marketing",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Cashfree Payments",
+            "title": "Co-founder",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/cashfree-payments",
+          "https://startuptalky.com/cashfree-success-story/",
+          "https://cxotoday.com/press-release/cashfree-collaborates-with-ritu-kumar-to-help-the-brand-sell-globally/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "juspay",
+    "name": "Juspay",
+    "website": "https://juspay.io",
+    "domain": "juspay.io",
+    "sector": "Fintech",
+    "tags": [
+      "payments",
+      "payment-orchestration",
+      "upi",
+      "open-source"
+    ],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "foundedYear": 2012,
+    "teamSize": null,
+    "fundingNote": "$60M Series D led by Kedaara Capital with SoftBank, Accel (Apr 2025); $50M follow-on led by WestBridge at ~$1.2B valuation (Jan 2026)",
+    "description": "Payments infrastructure for enterprises and banks (checkout, payment orchestration, UPI stacks); maintains the open-source Hyperswitch payments switch.",
+    "techTags": [
+      "rust"
+    ],
+    "hiring": null,
+    "careersUrl": "https://juspay.io/careers",
+    "ycBatch": null,
+    "whyListed": "Deeply engineering-led payments infra company with large open-source footprint (Hyperswitch, written in Rust).",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://juspay.io/about.md",
+      "https://india.entrepreneur.com/news-and-trends/juspay-raises-usd-60-million-in-series-d-round-led-by/489620",
+      "https://yourstory.com/2026/01/juspay-valued-at-12b-after-securing-50m-from-westbridge",
+      "https://github.com/juspay/hyperswitch"
+    ],
+    "founders": [
+      {
+        "slug": "vimal-kumar-juspay",
+        "name": "Vimal Kumar",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Juspay.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://juspay.io/about.md"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sheetal-lalwani-juspay",
+        "name": "Sheetal Lalwani",
+        "role": "COO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and COO of Juspay.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://juspay.io/about.md",
+          "https://www.outlookbusiness.com/news/softbank-backed-juspay-turns-profitable-with-62-cr-in-fy25"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "smallcase",
+    "name": "smallcase",
+    "website": "https://www.smallcase.com",
+    "domain": "smallcase.com",
+    "sector": "Fintech",
+    "tags": [
+      "wealthtech",
+      "investing",
+      "model-portfolios",
+      "brokerage-apis"
+    ],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "foundedYear": 2015,
+    "teamSize": null,
+    "fundingNote": "$40M Series C led by Faering Capital with Amazon, Premji Invest (Aug 2021); $50M Series D led by Elev8 (2025)",
+    "description": "Platform for buying curated model stock/ETF portfolios ('smallcases') through partner brokers, plus investing APIs used by brokers and fintechs.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://app.pyjamahr.com/careers?company=smallcase&company_uuid=2615584222",
+    "ycBatch": null,
+    "whyListed": "Product-heavy wealthtech that integrates with many brokers via APIs; three IIT Kharagpur founders.",
+    "wantScore": 62,
+    "sourceUrls": [
+      "https://www.smallcase.com/about",
+      "https://yourstory.com/2021/08/funding-smallcase-raises-series-c-faering-capital-amazon-premji-invest",
+      "https://india.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"
+    ],
+    "founders": [
+      {
+        "slug": "vasanth-kamath-smallcase",
+        "name": "Vasanth Kamath",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of smallcase; IIT Kharagpur economics post-graduate who was an early employee at Tracxn.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": "Post-graduate",
+            "field": "Economics",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Tracxn",
+            "title": "Early employee / analyst",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "smallcase",
+            "title": "Co-founder & CEO",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://entrepreneurindia.com/35under35/2020/vasanth.php",
+          "https://india.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anugrah-shrivastava-smallcase",
+        "name": "Anugrah Shrivastava",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of smallcase; IIT Kharagpur alumnus who previously built stock portfolios for institutional investors at Nomura.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Nomura",
+            "title": "Built stock portfolios for institutional investors",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "smallcase",
+            "title": "Co-founder",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "rohan-gupta-smallcase",
+        "name": "Rohan Gupta",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of smallcase; IIT Kharagpur alumnus and former technologist at Goldman Sachs.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Goldman Sachs",
+            "title": "Technology",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "smallcase",
+            "title": "Co-founder",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "algotest",
+    "name": "AlgoTest",
+    "website": "https://algotest.in",
+    "domain": "algotest.in",
+    "sector": "Fintech",
+    "tags": [
+      "options-trading",
+      "backtesting",
+      "no-code",
+      "retail-trading"
+    ],
+    "stage": "seed",
+    "city": "Delhi NCR",
+    "foundedYear": 2021,
+    "teamSize": "11-50",
+    "fundingNote": "YC S22; pre-seed/seed amount reported inconsistently by aggregators (~$0.5M)",
+    "description": "No-code options backtesting, paper trading and algorithmic execution platform for Indian retail derivatives traders.",
+    "techTags": [
+      "react"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/algotest/jobs",
+    "ycBatch": "S22",
+    "whyListed": "Low-latency trading tech built by an ex-HFT engineer; hiring founding frontend (React) and full-stack engineers.",
+    "wantScore": 76,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/algotest",
+      "https://yc-oss.github.io/api/industries/fintech.json",
+      "https://www.ycombinator.com/launches/Gsj-algotest-algorithmic-trading-platform-for-india-s-day-traders"
+    ],
+    "founders": [
+      {
+        "slug": "raghav-malik-algotest",
+        "name": "Raghav Malik",
+        "role": "CEO",
+        "location": "Delhi NCR",
+        "bio": "Founder and CEO of AlgoTest; former New York options market-maker who built low-latency trading software for Indian HFT firms.",
+        "education": [
+          {
+            "institution": "University of Waterloo",
+            "degree": "Bachelor's",
+            "field": "Mathematics",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Columbia University",
+            "degree": "Master's",
+            "field": "Financial Engineering",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Options market-maker (New York)",
+            "title": "Options market-maker",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Indian HFT firms",
+            "title": "Built low-latency trading software",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "AlgoTest",
+            "title": "Founder & CEO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/rogue_hft"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/algotest"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "bimaplan",
+    "name": "Bimaplan",
+    "website": "https://www.bimaplan.co",
+    "domain": "bimaplan.co",
+    "sector": "Fintech",
+    "tags": [
+      "insurtech",
+      "micro-insurance",
+      "bharat"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "11-50",
+    "fundingNote": "YC W21; $500K seed (Titan Capital, Mar 2021); $2.5M pre-Series A led by Amino Capital and Goodwater Capital (Jun 2021)",
+    "description": "Affordable micro-insurance products for low-income Indian households, distributed via a mobile-first platform.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "W21",
+    "whyListed": "Insurtech for the next billion users led by a second-time founder (Carcrew exit).",
+    "wantScore": 50,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/bimaplan",
+      "https://yourstory.com/2021/03/funding-micro-insurance-startup-bimaplan-titan-capital-ycombinator",
+      "https://inc42.com/buzz/micro-insurance-startup-bimaplan-raises-2-5-mn-from-global-vcs"
+    ],
+    "founders": [
+      {
+        "slug": "vikul-goyal-bimaplan",
+        "name": "Vikul Goyal",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder of Bimaplan; previously founded Carcrew (acquired by TVS) and was an investment professional at Bessemer Venture Partners.",
+        "education": [
+          {
+            "institution": "IIT Guwahati",
+            "degree": "Undergraduate",
+            "field": "Mechanical Engineering",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Harvard Business School",
+            "degree": "MBA",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Bessemer Venture Partners",
+            "title": "Investment professional",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "GSF Accelerator",
+            "title": "Investment professional",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Carcrew",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Bimaplan",
+            "title": "Founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/GoyalVikul"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/bimaplan",
+          "https://yourstory.com/2021/03/funding-micro-insurance-startup-bimaplan-titan-capital-ycombinator"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "fampay",
+    "name": "FamPay",
+    "website": "https://fampay.in",
+    "domain": "fampay.in",
+    "sector": "Fintech",
+    "tags": [
+      "neobank",
+      "teens",
+      "upi",
+      "payments"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": "11-50",
+    "fundingNote": "YC S19; $4.7M seed (2020); $38M Series A led by Elevation Capital with General Catalyst, Greenoaks, Sequoia India (Jun 2021)",
+    "description": "Payments and banking app for teenagers in India (UPI and card payments without a bank account).",
+    "techTags": [
+      "sre"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/fampay/jobs",
+    "ycBatch": "S19",
+    "whyListed": "Consumer fintech at scale built by IIT Roorkee engineers straight out of college; YC job board lists an SRE role.",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/fampay",
+      "https://techcrunch.com/2021/06/15/fampay-a-fintech-aimed-at-teens-in-india-raises-38-million",
+      "https://yourstory.com/2020/08/fintech-startup-fampay-iit-roorkee-alumni"
+    ],
+    "founders": [
+      {
+        "slug": "sambhav-jain-fampay",
+        "name": "Sambhav Jain",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of FamPay, building payments for teenagers in India; IIT Roorkee 2019 graduate.",
+        "education": [
+          {
+            "institution": "IIT Roorkee",
+            "degree": "Engineering degree",
+            "field": null,
+            "startYear": null,
+            "endYear": 2019
+          }
+        ],
+        "experience": [
+          {
+            "company": "Startups (final-year internships)",
+            "title": "Intern",
+            "startYear": null,
+            "endYear": 2019
+          },
+          {
+            "company": "FamPay",
+            "title": "Co-founder",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/_SambhavJain_"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/fampay",
+          "https://techcrunch.com/2021/06/15/fampay-a-fintech-aimed-at-teens-in-india-raises-38-million",
+          "https://yourstory.com/2020/08/fintech-startup-fampay-iit-roorkee-alumni"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "kush-taneja-fampay",
+        "name": "Kush Taneja",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founded FamPay at 21; per his YC bio he stepped down from day-to-day operations after FamPay became profitable.",
+        "education": [
+          {
+            "institution": "IIT Roorkee",
+            "degree": "Engineering degree",
+            "field": null,
+            "startYear": null,
+            "endYear": 2019
+          }
+        ],
+        "experience": [
+          {
+            "company": "Startups (final-year internships)",
+            "title": "Intern",
+            "startYear": null,
+            "endYear": 2019
+          },
+          {
+            "company": "FamPay",
+            "title": "Co-founder",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/kushxtaneja"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/fampay",
+          "https://techcrunch.com/2021/06/15/fampay-a-fintech-aimed-at-teens-in-india-raises-38-million",
+          "https://yourstory.com/2020/08/fintech-startup-fampay-iit-roorkee-alumni"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "gromo",
+    "name": "GroMo",
+    "website": "https://www.gromo.in",
+    "domain": "gromo.in",
+    "sector": "Fintech",
+    "tags": [
+      "distribution",
+      "insurance",
+      "credit-cards",
+      "agents"
+    ],
+    "stage": "series-a",
+    "city": "Delhi NCR",
+    "foundedYear": 2020,
+    "teamSize": "51-200",
+    "fundingNote": "YC W21; $11M Series A led by SIG Venture Capital (Sep 2022)",
+    "description": "App that lets independent agents sell financial products (credit cards, insurance, loans, accounts) from 100+ partners across tier-2+ India.",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/gromo/jobs",
+    "ycBatch": "W21",
+    "whyListed": "Distribution fintech with 1M+ agents; open roles skew to growth/BD rather than engineering.",
+    "wantScore": 55,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/gromo",
+      "https://yourstory.com/2022/09/fintech-startup-gromo-series-a-funding-sig-venture-capital"
+    ],
+    "founders": [
+      {
+        "slug": "ankit-khandelwal-gromo",
+        "name": "Ankit Khandelwal",
+        "role": "CEO",
+        "location": "Delhi NCR",
+        "bio": "Founder and CEO of GroMo; previously founding member and COO of Unicommerce and co-founder of Priyaasi (acquired by Mensa Brands).",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Hedge fund",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Unicommerce",
+            "title": "Founding member & COO",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Priyaasi",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "GroMo",
+            "title": "Founder & CEO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/gromo",
+          "https://yourstory.com/2022/09/fintech-startup-gromo-series-a-funding-sig-venture-capital"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "darpan-khurana-gromo",
+        "name": "Darpan Khurana",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of GroMo; previously in strategy and business intelligence at Snapdeal and Housing.com, and a software engineer at Oracle.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Oracle",
+            "title": "Software Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Snapdeal",
+            "title": "Strategy & Business Intelligence",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Housing.com",
+            "title": "Strategy & Business Intelligence",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "GroMo",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/me_DKhurana"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/gromo",
+          "https://yourstory.com/2022/09/fintech-startup-gromo-series-a-funding-sig-venture-capital"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "infinity",
+    "name": "Infinity",
+    "website": "https://www.infinityapp.in",
+    "domain": "infinityapp.in",
+    "sector": "Fintech",
+    "tags": [
+      "cross-border",
+      "business-banking",
+      "multi-currency",
+      "smb"
+    ],
+    "stage": "pre-seed",
+    "city": "Bengaluru",
+    "foundedYear": 2023,
+    "teamSize": "11-50",
+    "fundingNote": "YC W24; $1.9M pre-seed from YC, Liquid 2 Ventures, Script Capital (Feb 2025)",
+    "description": "Business banking for cross-border Indian SMBs and startups: multi-currency accounts, international collections and payouts.",
+    "techTags": [
+      "backend"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/infinity/jobs",
+    "ycBatch": "W24",
+    "whyListed": "Early cross-border payments infra with an ex-Amazon payments engineer as CTO; hiring a backend engineer.",
+    "wantScore": 79,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/infinity",
+      "https://www.infinityapp.in/about-us",
+      "https://yourstory.com/2025/02/exclusive-y-combinator-cross-border-payments-fintech-startup-infinity-bags-pre-seed-funding"
+    ],
+    "founders": [
+      {
+        "slug": "sourav-choraria-infinity",
+        "name": "Sourav Choraria",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO of Infinity; former head of growth at Paytm Money and co-founder of healthcare analytics firm ClinMD.",
+        "education": [],
+        "experience": [
+          {
+            "company": "ClinMD",
+            "title": "Co-founder",
+            "startYear": 2016,
+            "endYear": null
+          },
+          {
+            "company": "Paytm Money",
+            "title": "Head of Growth",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Infinity",
+            "title": "Founder & CEO",
+            "startYear": 2023,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/infinity",
+          "https://yourstory.com/2025/02/exclusive-y-combinator-cross-border-payments-fintech-startup-infinity-bags-pre-seed-funding"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sidharth-choraria-infinity",
+        "name": "Sidharth Choraria",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Founder and CTO of Infinity; ex-Amazon engineer and PM who launched the Amazon Appstore in-app purchase module and built developer payouts across 135 countries.",
+        "education": [
+          {
+            "institution": "Birla Institute of Technology",
+            "degree": "Bachelor's",
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Indian School of Business",
+            "degree": "MBA",
+            "field": "Finance",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "MakeMyTrip",
+            "title": "Platform Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Paytm Travel",
+            "title": "Founding engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Amazon",
+            "title": "Engineer and Product Manager, Appstore",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Infinity",
+            "title": "Founder & CTO",
+            "startYear": 2023,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/sidharth9932"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/infinity",
+          "https://yourstory.com/2025/02/exclusive-y-combinator-cross-border-payments-fintech-startup-infinity-bags-pre-seed-funding"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "inferedge",
+    "name": "InferEdge",
+    "website": "https://www.inferedge.com",
+    "domain": "inferedge.com",
+    "sector": "Fintech",
+    "tags": [
+      "ai-agents",
+      "asset-management",
+      "buy-side",
+      "forward-deployed"
+    ],
+    "stage": "seed",
+    "city": "Mumbai",
+    "foundedYear": 2021,
+    "teamSize": "11-50",
+    "fundingNote": "YC W22; amount undisclosed",
+    "description": "Agentic AI workflows for investment firms (research, portfolio analytics, risk, client servicing), delivered by forward-deployed engineers. Formerly Harmoney.",
+    "techTags": [
+      "ai",
+      "llm"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/inferedge/jobs",
+    "ycBatch": "W22",
+    "whyListed": "Applied-AI fintech run by ex-Goldman quants from IIT Bombay; hiring an AI platform software engineer.",
+    "wantScore": 80,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/inferedge",
+      "https://www.inferedge.com"
+    ],
+    "founders": [
+      {
+        "slug": "aditya-mehta-inferedge",
+        "name": "Aditya Mehta",
+        "role": "CEO",
+        "location": "Mumbai",
+        "bio": "Founder/CEO of InferEdge; former Goldman Sachs quant and core-team member at PaySense; IIT Bombay silver medalist.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Goldman Sachs",
+            "title": "Quant",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "PaySense",
+            "title": "Core team",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "InferEdge",
+            "title": "Founder & CEO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/adityamehta1990"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/inferedge"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "amal-dani-inferedge",
+        "name": "Amal Dani",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of InferEdge; built portfolio-management tech at Goldman Sachs and trading strategies at a hedge fund.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Goldman Sachs",
+            "title": "Portfolio management technology",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Hedge fund (~$2B AUM)",
+            "title": "Data-driven trading strategies",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "InferEdge",
+            "title": "Co-founder",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/inferedge"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "omkar-ghaisas-inferedge",
+        "name": "Omkar Ghaisas",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of InferEdge leading business development; eight years in corporate finance and wealth management before founding.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Corporate finance and wealth management roles",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "InferEdge",
+            "title": "Co-founder, business development",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/inferedge"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "kodo",
+    "name": "Kodo",
+    "website": "https://www.kodo.com",
+    "domain": "kodo.com",
+    "sector": "Fintech",
+    "tags": [
+      "corporate-cards",
+      "spend-management",
+      "b2b"
+    ],
+    "stage": "seed",
+    "city": "Mumbai",
+    "foundedYear": 2019,
+    "teamSize": "11-50",
+    "fundingNote": "YC W21; $8.75M seed from Brex, Goat Capital, Pioneer Fund and others (May 2021)",
+    "description": "Corporate cards and spend-management software for Indian businesses.",
+    "techTags": [
+      "devops",
+      "qa",
+      "ai"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/kodo/jobs",
+    "ycBatch": "W21",
+    "whyListed": "B2B spend platform backed by Brex; YC job board lists DevOps, SDET and senior AI engineer roles.",
+    "wantScore": 68,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/kodo",
+      "https://yourstory.com/2021/05/funding-fintech-startup-kodo-seed-round-brex-y-combinator-goat-capital"
+    ],
+    "founders": [
+      {
+        "slug": "deepti-sanghi-kodo",
+        "name": "Deepti Sanghi",
+        "role": "CEO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CEO of Kodo.",
+        "education": [],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/deeptisanghi"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/kodo",
+          "https://yourstory.com/2021/05/funding-fintech-startup-kodo-seed-round-brex-y-combinator-goat-capital"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "gaurav-thapa-kodo",
+        "name": "Gaurav Thapa",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Kodo.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/05/funding-fintech-startup-kodo-seed-round-brex-y-combinator-goat-capital"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "primevault",
+    "name": "PrimeVault",
+    "website": "https://www.primevault.com",
+    "domain": "primevault.com",
+    "sector": "Fintech",
+    "tags": [
+      "stablecoins",
+      "digital-assets",
+      "custody",
+      "payments-infra"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2022,
+    "teamSize": "11-50",
+    "fundingNote": "YC S22; seed amount reported inconsistently by aggregators",
+    "description": "Infrastructure for enterprises and financial institutions to run stablecoin payments, tokenisation, custody and crypto brokerage.",
+    "techTags": [
+      "backend"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/primevault/jobs",
+    "ycBatch": "S22",
+    "whyListed": "Infra-heavy digital-asset platform by ex-Rippling PM and tech lead; hiring backend engineers.",
+    "wantScore": 80,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/primevault",
+      "https://yc-oss.github.io/api/industries/fintech.json"
+    ],
+    "founders": [
+      {
+        "slug": "prashant-upadhyay-primevault",
+        "name": "Prashant Upadhyay",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of PrimeVault; previously the first PM at Rippling, building payroll, payments, compliance and accounting products.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Rippling",
+            "title": "First Product Manager",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "PrimeVault",
+            "title": "Co-founder",
+            "startYear": 2022,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/prashantupd"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/primevault"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vivek-kumar-primevault",
+        "name": "Vivek Kumar",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of PrimeVault; former tech lead at Rippling.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Rippling",
+            "title": "Tech Lead",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "PrimeVault",
+            "title": "Co-founder",
+            "startYear": 2022,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/vivek_kumar_15"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/primevault"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "salt",
+    "name": "SALT",
+    "website": "https://salt.pe",
+    "domain": "salt.pe",
+    "sector": "Fintech",
+    "tags": [
+      "cross-border",
+      "b2b-payments",
+      "exporters",
+      "compliance"
+    ],
+    "stage": "pre-seed",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "11-50",
+    "fundingNote": "YC W22; $500K pre-seed from angels (Oct 2021)",
+    "description": "Cross-border payments, documentation and compliance platform for Indian exporters and importers.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "W22",
+    "whyListed": "Cross-border B2B payments for SMEs; founders recognised in Forbes 30 Under 30.",
+    "wantScore": 58,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/salt",
+      "https://yourstory.com/2021/10/funding-cross-border-payments-platform-salt-pre-seed-round"
+    ],
+    "founders": [
+      {
+        "slug": "ankit-parasher-salt",
+        "name": "Ankit Parasher",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of SALT; previously co-founded logistics platform LetsTransport.",
+        "education": [
+          {
+            "institution": "IIT Kharagpur",
+            "degree": "Bachelor's",
+            "field": "Electronics Engineering",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "IIT Kharagpur",
+            "degree": "LLB",
+            "field": "Law",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "LetsTransport",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "SALT",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/AnkitParasher"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/salt"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "udita-pal-salt",
+        "name": "Udita Pal",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of SALT leading product, growth and brand; previously a freelance marketer.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Freelance",
+            "title": "Marketing",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "SALT",
+            "title": "Co-founder",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/i_Udita"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/salt",
+          "https://yourstory.com/2021/10/funding-cross-border-payments-platform-salt-pre-seed-round"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "xpay",
+    "name": "xPay",
+    "website": "https://www.xpaycheckout.com",
+    "domain": "xpaycheckout.com",
+    "sector": "Fintech",
+    "tags": [
+      "cross-border",
+      "merchant-of-record",
+      "saas-billing",
+      "sales-tax"
+    ],
+    "stage": "pre-seed",
+    "city": "Bengaluru",
+    "foundedYear": 2024,
+    "teamSize": "1-10",
+    "fundingNote": "YC W24; ~$500K (YC standard deal)",
+    "description": "International payment acceptance, billing ops and sales tax handling for Indian SaaS businesses selling abroad (merchant-of-record model).",
+    "techTags": [],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/xpay/jobs",
+    "ycBatch": "W24",
+    "whyListed": "Tiny team building cross-border payments infra; tech co-founder from Observe.AI and Flipkart.",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/xpay",
+      "https://yc-oss.github.io/api/industries/fintech.json"
+    ],
+    "founders": [
+      {
+        "slug": "aniket-gupta-xpay",
+        "name": "Aniket Gupta",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Founder and CEO of xPay; previously started DisruptX Labs, a dev studio, and ingig, a live-streaming platform for musicians.",
+        "education": [],
+        "experience": [
+          {
+            "company": "DisruptX Labs",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "ingig",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "xPay",
+            "title": "Founder & CEO",
+            "startYear": 2024,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/theaniketg"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/xpay"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "rakshit-bansal-xpay",
+        "name": "Rakshit Bansal",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of xPay; led tech teams at Observe.AI and Flipkart.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Flipkart",
+            "title": "Engineering",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Observe.AI",
+            "title": "Engineering",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "xPay",
+            "title": "Co-founder",
+            "startYear": 2024,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/xpay"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "yenmo",
+    "name": "Yenmo",
+    "website": "https://yenmo.in",
+    "domain": "yenmo.in",
+    "sector": "Fintech",
+    "tags": [
+      "lending",
+      "loan-against-mutual-funds",
+      "consumer-credit"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2023,
+    "teamSize": "1-10",
+    "fundingNote": "YC W24; $500K led by YC (Mar 2024); INR 9.2 Cr round led by YC with Pioneer Fund, Zaka VC (2025)",
+    "description": "Instant digital loans against mutual funds and shares.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "W24",
+    "whyListed": "Lean lending product with a BrowserStack-engineer CTO.",
+    "wantScore": 64,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/yenmo",
+      "https://www.ycombinator.com/launches/KTr-yenmo-instant-loans-against-investments",
+      "https://fintech.global/2024/03/25/instant-loan-provider-yenmo-raises-500000-from-y-combinator-to-revolutionise-lending-in-india/",
+      "https://entrackr.com/snippets/yenmo-raises-rs-92-cr-led-by-y-combinator-8839320"
+    ],
+    "founders": [
+      {
+        "slug": "ashutosh-purohit-yenmo",
+        "name": "Ashutosh Purohit",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Yenmo; built Navi's mutual fund arm and was on Swiggy's city-expansion team.",
+        "education": [
+          {
+            "institution": "BITS Pilani",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Swiggy",
+            "title": "Expansion team",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Navi",
+            "title": "Led mutual fund business",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Yenmo",
+            "title": "Co-founder & CEO",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/ashutoshpuro97"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/yenmo",
+          "https://www.businessoutreach.in/financial-solutions-with-yenmo/"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "aryan-agarwal-yenmo",
+        "name": "Aryan Agarwal",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Yenmo; former BrowserStack software developer who also ran an algorithmic capital management firm.",
+        "education": [
+          {
+            "institution": "BITS Pilani, Goa campus",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "BrowserStack",
+            "title": "Software Developer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Aryan Capital",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Yenmo",
+            "title": "Co-founder & CTO",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/AryanAg15"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/yenmo",
+          "https://www.businessoutreach.in/financial-solutions-with-yenmo/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "paasa",
+    "name": "Paasa",
+    "website": "https://paasa.com",
+    "domain": "paasa.com",
+    "sector": "Fintech",
+    "tags": [
+      "global-investing",
+      "lrs",
+      "wealthtech"
+    ],
+    "stage": "pre-seed",
+    "city": "Delhi NCR",
+    "foundedYear": 2024,
+    "teamSize": "11-50",
+    "fundingNote": "YC S24; $750K initial round per YourStory (other aggregators differ)",
+    "description": "Lets Indians invest in US/global stocks, ETFs and strategies, handling LRS paperwork and compliance.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://www.ycombinator.com/companies/paasa/jobs",
+    "ycBatch": "S24",
+    "whyListed": "Young engineering-led team (Berkeley EECS, ex-SoFi) building global investing infra.",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/paasa",
+      "https://yourstory.com/2026/01/how-paasa-is-simplifying-overseas-investment-for-indians"
+    ],
+    "founders": [
+      {
+        "slug": "nitish-sahni-paasa",
+        "name": "Nitish Sahni",
+        "role": "CEO",
+        "location": "Delhi NCR",
+        "bio": "Founder and CEO of Paasa; former software engineer at SoFi and UC Berkeley EECS 2023 graduate.",
+        "education": [
+          {
+            "institution": "UC Berkeley",
+            "degree": null,
+            "field": "EECS",
+            "startYear": null,
+            "endYear": 2023
+          }
+        ],
+        "experience": [
+          {
+            "company": "SoFi",
+            "title": "Software Engineer",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Paasa",
+            "title": "Founder & CEO",
+            "startYear": 2024,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://x.com/nitsahn"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/paasa",
+          "https://yourstory.com/2026/01/how-paasa-is-simplifying-overseas-investment-for-indians"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sparsh-sharma-paasa",
+        "name": "Sparsh Sharma",
+        "role": "CPO",
+        "location": "Delhi NCR",
+        "bio": "Co-founder and chief product officer of Paasa; engineering background at UiPath and SoFi.",
+        "education": [
+          {
+            "institution": "California College of the Arts",
+            "degree": null,
+            "field": "Interaction Design",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "UiPath",
+            "title": "Engineering",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "SoFi",
+            "title": "Engineering",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Paasa",
+            "title": "Co-founder & CPO",
+            "startYear": 2024,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/paasa",
+          "https://yourstory.com/2026/01/how-paasa-is-simplifying-overseas-investment-for-indians"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "kosh",
+    "name": "Kosh",
+    "website": "https://getkosh.com",
+    "domain": "getkosh.com",
+    "sector": "Fintech",
+    "tags": [
+      "lending",
+      "group-loans",
+      "blue-collar",
+      "microfinance"
+    ],
+    "stage": "seed",
+    "city": "Delhi NCR",
+    "foundedYear": 2019,
+    "teamSize": "51-200",
+    "fundingNote": "YC W20; total funding reported inconsistently by aggregators",
+    "description": "Digital joint-liability group loans for blue-collar workers in India.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "W20",
+    "whyListed": "Credit for blue-collar workers built by two IIT Delhi / Goldman Sachs alumni.",
+    "wantScore": 52,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/kosh",
+      "https://techcrunch.com/2020/03/19/y-combinator-backed-kosh-is-a-neobank-for-blue-collar-workers-in-india"
+    ],
+    "founders": [
+      {
+        "slug": "sahil-bansal-kosh",
+        "name": "Sahil Bansal",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of Kosh managing sales and operations; former quant strat at Goldman Sachs.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": 2014
+          }
+        ],
+        "experience": [
+          {
+            "company": "Goldman Sachs",
+            "title": "Quant Strat, Investment Banking Division",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kosh",
+            "title": "Co-founder",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/kosh"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "aayush-goel-kosh",
+        "name": "Aayush Goel",
+        "role": "Co-founder",
+        "location": "Delhi NCR",
+        "bio": "Co-founder of Kosh; ex-Goldman Sachs and Forbes 30 Under 30 Asia.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Goldman Sachs",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kosh",
+            "title": "Co-founder",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/kosh"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "medpiper",
+    "name": "MedPiper Technologies",
+    "website": "https://www.medpiper.com",
+    "domain": "medpiper.com",
+    "sector": "Fintech",
+    "tags": [
+      "insurtech",
+      "commercial-insurance",
+      "trade-credit",
+      "risk"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "51-200",
+    "fundingNote": "YC S20; amount undisclosed",
+    "description": "Commercial insurance and risk infrastructure for businesses, starting with trade credit and receivables protection.",
+    "techTags": [
+      "ai"
+    ],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "S20",
+    "whyListed": "Insurance/risk infrastructure play; YC lists it under AI and infrastructure.",
+    "wantScore": 56,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/medpiper-technologies-inc"
+    ],
+    "founders": [
+      {
+        "slug": "nitthin-chandran-nair-medpiper",
+        "name": "Nitthin Chandran Nair",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of MedPiper, building technology-native commercial insurance and risk infrastructure.",
+        "education": [],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://www.twitter.com/nitthin"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/medpiper-technologies-inc"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "pranay-suyash-medpiper",
+        "name": "Pranay Suyash",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of MedPiper; previously a business consultant building sales and distribution products.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Business consulting",
+            "title": "Business Consultant",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/medpiper-technologies-inc"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "decentro",
+    "name": "Decentro",
+    "website": "https://decentro.tech",
+    "domain": "decentro.tech",
+    "sector": "Fintech",
+    "tags": [
+      "banking-apis",
+      "kyc",
+      "payments",
+      "embedded-finance"
+    ],
+    "stage": "series-a",
+    "city": "Bengaluru",
+    "foundedYear": 2020,
+    "teamSize": "11-50",
+    "fundingNote": "YC S20; $1.7M seed/angel; $4.7M Series A led by Rapyd Ventures (Oct 2022)",
+    "description": "API platform for banking integrations: virtual accounts, KYC/verification, collections and payouts, cards and lending.",
+    "techTags": [
+      "apis"
+    ],
+    "hiring": null,
+    "careersUrl": "https://www.ycombinator.com/companies/decentro/jobs",
+    "ycBatch": "S20",
+    "whyListed": "Pure API-infra fintech ('Plaid for India'); reported profitable at Series A.",
+    "wantScore": 72,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/decentro",
+      "https://techcrunch.com/2022/10/31/y-combinator-backed-decentro-fintech-series-a-funding"
+    ],
+    "founders": [
+      {
+        "slug": "rohit-taneja-decentro",
+        "name": "Rohit Taneja",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Decentro; previously co-founded social payments platform Mypoolin, acquired by Wibmo.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Mypoolin",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Decentro",
+            "title": "Co-founder & CEO",
+            "startYear": 2020,
+            "endYear": null
+          }
+        ],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/sunnyboyrohit"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/decentro",
+          "https://techcrunch.com/2022/10/31/y-combinator-backed-decentro-fintech-series-a-funding"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "pratik-daudkhane-decentro",
+        "name": "Pratik Daudkhane",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Decentro.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://techcrunch.com/2022/10/31/y-combinator-backed-decentro-fintech-series-a-funding"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "jar",
+    "name": "Jar",
+    "website": "https://www.myjar.app",
+    "domain": "myjar.app",
+    "sector": "Fintech",
+    "tags": [
+      "savings",
+      "digital-gold",
+      "consumer"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2021,
+    "teamSize": null,
+    "fundingNote": "$4.5M led by Tribe Capital and Arkam (2021); $22.6M Series B led by Tiger Global (2022); later rounds reported",
+    "description": "Micro-savings app that auto-saves spare change into digital gold.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Large consumer fintech with a technical CEO (ex-Head of Technology at Bounce).",
+    "wantScore": 58,
+    "sourceUrls": [
+      "https://techcrunch.com/2021/08/31/tribe-and-arkam-back-jar-app-to-help-millions-in-india-start-their-savings-journey",
+      "https://india.entrepreneur.com/entrepreneurs/from-survival-to-simplifying-savings",
+      "https://theprint.in/ani-press-releases/jar-indias-first-micro-savings-app-raises-usd-22-6-million-in-tiger-global-led-series-b-funding-at-over-usd-300-million-valuation/1090197/"
+    ],
+    "founders": [
+      {
+        "slug": "nishchay-ag-jar",
+        "name": "Nishchay AG",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Jar; previously a director at mobility startup Bounce.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Bounce",
+            "title": "Director",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Jar",
+            "title": "Co-founder & CEO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://techcrunch.com/2021/08/31/tribe-and-arkam-back-jar-app-to-help-millions-in-india-start-their-savings-journey"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "misbah-ashraf-jar",
+        "name": "Misbah Ashraf",
+        "role": "CPO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CPO of Jar; previously co-founded Marsplay (sold to Foxy) and fintech wallet Cibola.",
+        "education": [
+          {
+            "institution": "Amity University, Noida",
+            "degree": null,
+            "field": "Computer Science",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Cibola",
+            "title": "Co-founder",
+            "startYear": 2014,
+            "endYear": null
+          },
+          {
+            "company": "Marsplay",
+            "title": "Co-founder",
+            "startYear": 2017,
+            "endYear": null
+          },
+          {
+            "company": "Jar",
+            "title": "Co-founder & CPO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://india.entrepreneur.com/entrepreneurs/from-survival-to-simplifying-savings",
+          "https://techcrunch.com/2021/08/31/tribe-and-arkam-back-jar-app-to-help-millions-in-india-start-their-savings-journey"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "hyperface",
+    "name": "Hyperface",
+    "website": "https://www.hyperface.co",
+    "domain": "hyperface.co",
+    "sector": "Fintech",
+    "tags": [
+      "credit-cards",
+      "card-issuing",
+      "credit-infra"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2021,
+    "teamSize": null,
+    "fundingNote": "$1.3M (Kunal Shah, Better Capital, GFC; Oct 2021); $9M seed led by 3one4 Capital with Flipkart Ventures (Jul 2022)",
+    "description": "Credit-card-as-a-service platform that lets banks and brands launch card programmes in weeks.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Card-issuing infrastructure led by a Juspay co-founder.",
+    "wantScore": 66,
+    "sourceUrls": [
+      "https://yourstory.com/2022/07/bengaluru-credit-card-as-a-service-platform-hyperface-seed-round-3one4capital",
+      "https://yourstory.com/2021/10/funding-fintech-startup-hyperface-kunal-shah-gfc-better-capital"
+    ],
+    "founders": [
+      {
+        "slug": "ramanathan-rv-hyperface",
+        "name": "Ramanathan RV",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "CEO of Hyperface; previously co-founder of Juspay.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Juspay",
+            "title": "Co-founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Hyperface",
+            "title": "Co-founder & CEO",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/07/bengaluru-credit-card-as-a-service-platform-hyperface-seed-round-3one4capital"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "aishwarya-jaishankar-hyperface",
+        "name": "Aishwarya Jaishankar",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Hyperface; a banker who led digital initiatives at multiple banks.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Multiple banks",
+            "title": "Digital initiatives",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/07/bengaluru-credit-card-as-a-service-platform-hyperface-seed-round-3one4capital"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "kiwi",
+    "name": "Kiwi",
+    "website": "https://gokiwi.in",
+    "domain": "gokiwi.in",
+    "sector": "Fintech",
+    "tags": [
+      "credit-on-upi",
+      "credit-cards",
+      "rupay"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2022,
+    "teamSize": null,
+    "fundingNote": "~$6M pre-seed (Nexus, Stellaris; 2023); $13M Series A led by Omidyar Network India (Nov 2023); $24M Series B led by Vertex Ventures SEA & India (Aug 2025)",
+    "description": "App issuing virtual RuPay credit cards with partner banks that can be used for UPI payments.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Fast-growing credit-on-UPI product with experienced payments founders.",
+    "wantScore": 60,
+    "sourceUrls": [
+      "https://gokiwi.in/aboutus",
+      "https://yourstory.com/2025/08/funding-kiwi-24-million-vertex-stellaris-nexus-omidyar",
+      "https://www.finextra.com/pressarticle/98860/indian-fintech-kiwi-raises-13m"
+    ],
+    "founders": [
+      {
+        "slug": "anup-agrawal-kiwi",
+        "name": "Anup Agrawal",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Kiwi; former CEO of LazyPay with consumer-credit roles at InCred, Standard Chartered and Citigroup.",
+        "education": [
+          {
+            "institution": "Vellore Institute of Technology",
+            "degree": "B.Tech",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "MDI Gurgaon",
+            "degree": "MBA",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Citigroup",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Standard Chartered",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "InCred",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "LazyPay",
+            "title": "CEO",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kiwi",
+            "title": "Co-founder & CEO",
+            "startYear": 2022,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://gokiwi.in/aboutus",
+          "https://www.entrepreneurindia.com/techshow/aiw3global/anup.php"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "siddharth-mehta-kiwi",
+        "name": "Siddharth Mehta",
+        "role": "COO",
+        "location": "Bengaluru",
+        "bio": "Co-founder, COO and CFO of Kiwi; former MD and CEO of Freecharge.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Axis Bank",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Freecharge",
+            "title": "MD & CEO",
+            "startYear": 2019,
+            "endYear": 2023
+          },
+          {
+            "company": "Kiwi",
+            "title": "Co-founder, COO & CFO",
+            "startYear": 2022,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://gokiwi.in/aboutus",
+          "https://yourstory.com/2023/03/axis-bank-freecharge-ceo-siddharth-mehta-quits-start-his-venture"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "mohit-bedi-kiwi",
+        "name": "Mohit Bedi",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Kiwi (ex-Axis Bank and PayU); reported in 2026 to be moving from Chief Business Officer to an advisory role.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Axis Bank",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "PayU",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Kiwi",
+            "title": "Co-founder & CBO",
+            "startYear": 2022,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.finextra.com/pressarticle/98860/indian-fintech-kiwi-raises-13m",
+          "https://inc42.com/?p=555319"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "snapmint",
+    "name": "Snapmint",
+    "website": "https://snapmint.com",
+    "domain": "snapmint.com",
+    "sector": "Fintech",
+    "tags": [
+      "bnpl",
+      "consumer-credit",
+      "emi"
+    ],
+    "stage": "series-b",
+    "city": "Mumbai",
+    "foundedYear": 2017,
+    "teamSize": null,
+    "fundingNote": "$9M Series A led by Prashasta Seth (2022); $18M (Dec 2024); $125M Series B led by General Atlantic (Oct 2025)",
+    "description": "Buy-now-pay-later / no-cost EMI platform for online shoppers without credit cards.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://snapmint.com/careers",
+    "ycBatch": null,
+    "whyListed": "Well-funded BNPL company founded by four IIT Bombay batchmates.",
+    "wantScore": 56,
+    "sourceUrls": [
+      "https://yourstory.com/2022/03/mumbai-fintech-startup-bpnl-platform-snapmint-raises-9-million",
+      "https://india.entrepreneur.com/news-and-trends/snapmint-raises-usd-125-mn-in-series-b-round-led-by-general/498999",
+      "https://snapmint.com/about-us"
+    ],
+    "founders": [
+      {
+        "slug": "nalin-agrawal-snapmint",
+        "name": "Nalin Agrawal",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Snapmint; IIT Bombay batchmate of the other co-founders.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/03/mumbai-fintech-startup-bpnl-platform-snapmint-raises-9-million"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "anil-gelra-snapmint",
+        "name": "Anil Gelra",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Snapmint; IIT Bombay batchmate of the other co-founders.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/03/mumbai-fintech-startup-bpnl-platform-snapmint-raises-9-million"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "abhineet-sawa-snapmint",
+        "name": "Abhineet Sawa",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Snapmint; IIT Bombay batchmate of the other co-founders.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/03/mumbai-fintech-startup-bpnl-platform-snapmint-raises-9-million"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "rahul-agarwal-snapmint",
+        "name": "Rahul Agarwal",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Snapmint; IIT Bombay batchmate of the other co-founders.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/03/mumbai-fintech-startup-bpnl-platform-snapmint-raises-9-million"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "riskcovry",
+    "name": "Riskcovry",
+    "website": "https://www.riskcovry.com",
+    "domain": "riskcovry.com",
+    "sector": "Fintech",
+    "tags": [
+      "insurtech",
+      "embedded-insurance",
+      "insurance-apis"
+    ],
+    "stage": "series-a",
+    "city": "Mumbai",
+    "foundedYear": 2018,
+    "teamSize": null,
+    "fundingNote": "Pre-Series A (Varanium, Bharat Inclusion Seed Fund, Better Capital; 2020); $5M Series A led by Omidyar Network India (Mar 2021); $4.5M bridge led by Morphosis VC with IIFL (2024)",
+    "description": "'Insurance in a box' platform that lets banks, NBFCs and brands embed and distribute insurance.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Embedded-insurance infrastructure backed by Omidyar Network India.",
+    "wantScore": 54,
+    "sourceUrls": [
+      "https://yourstory.com/2021/03/funding-alert-insurtech-startup-riskcovry-omidyar-network-india",
+      "https://yourstory.com/2020/05/funding-alert-insurtech-startup-riskcovry-bharat-inclusion-seed-fund",
+      "https://inc42.com/?p=436257"
+    ],
+    "founders": [
+      {
+        "slug": "suvendu-prusty-riskcovry",
+        "name": "Suvendu Prusty",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Riskcovry.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/03/funding-alert-insurtech-startup-riskcovry-omidyar-network-india"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sorabh-bhandari-riskcovry",
+        "name": "Sorabh Bhandari",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Riskcovry.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/03/funding-alert-insurtech-startup-riskcovry-omidyar-network-india"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "chiranth-patil-riskcovry",
+        "name": "Chiranth Patil",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Riskcovry.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/03/funding-alert-insurtech-startup-riskcovry-omidyar-network-india"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vidya-sridharan-riskcovry",
+        "name": "Vidya Sridharan",
+        "role": "Co-founder",
+        "location": "Mumbai",
+        "bio": "Co-founder of Riskcovry.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2021/03/funding-alert-insurtech-startup-riskcovry-omidyar-network-india"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "signzy",
+    "name": "Signzy",
+    "website": "https://www.signzy.com",
+    "domain": "signzy.com",
+    "sector": "Fintech",
+    "tags": [
+      "kyc",
+      "regtech",
+      "onboarding",
+      "no-code"
+    ],
+    "stage": "series-c",
+    "city": "Bengaluru",
+    "foundedYear": 2015,
+    "teamSize": null,
+    "fundingNote": "$26M round from Gaja Capital, Vertex Ventures, Arkam Ventures (Sep 2022; labelled Series C by CB Insights)",
+    "description": "No-code digital onboarding, KYC and risk/compliance APIs for banks and fintechs.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": null,
+    "whyListed": "Regtech/KYC API company with an IIT Kharagpur CTO co-founder.",
+    "wantScore": 58,
+    "sourceUrls": [
+      "https://yourstory.com/2022/09/funding-alert-signzy-raises-26-mn-gaja-capital-vertex-ventures",
+      "https://inc42.com/buzz/signzy-raises-26-mn-develop-no-code-digitalisation-platform"
+    ],
+    "founders": [
+      {
+        "slug": "ankit-ratan-signzy",
+        "name": "Ankit Ratan",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Signzy; IIT Delhi alumnus who previously worked at Ernst & Young and Essex Lake Group.",
+        "education": [
+          {
+            "institution": "IIT Delhi",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Ernst & Young",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Essex Lake Group",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Signzy",
+            "title": "Co-founder & CEO",
+            "startYear": 2015,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.entrepreneurindia.com/techshow/2021/ankit.php",
+          "https://yourstory.com/2022/09/funding-alert-signzy-raises-26-mn-gaja-capital-vertex-ventures"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "arpit-ratan-signzy",
+        "name": "Arpit Ratan",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Signzy and twin brother of CEO Ankit Ratan.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/09/funding-alert-signzy-raises-26-mn-gaja-capital-vertex-ventures"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "ankur-pandey-signzy",
+        "name": "Ankur Pandey",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Signzy.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://yourstory.com/2022/09/funding-alert-signzy-raises-26-mn-gaja-capital-vertex-ventures",
+          "https://indiaai.gov.in/people/ankur-kr-pandey"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "plum",
+    "name": "Plum",
+    "website": "https://www.plumhq.com",
+    "domain": "plumhq.com",
+    "sector": "Fintech",
+    "tags": [
+      "insurtech",
+      "employee-benefits",
+      "health-insurance"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2019,
+    "teamSize": null,
+    "fundingNote": "$15.6M Series A led by Tiger Global (May 2021); INR 193 Cr (~$20.5M) Series B led by Peak XV (Mar 2026)",
+    "description": "Employee health insurance and benefits platform for startups and SMEs.",
+    "techTags": [],
+    "hiring": null,
+    "careersUrl": "https://www.plumhq.com/careers",
+    "ycBatch": null,
+    "whyListed": "Insurtech with a technical CTO co-founder (Airwoot, acquired by Freshworks); fresh Series B.",
+    "wantScore": 68,
+    "sourceUrls": [
+      "https://www.plumhq.com/about",
+      "https://inc42.com/buzz/insurtech-startup-plum-nets-%E2%82%B9193-cr-to-expand-employee-health-benefits-platform/",
+      "https://yourstory.com/2021/05/funding-employee-health-insurance-startup-plum-seriesa-tiger-global/amp"
+    ],
+    "founders": [
+      {
+        "slug": "abhishek-poddar-plum",
+        "name": "Abhishek Poddar",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of Plum; ex-Google PM and ex-CPO of HyperTrack.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "B.Tech",
+            "field": "Mechanical Engineering",
+            "startYear": null,
+            "endYear": 2007
+          },
+          {
+            "institution": "Stanford Graduate School of Business",
+            "degree": "MBA",
+            "field": null,
+            "startYear": null,
+            "endYear": 2013
+          }
+        ],
+        "experience": [
+          {
+            "company": "McKinsey & Company",
+            "title": "Business Analyst",
+            "startYear": 2007,
+            "endYear": 2009
+          },
+          {
+            "company": "Google",
+            "title": "Product Manager",
+            "startYear": 2013,
+            "endYear": 2016
+          },
+          {
+            "company": "RentZeal",
+            "title": "Founder",
+            "startYear": 2014,
+            "endYear": null
+          },
+          {
+            "company": "HyperTrack",
+            "title": "Chief Product Officer",
+            "startYear": 2016,
+            "endYear": 2019
+          },
+          {
+            "company": "Plum",
+            "title": "Co-founder & CEO",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://iitk.ac.in/dora/profile/Mr-Abhishek-Poddar",
+          "https://www.plumhq.com/about"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "saurabh-arora-plum",
+        "name": "Saurabh Arora",
+        "role": "CTO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CTO of Plum; founded Airwoot, acquired by Freshworks, where he later headed product.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Airwoot",
+            "title": "Founder",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Freshworks",
+            "title": "Head of Product",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Plum",
+            "title": "Co-founder & CTO",
+            "startYear": 2019,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.plumhq.com/about",
+          "https://inc42.com/buzz/insurtech-startup-plum-nets-%E2%82%B9193-cr-to-expand-employee-health-benefits-platform/"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "coupl",
+    "name": "Coupl",
+    "website": "https://coupl.money",
+    "domain": "coupl.money",
+    "sector": "Fintech",
+    "tags": [
+      "neobank",
+      "joint-accounts",
+      "couples"
+    ],
+    "stage": "pre-seed",
+    "city": "Mumbai",
+    "foundedYear": 2022,
+    "teamSize": "1-10",
+    "fundingNote": "YC S22; amount undisclosed",
+    "description": "Banking and shared money management designed for Indian couples.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "S22",
+    "whyListed": "Small consumer-fintech team led by an IIT Kanpur engineer with IBM Research patents.",
+    "wantScore": 58,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/coupl"
+    ],
+    "founders": [
+      {
+        "slug": "kushagra-manglik-coupl",
+        "name": "Kushagra Manglik",
+        "role": "CEO",
+        "location": "Mumbai",
+        "bio": "Co-founder and CEO of Coupl; former IBM Research software engineer with six patents.",
+        "education": [
+          {
+            "institution": "IIT Kanpur",
+            "degree": "Bachelor's",
+            "field": "Electrical Engineering",
+            "startYear": null,
+            "endYear": 2019
+          }
+        ],
+        "experience": [
+          {
+            "company": "IBM Research",
+            "title": "Research Software Engineer, AI for Supply Chain",
+            "startYear": 2019,
+            "endYear": 2021
+          },
+          {
+            "company": "Coupl",
+            "title": "Co-founder & CEO",
+            "startYear": 2022,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/coupl"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "swipe",
+    "name": "Swipe",
+    "website": "https://getswipe.in",
+    "domain": "getswipe.in",
+    "sector": "Fintech",
+    "tags": [
+      "invoicing",
+      "accounting",
+      "smb",
+      "ai"
+    ],
+    "stage": "seed",
+    "city": "Hyderabad",
+    "foundedYear": 2021,
+    "teamSize": "51-200",
+    "fundingNote": "YC S21; ~$2M seed led by YC with Global Founders Capital, Soma Capital (2022)",
+    "description": "Billing, invoicing and payments app for Indian small businesses, now positioned as an AI accountant for SMBs.",
+    "techTags": [
+      "ai"
+    ],
+    "hiring": null,
+    "careersUrl": null,
+    "ycBatch": "S21",
+    "whyListed": "Hyderabad SMB fintech built by ex-Amazon and ex-Great Learning data-science founders.",
+    "wantScore": 68,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/swipe-2",
+      "https://yourstory.com/2021/12/these-former-amazon-and-great-learning-execs-are-leveraging-whatsapp-billing-simpler-smes",
+      "https://telanganatoday.com/hyderabad-based-swipe-eases-billing-and-payments-for-smes-recently-raised-rs-15-crore"
+    ],
+    "founders": [
+      {
+        "slug": "aditya-vemuganti-swipe",
+        "name": "Aditya Vemuganti",
+        "role": "Co-founder",
+        "location": "Hyderabad",
+        "bio": "Co-founder of Swipe; previously worked at Amazon.",
+        "education": [
+          {
+            "institution": "University of Washington",
+            "degree": "Master's",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Amazon",
+            "title": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Swipe",
+            "title": "Co-founder",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/swipe-2",
+          "https://yourstory.com/2021/12/these-former-amazon-and-great-learning-execs-are-leveraging-whatsapp-billing-simpler-smes"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "sri-teja-allaparthi-swipe",
+        "name": "Sri Teja Allaparthi",
+        "role": "Co-founder",
+        "location": "Hyderabad",
+        "bio": "Co-founder of Swipe; early member of Great Learning's data science team.",
+        "education": [
+          {
+            "institution": "IIIT Hyderabad",
+            "degree": "Master's",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [
+          {
+            "company": "Great Learning",
+            "title": "Data Science team (early member)",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Swipe",
+            "title": "Co-founder",
+            "startYear": 2021,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/swipe-2",
+          "https://yourstory.com/2021/12/these-former-amazon-and-great-learning-execs-are-leveraging-whatsapp-billing-simpler-smes"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "infer",
+    "name": "Infer",
+    "website": "https://www.infer.so",
+    "domain": "infer.so",
+    "sector": "Fintech",
+    "tags": [
+      "insurtech",
+      "ai-agents",
+      "voice-ai",
+      "insurance-agencies"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2021,
+    "teamSize": "1-10",
+    "fundingNote": "YC S21 ($125K); later investors per aggregators not verified",
+    "description": "AI agents (phone, email, text) that automate front- and back-office work for insurance agencies and carriers.",
+    "techTags": [
+      "ai",
+      "backend"
+    ],
+    "hiring": true,
+    "careersUrl": "https://www.ycombinator.com/companies/infer/jobs",
+    "ycBatch": "S21",
+    "whyListed": "Applied voice/LLM agents team; YC job board lists backend, applied AI and forward-deployed engineering roles.",
+    "wantScore": 86,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/infer",
+      "https://www.infer.so/"
+    ],
+    "founders": [
+      {
+        "slug": "urvin-soneta-infer",
+        "name": "Urvin Soneta",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Infer, hiring for engineering and product roles.",
+        "education": [],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/sonetaurvin"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/infer"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "suneel-matham-infer",
+        "name": "Suneel Matham",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Infer; IIT Madras alumnus and Plaksha AI fellow interested in deep learning and language models for retrieval.",
+        "education": [
+          {
+            "institution": "IIT Madras",
+            "degree": null,
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "institution": "Plaksha",
+            "degree": "AI Fellowship",
+            "field": null,
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/suneel_matham"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/infer"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "vaibhav-saxena-infer",
+        "name": "Vaibhav Saxena",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Infer; previously an AI researcher at Purdue University.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Purdue University",
+            "title": "AI Researcher",
+            "startYear": null,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/infer",
+          "https://www.infer.so/"
+        ],
+        "publicEmail": {
+          "address": "vaibhav@infer.so",
+          "evidenceUrl": "https://www.infer.so/"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "gullak-money",
+    "name": "Gullak Money",
+    "website": "https://gullak.money",
+    "domain": "gullak.money",
+    "sector": "Fintech",
+    "tags": [
+      "savings",
+      "digital-gold",
+      "consumer"
+    ],
+    "stage": "seed",
+    "city": "Bengaluru",
+    "foundedYear": 2022,
+    "teamSize": "11-50",
+    "fundingNote": "YC S22; amount undisclosed",
+    "description": "Automated savings app that invests users' savings in digital gold.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "S22",
+    "whyListed": "Consumer savings product in the same space as Jar, earlier stage.",
+    "wantScore": 48,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/gullak-money",
+      "https://yc-oss.github.io/api/industries/fintech.json"
+    ],
+    "founders": [
+      {
+        "slug": "naimisha-rao-gullak-money",
+        "name": "Naimisha Rao",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder leading growth and marketing at Gullak; former head of growth marketing at Twin Health.",
+        "education": [],
+        "experience": [
+          {
+            "company": "Twin Health",
+            "title": "Head of Growth Marketing",
+            "startYear": null,
+            "endYear": null
+          },
+          {
+            "company": "Gullak Money",
+            "title": "Co-founder",
+            "startYear": 2022,
+            "endYear": null
+          }
+        ],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/gullak-money"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "dilip-jain-gullak-money",
+        "name": "Dilip Jain",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Gullak Money.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/gullak-money"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "manthan-shah-gullak-money",
+        "name": "Manthan Shah",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of Gullak Money.",
+        "education": [],
+        "experience": [],
+        "links": [
+          {
+            "kind": "twitter",
+            "url": "https://twitter.com/manthan197"
+          }
+        ],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/gullak-money"
+        ],
+        "publicEmail": null
+      }
+    ]
+  },
+  {
+    "slug": "okcredit",
+    "name": "OkCredit",
+    "website": "https://www.okcredit.in",
+    "domain": "okcredit.in",
+    "sector": "Fintech",
+    "tags": [
+      "bookkeeping",
+      "smb",
+      "payments",
+      "credit"
+    ],
+    "stage": "series-b",
+    "city": "Bengaluru",
+    "foundedYear": 2017,
+    "teamSize": "51-200",
+    "fundingNote": "YC S18; $67M Series B co-led by Lightspeed and Tiger Global (Sep 2019), ~$83M total at the time",
+    "description": "Digital credit ledger and bookkeeping app for Indian merchants with collections and payments features.",
+    "techTags": [],
+    "hiring": false,
+    "careersUrl": null,
+    "ycBatch": "S18",
+    "whyListed": "Mass-market SMB fintech; founders described as IIT alumni.",
+    "wantScore": 54,
+    "sourceUrls": [
+      "https://www.ycombinator.com/companies/okcredit",
+      "https://yourstory.com/2019/09/funding-fintech-startup-okcredit-lightspeed-tiger-global-sme",
+      "https://inc42.com/buzz/tiger-global-lightspeed-lead-67-mn-funding-round-in-okcredit"
+    ],
+    "founders": [
+      {
+        "slug": "harsh-pokharna-okcredit",
+        "name": "Harsh Pokharna",
+        "role": "CEO",
+        "location": "Bengaluru",
+        "bio": "Co-founder and CEO of OkCredit.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/okcredit",
+          "https://yourstory.com/2019/09/funding-fintech-startup-okcredit-lightspeed-tiger-global-sme"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "gaurav-kumar-okcredit",
+        "name": "Gaurav Kumar",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of OkCredit.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/okcredit"
+        ],
+        "publicEmail": null
+      },
+      {
+        "slug": "aditya-prasad-okcredit",
+        "name": "Aditya Prasad",
+        "role": "Co-founder",
+        "location": "Bengaluru",
+        "bio": "Co-founder of OkCredit.",
+        "education": [],
+        "experience": [],
+        "links": [],
+        "sourceUrls": [
+          "https://www.ycombinator.com/companies/okcredit"
+        ],
+        "publicEmail": null
+      }
+    ]
+  }
+]
