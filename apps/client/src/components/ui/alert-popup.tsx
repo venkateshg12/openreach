@@ -79,9 +79,9 @@ export const AlertPopup: React.FC<AlertPopupProps> = ({
             {title}
           </h3>
 
-          <p className="mb-7 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+          <div className="mb-7 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
             {description}
-          </p>
+          </div>
 
           <Button
             type="button"

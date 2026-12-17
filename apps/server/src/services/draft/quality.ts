@@ -1,5 +1,6 @@
 import { displayName, urlsIn } from "./cv";
-import { firstNameOf, type FactPack } from "./facts";
+import { factLines, firstNameOf, type FactPack } from "./facts";
+import { injectionPatternsIn, quoteUntrusted } from "../llm/untrusted";
 
 /*
   The email's shape is fixed in code, not left to the model: the model writes four paragraphs
@@ -85,9 +86,22 @@ export const checkQuality = (parts: DraftParts, p: FactPack): QualityReport => {
         if (named.length !== 1) problems.push(`the project paragraph must be about exactly one project from MY PROJECTS (${projects.map((x) => x.name).join(", ")}), named as written`);
         else if (named[0]!.link && !parts.project.includes(named[0]!.link)) problems.push(`the project paragraph must include ${named[0]!.name}'s link exactly: ${named[0]!.link}`);
     }
-    // Any link written must be one from the CV.
-    const known = new Set([...projects.map((x) => x.link), p.me.links?.github, p.me.links?.linkedin].filter(Boolean) as string[]);
-    for (const u of urlsIn(parts.project)) if (!known.has(u)) problems.push(`the link ${u} is not in the CV; remove it`);
+    // Any link, anywhere in the email, must be one we gave it: a planted link is the main thing a prompt
+    // injection would try to get into an email.
+    const known = new Set([...projects.map((x) => x.link), p.me.links?.github, p.me.links?.linkedin, ...(p.startup.careersUrl ? urlsIn(p.startup.careersUrl) : [])].filter(Boolean) as string[]);
+    for (const u of new Set(urlsIn(text))) if (!known.has(u)) problems.push(`the link ${quoteUntrusted(u)} is not in the facts; remove it`);
+
+    // Contact details the facts don't have would come from somewhere else.
+    const facts = factLines(p).toLowerCase();
+    for (const e of new Set(text.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) ?? [])) if (!facts.includes(e.toLowerCase())) problems.push(`the email address ${quoteUntrusted(e)} is not in the facts; remove it`);
+    for (const ph of new Set(text.match(/\+?\d[\d\s-]{8,}\d/g) ?? [])) {
+        const digits = ph.replace(/\D/g, "");
+        if (digits.length >= 10 && !facts.replace(/\D/g, "").includes(digits)) problems.push(`the phone number ${quoteUntrusted(ph)} is not in the facts; remove it`);
+    }
+
+    // A draft that reads like instructions to an AI has followed an injected instruction.
+    const leaked = injectionPatternsIn(text);
+    if (leaked.length > 0) problems.push("the email contains text addressed to an AI; write only the email");
 
     return { ok: problems.length === 0, words, problems };
 };

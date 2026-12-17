@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { BAD_REQUEST, OK } from "../constants/http";
 import { computeMatches } from "../services/match.service";
+import { sanitizeUntrusted, stripInjectionLines } from "../services/llm/untrusted";
 import { extractProfileFromPdf, extractProfileFromText, getProfile, saveProfile } from "../services/profile.service";
 import { ok } from "../utils/api/apiEnvelope";
 import appAssert from "../utils/errors/appAssert";
@@ -25,12 +26,15 @@ export const extractProfileHandler = catchError(async (req, res) => {
         appAssert(parsed.success, BAD_REQUEST, "Upload a PDF CV or paste its text");
         extraction = await extractProfileFromText(parsed.data.text);
     }
-    return res.status(OK).json(ok({ profile: extraction.profile, method: extraction.method, model: extraction.model, cvText: extraction.cvText }));
+    const { profile, method, model, cvText, removedLines } = extraction;
+    return res.status(OK).json(ok({ profile, method, model, cvText, removedLines }));
 });
 
 // PUT /profile — saves the reviewed profile and re-ranks everyone.
 export const saveProfileHandler = catchError(async (req, res) => {
-    const cvText = typeof req.body?.cvText === "string" ? String(req.body.cvText).slice(0, 12_000) : undefined;
+    // The browser sends back the text it was given, but the request is still untrusted: clean it again
+    // before it's stored, because drafts read projects and links from it.
+    const cvText = typeof req.body?.cvText === "string" ? stripInjectionLines(sanitizeUntrusted(req.body.cvText)).text.slice(0, 12_000) : undefined;
     const saved = await saveProfile(req.userId, req.body?.profile ?? req.body, { cvText, source: cvText ? "cv" : undefined });
     const ranked = await computeMatches(req.userId);
     const { embedding: _e, cvText: _c, ...rest } = saved;

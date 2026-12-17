@@ -18,7 +18,8 @@
     "db:sql": "tsx src/scripts/write-migration-sql.ts",
     "seed": "tsx src/scripts/seed.ts",
     "match": "tsx src/scripts/rematch.ts",
-    "emails:find": "tsx src/scripts/find-emails.ts"
+    "emails:find": "tsx src/scripts/find-emails.ts",
+    "eval:injection": "tsx src/scripts/injection-eval.ts"
   },
   "license": "MIT",
   "devDependencies": {

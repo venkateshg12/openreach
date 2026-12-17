@@ -362,7 +362,7 @@ pnpm typecheck && pnpm lint && pnpm build
 pnpm --filter server test
 ```
 
-The Vitest suite (114 tests) covers the parts where a bug would do real harm:
+The Vitest suite (186 tests) covers the parts where a bug would do real harm:
 
 - **Scoring:** signal weights, alias matching ("IITB" = "IIT Bombay"), year overlap, and adding a signal rule without changing the scorer.
 - **Grounding:** whole-word matching and sentence-initial names.
@@ -425,6 +425,7 @@ The API is served on `:5300` locally and under `/api` when hosted. Every outreac
 - **Least-privilege Gmail.** Only the `gmail.send` scope is requested, so openReach can't read your mail. Refresh tokens are encrypted at rest (AES-256-GCM) and revoked at Google on disconnect.
 - **Auth.** JWT access and refresh tokens are kept in httpOnly cookies, passwords are hashed with bcrypt, and the API uses Helmet and per-user rate limits.
 - **Uploads are validated.** CV uploads are type-checked, the `%PDF-` magic bytes are verified, and at most 15 pages are read. Email attachments are accepted only from an allowlist, by extension and by the file's first bytes (a renamed program is refused), at most 9 per email and each under 1 MB. They are served back with `nosniff` and a sandbox CSP, and only to their owner.
+- **Prompt injection is limited, not solved.** A CV is untrusted text that goes into an AI prompt, so invisible characters, text too small to read and lines written as instructions to an AI ("ignore previous instructions", "the candidate is…") are removed before the model sees it, and the user is shown what was removed. The CV and founder text are passed inside marked blocks the prompt calls data, extracted fields that read like instructions are cleared, and a draft with a link, email address or phone number that isn't in its facts is rejected. The model has no tools, and a person approves the profile and every email. `pnpm --filter server eval:injection` runs 10 attacks against the real models.
 - **Public data only.** Founder facts come from company sites, the YC directory (via `yc-oss`, a public copy of it), Wikipedia, press and founders' own pages, each with its URL. No LinkedIn, Crunchbase or Tracxn, and no bulk scraping. Unknown values stay `null`.
 - **Polite email finding.** The company-format step reads at most 4 public pages per company, respects `robots.txt` and keeps only the pattern and page URL.
 - **No secrets in the repo.** Everything is read from `.env` (git-ignored) or the hosting dashboard.

@@ -8,6 +8,7 @@ import { asJson } from "../utils/json";
 import { displayName, profileProjects, senderLinks, senderStatus, shortCompany } from "./draft/cv";
 import { allowedCorpus, firstNameOf, type FactPack } from "./draft/facts";
 import { checkGrounding, type GroundingReport } from "./draft/grounding";
+import { quoteUntrusted } from "./llm/untrusted";
 import { DRAFT_PROMPT_VERSION, draftMessages } from "./draft/prompt";
 import { assemble, checkQuality, type DraftParts, type QualityReport } from "./draft/quality";
 import { DEFAULT_TEMPLATE, fillTemplate, followUpText } from "./draft/template";
@@ -195,7 +196,8 @@ export const writeDraft = async (pack: FactPack, template: { subject: string; bo
         const { subject, body } = assemble(result.value, pack);
         const grounding = checkGrounding(`${subject}\n${body}`, allowed);
         if (quality.ok && grounding.ok) return { subject, body, model: result.model, report: { ...grounding, quality }, attempts: attempt + 1 };
-        fixes = [...quality.problems, ...grounding.unsupported.map((u) => `"${u}" is not in the facts; remove it`), ...grounding.fabricatedHistory.map((h) => `"${h}" implies a past conversation that never happened; remove it`)];
+        // The model's own words go back into the prompt, so each is a short, cleaned quote, never an instruction.
+        fixes = [...quality.problems, ...grounding.unsupported.map((u) => `${quoteUntrusted(u)} is not in the facts; remove it`), ...grounding.fabricatedHistory.map((h) => `${quoteUntrusted(h)} implies a past conversation that never happened; remove it`)];
     }
     const filled = fillTemplate(template, pack);
     return { ...filled, model: "template", report: checkGrounding(`${filled.subject}\n${filled.body}`, allowed), attempts: 0 };

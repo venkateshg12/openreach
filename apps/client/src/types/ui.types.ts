@@ -13,7 +13,7 @@ export interface AlertPopupProps {
   isOpen: boolean;
   type: AlertType;
   title: string;
-  description: string;
+  description: React.ReactNode;
   onClose: () => void;
   actionLabel?: string;
   onAction?: () => void;

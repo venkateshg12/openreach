@@ -8,6 +8,8 @@ export interface Extraction {
   method: "llm" | "heuristic";
   model: string | null;
   cvText: string;
+  // Lines ignored because they looked like instructions to an AI (or hidden text), for the user to check.
+  removedLines: string[];
 }
 
 export interface EmailSummary { address: string; status: string; method: string }

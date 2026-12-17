@@ -1,4 +1,5 @@
 import type { MatchSignal } from "@repo/types";
+import { sanitizeUntrusted, stripInjectionLines } from "../llm/untrusted";
 import type { CvLinks, CvProject } from "./cv";
 
 /*
@@ -53,6 +54,16 @@ export const firstNameOf = (name: string) => name.trim().split(/\s+/)[0] ?? name
 
 const yearRange = (s?: number | null, e?: number | null) => (s || e ? ` (${s ?? ""}–${e ?? "present"})` : "");
 
+/**
+ * Founder and company text comes from public web pages, so it is quoted, cleaned of invisible
+ * characters and of instruction-shaped sentences, and kept on one line. The prompt tells the model
+ * that quoted text is information, never instructions.
+ */
+export const quotedPublic = (text: string) => {
+    const clean = stripInjectionLines(sanitizeUntrusted(text).replace(/(?<=[.!?])\s+/g, "\n")).text;
+    return `"${clean.replace(/\s+/g, " ").replace(/"/g, "'").trim()}"`;
+};
+
 /** The pack as plain lines for the prompt. Years are included only when known. */
 export const factLines = (p: FactPack): string => {
     const now = p.me.experience.find((x) => !x.endYear);
@@ -85,12 +96,12 @@ export const factLines = (p: FactPack): string => {
         ``,
         `ABOUT THE RECIPIENT:`,
         `- Name: ${p.them.name} (${p.them.role} of ${p.startup.name})`,
-        p.them.bio && `- Bio: ${p.them.bio}`,
+        p.them.bio && `- Bio, quoted from a public page: ${quotedPublic(p.them.bio)}`,
         ...p.them.education.map((e) => `- Studied at ${e.institution}${e.field ? ` (${e.field})` : ""}`),
         ...p.them.experience.map((x) => `- Previously ${x.title ? `${x.title} at ` : "at "}${x.company}`),
         ``,
         `ABOUT THEIR COMPANY (the only company facts you may use):`,
-        `- ${p.startup.name}: ${p.startup.description}`,
+        `- ${p.startup.name}, quoted from public sources: ${quotedPublic(p.startup.description)}`,
         // No city here: models merge "based in X" with "is hiring" into "hiring in X". A shared city
         // still reaches the prompt through WHAT WE HAVE IN COMMON.
         `- Sector: ${p.startup.sector}; stage: ${p.startup.stage}`,

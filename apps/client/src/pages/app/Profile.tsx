@@ -92,8 +92,9 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   const [editing, setEditing] = useState(Boolean(saved));
   // Most CVs have no achievements, so the section stays hidden until there is one or the user asks for it.
   const [showAchievements, setShowAchievements] = useState(false);
-  // Set when no AI model read the CV: a popup, not a toast, so the user can't miss that fields may be wrong.
-  const [basicNotice, setBasicNotice] = useState<string | null>(null);
+  // Set when no AI model read the CV, or when text in it was ignored: a popup, not a toast, so the
+  // user can't miss that the fields need checking.
+  const [notice, setNotice] = useState<{ title: string; lines: string[]; removed: string[]; footer: string } | null>(null);
 
   const set = <K extends keyof ProfileInput>(k: K, v: ProfileInput[K]) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -130,10 +131,20 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
     }));
     setEditing(true);
     const replaced = hadBackground ? " It replaced your previous CV's details; nothing is saved until you press Save." : "";
-    if (x.method === "llm") {
+    const removed = x.removedLines ?? [];
+    if (x.method === "llm" && removed.length === 0) {
       toast.success("Background extracted", `Read by ${x.model}. Check every field below before saving.${replaced}`);
     } else {
-      setBasicNotice(`Our AI models couldn't read it just now (they may be busy), so we used a basic method. Some details may be missing or wrong. Please check every field before saving.${replaced}`);
+      const lines = [
+        x.method === "heuristic" && "Our AI models couldn't read it just now (they may be busy), so we used a basic method. Some details may be missing or wrong.",
+        removed.length > 0 && "Some text in your CV looked like instructions to an AI, so we ignored it:",
+      ].filter((l): l is string => Boolean(l));
+      setNotice({
+        title: removed.length > 0 ? "We ignored some text in your CV" : "Please check your details",
+        lines,
+        removed,
+        footer: `Please check every field before saving.${replaced}`,
+      });
     }
   };
 
@@ -177,12 +188,27 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
       />
 
       <AlertPopup
-        isOpen={basicNotice !== null}
+        isOpen={notice !== null}
         type="warning"
-        title="Please check your details"
-        description={basicNotice ?? ""}
+        title={notice?.title ?? ""}
+        description={
+          notice && (
+            <div className="flex flex-col gap-3">
+              {notice.lines.map((l) => <p key={l}>{l}</p>)}
+              {notice.removed.length > 0 && (
+                <ul className="flex flex-col gap-1.5 text-left text-sm">
+                  {notice.removed.slice(0, 5).map((l) => (
+                    <li key={l} className="rounded-lg bg-butter/60 px-3 py-1.5 text-butter-ink break-words">{l}</li>
+                  ))}
+                  {notice.removed.length > 5 && <li className="text-xs">and {notice.removed.length - 5} more</li>}
+                </ul>
+              )}
+              <p>{notice.footer}</p>
+            </div>
+          )
+        }
         actionLabel="Check my details"
-        onClose={() => setBasicNotice(null)}
+        onClose={() => setNotice(null)}
       />
 
       <section data-tour="cv-upload" className="mb-6 rounded-3xl bg-butter p-6 text-butter-ink sm:p-8">
