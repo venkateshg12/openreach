@@ -5,7 +5,7 @@ import { OutreachProducer } from "../jobs/producers/outreach.producer";
 import { orm } from "../prisma/db";
 import appAssert from "../utils/errors/appAssert";
 import { asJson } from "../utils/json";
-import { cvLinks, displayName, profileProjects, senderStatus, shortCompany } from "./draft/cv";
+import { displayName, profileProjects, senderLinks, senderStatus, shortCompany } from "./draft/cv";
 import { allowedCorpus, firstNameOf, type FactPack } from "./draft/facts";
 import { checkGrounding, type GroundingReport } from "./draft/grounding";
 import { DRAFT_PROMPT_VERSION, draftMessages } from "./draft/prompt";
@@ -46,7 +46,7 @@ export const buildFactPack = async (userId: string, founderId: string): Promise<
     // Projects come from the saved profile (or, for older profiles, the CV text) and links from the CV
     // text, so a draft can only mention ones the user has.
     const cvText = profile.cvText ?? "";
-    const links = cvLinks(cvText);
+    const links = senderLinks(profile.links, cvText);
     const education = arr<{ endYear?: number | null }>(profile.education);
     const experience = arr<{ title?: string; endYear?: number | null }>(profile.experience);
     return {

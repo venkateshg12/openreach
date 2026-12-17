@@ -106,6 +106,22 @@ export const cvProjects = (text: string): CvProject[] => {
 const words = (s: string) => new Set(s.toLowerCase().replace(/\.js\b/g, "").split(/[^a-z0-9]+/).filter((w) => w.length > 2));
 const STOP = new Set(["and", "the", "for", "with", "that", "from", "into", "its", "their", "your", "you", "are", "was", "built", "build", "using"]);
 
+/**
+ * The GitHub and LinkedIn profiles a draft may link, in the same "host/path" form as cvLinks. A profile
+ * saved with the links field uses exactly those; older profiles (null there) read them from the CV text.
+ */
+export const senderLinks = (saved: unknown, cvText: string): { github: string | null; linkedin: string | null } => {
+    if (!Array.isArray(saved)) {
+        const l = cvLinks(cvText);
+        return { github: l.github, linkedin: l.linkedin };
+    }
+    const urls = (saved as { url?: string }[]).map((l) => cleanUrl(l.url ?? ""));
+    return {
+        github: urls.find((u) => /^github\.com\/[^/]+$/i.test(u)) ?? null,
+        linkedin: urls.find((u) => /^linkedin\.com\/in\/[^/]+$/i.test(u)) ?? null,
+    };
+};
+
 interface SavedProject { name: string; description?: string; tech?: string[]; link?: string }
 
 /**

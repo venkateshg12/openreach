@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { PROFILE_LIMITS, SECTORS, profileSchema, type Education, type Experience, type ProfileInput, type Project } from "@repo/types";
+import { LINK_PLATFORMS, PROFILE_LIMITS, SECTORS, profileSchema, type Education, type Experience, type ProfileInput, type Project } from "@repo/types";
 import { FileUp, Loader2, PenLine, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,7 @@ import { errorMessage, toast } from "@/store/toast.store";
 import type { Extraction, Profile as ProfileType } from "@/types";
 
 const EMPTY: ProfileInput = {
-  fullName: "", email: "", headline: "", location: "", education: [], experience: [], projects: [], achievements: [], skills: [], interests: [],
+  fullName: "", email: "", headline: "", location: "", links: [], education: [], experience: [], projects: [], achievements: [], skills: [], interests: [],
   targetRoles: [], preferredSectors: [], preferredCities: [], stagePreference: "any", lookingFor: "",
 };
 const ROLE_SUGGESTIONS = ["Software engineer", "Backend engineer", "Frontend engineer", "ML engineer", "Product", "Design", "Founder's office", "Growth"];
@@ -35,6 +35,15 @@ const splitName = (full: string) => {
 
 // People type "github.com/me/app"; the link must be a web address to be saved.
 const withScheme = (url: string) => (url.trim() && !/^https?:\/\//i.test(url.trim()) ? `https://${url.trim()}` : url.trim());
+
+const LINK_PLACEHOLDERS: Record<string, string> = {
+  Portfolio: "yourname.dev",
+  LinkedIn: "linkedin.com/in/yourname",
+  GitHub: "github.com/yourname",
+  Medium: "medium.com/@yourname",
+  "X (Twitter)": "x.com/yourname",
+};
+const isPlatform = (label: string) => (LINK_PLATFORMS as readonly string[]).includes(label);
 
 const EMPTY_PROJECT: Project = { name: "", description: "", tech: [], link: "" };
 
@@ -60,7 +69,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 const toInput = (p: ProfileType): ProfileInput => {
   const { fullName, headline, location, education, experience, skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor } = p;
   // Profiles saved before these fields existed have null in them.
-  return { fullName, email: p.email ?? "", headline, location, education, experience, projects: p.projects ?? [], achievements: p.achievements ?? [], skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
+  return { fullName, email: p.email ?? "", headline, location, links: p.links ?? [], education, experience, projects: p.projects ?? [], achievements: p.achievements ?? [], skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
 };
 
 export default function Profile() {
@@ -109,6 +118,8 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
       ...f,
       fullName: p.fullName || f.fullName,
       email: p.email || f.email,
+      // Links the CV doesn't show (one you added by hand) are kept; a link the CV does show wins.
+      links: [...(p.links ?? []), ...f.links.filter((l) => !(p.links ?? []).some((n) => n.label === l.label))],
       location: p.location || f.location,
       headline: p.headline ?? "",
       education: p.education ?? [],
@@ -140,6 +151,7 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
       fullName: [name.first, name.last].map((n) => n.trim()).filter(Boolean).join(" "),
       projects: form.projects.filter((p) => p.name.trim() || p.description?.trim() || p.link?.trim() || p.tech?.length).map((p) => ({ ...p, link: withScheme(p.link ?? "") })),
       achievements: form.achievements.map((a) => a.trim()).filter(Boolean),
+      links: form.links.filter((l) => l.url.trim()).map((l) => ({ label: l.label.trim() || "Link", url: withScheme(l.url) })),
     });
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
@@ -208,6 +220,45 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
               <Field label="City"><Input value={form.location} onChange={(e) => set("location", e.target.value)} placeholder="Bengaluru" /></Field>
             </div>
             <Field label="One-line headline"><Input value={form.headline} onChange={(e) => set("headline", e.target.value)} placeholder="Final-year CS student at IIT Madras, ex-Razorpay intern" /></Field>
+            <div className="flex flex-col gap-3">
+              <div>
+                <Label className="text-sm font-medium">Links</Label>
+                <p className="mt-1 text-xs text-muted-foreground">Optional. Emails can point to your GitHub or LinkedIn.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {LINK_PLATFORMS.map((label) => {
+                  const url = form.links.find((l) => l.label === label)?.url ?? "";
+                  const setUrl = (v: string) =>
+                    set("links", form.links.some((l) => l.label === label) ? form.links.map((l) => (l.label === label ? { ...l, url: v } : l)) : [...form.links, { label, url: v }]);
+                  return (
+                    <label key={label} className="flex flex-col gap-1.5">
+                      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+                      <Input type="url" value={url} placeholder={LINK_PLACEHOLDERS[label]} onChange={(e) => setUrl(e.target.value)} onBlur={(e) => setUrl(withScheme(e.target.value))} />
+                    </label>
+                  );
+                })}
+              </div>
+              {form.links.map((l, i) =>
+                isPlatform(l.label) ? null : (
+                  <div key={i} className="grid items-end gap-2 sm:grid-cols-[1fr_2fr_auto]">
+                    <label className="flex flex-col gap-1.5">
+                      <span className="text-xs font-medium text-muted-foreground">Name</span>
+                      <Input value={l.label} placeholder="LeetCode" maxLength={40} onChange={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="text-xs font-medium text-muted-foreground">Link</span>
+                      <Input type="url" value={l.url} placeholder="leetcode.com/u/yourname" onChange={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} onBlur={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, url: withScheme(e.target.value) } : x)))} />
+                    </label>
+                    <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => set("links", form.links.filter((_, j) => j !== i))} aria-label={`Remove ${l.label || "this link"}`}>
+                      <Trash2 />
+                    </Button>
+                  </div>
+                ),
+              )}
+              <Button variant="outline" size="sm" className="self-start" disabled={form.links.length >= PROFILE_LIMITS.links} onClick={() => set("links", [...form.links, { label: "", url: "" }])}>
+                <Plus /> Add link
+              </Button>
+            </div>
           </Section>
 
           <Section title="Education" hint="The college name is the strongest signal we match on, so use its full name.">

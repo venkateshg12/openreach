@@ -7,6 +7,7 @@ import { AppError } from "../utils/errors/appError";
 import { embed } from "./embedding.service";
 import { extractJsonObject, generate } from "./llm/generate";
 import { heuristicExtract } from "./profile/heuristics";
+import { cvProfileLinks } from "./profile/links";
 
 /*
   The user's background: CV → text → structured draft (LLM, or heuristics when no model answers) →
@@ -106,8 +107,10 @@ export const extractProfileFromText = async (rawText: string): Promise<Extractio
         },
     });
 
-    if (generated) return { profile: keepOnlyGrounded(generated.value, cvText), method: "llm", model: generated.model, cvText };
-    return { profile: heuristicExtract(cvText), method: "heuristic", model: null, cvText };
+    // Links are read in code, not by the model, so each one is exactly as the CV has it.
+    const withLinks = (profile: ExtractedProfile): ExtractedProfile => ({ ...profile, links: cvProfileLinks(cvText, profile.fullName) });
+    if (generated) return { profile: withLinks(keepOnlyGrounded(generated.value, cvText)), method: "llm", model: generated.model, cvText };
+    return { profile: withLinks(heuristicExtract(cvText)), method: "heuristic", model: null, cvText };
 };
 
 /**

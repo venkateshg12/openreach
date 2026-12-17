@@ -40,7 +40,17 @@ export const projectSchema = z.object({
 });
 export type Project = z.infer<typeof projectSchema>;
 
-export const PROFILE_LIMITS = { projects: 6, achievements: 10 } as const;
+/** A profile link: a known platform ("GitHub", "LinkedIn") or a label the user chose. */
+export const profileLinkSchema = z.object({
+    label: z.string().trim().min(1).max(40),
+    url: z.url({ protocol: /^https?$/ }).max(300),
+});
+export type ProfileLink = z.infer<typeof profileLinkSchema>;
+
+/** Shown as fixed rows in the form; anything else is a custom link. */
+export const LINK_PLATFORMS = ["Portfolio", "LinkedIn", "GitHub", "Medium", "X (Twitter)"] as const;
+
+export const PROFILE_LIMITS = { projects: 6, achievements: 10, links: 12 } as const;
 
 export const STAGE_PREFERENCES = ["any", "early", "growth"] as const;
 
@@ -49,6 +59,7 @@ export const profileSchema = z.object({
     email: z.union([z.literal(""), z.string().trim().toLowerCase().email().max(255)]).optional().default(""),
     headline: z.string().trim().max(200).optional().default(""),
     location: z.string().trim().max(120).optional().default(""),
+    links: z.array(profileLinkSchema).max(PROFILE_LIMITS.links).default([]),
     education: z.array(educationSchema).max(10).default([]),
     experience: z.array(experienceSchema).max(20).default([]),
     projects: z.array(projectSchema).max(PROFILE_LIMITS.projects).default([]),

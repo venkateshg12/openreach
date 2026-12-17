@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'cd43778991407d6cd4987415b053acbc429d0f664c16ad0ce43c0f5fba4d3266'>;
+  StorageHashBase<'00f9b1285ee0e45f4b2b41898cd78bc7678a955e2640ebf7fe057b5b5604fc5f'>;
 export type ExecutionHash =
   ExecutionHashBase<'f316ca21a7dfe9e229966c41ba430085809d30d2d13d0459b9008627f48d7dfe'>;
 export type ProfileHash =
@@ -489,6 +489,7 @@ export namespace Models {
     headline: FieldOutputTypes['public']['Profile']['headline'];
     id: FieldOutputTypes['public']['Profile']['id'];
     interests: FieldOutputTypes['public']['Profile']['interests'];
+    links: FieldOutputTypes['public']['Profile']['links'];
     location: FieldOutputTypes['public']['Profile']['location'];
     lookingFor: FieldOutputTypes['public']['Profile']['lookingFor'];
     preferredCities: FieldOutputTypes['public']['Profile']['preferredCities'];
@@ -1574,6 +1575,12 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/json';
                   readonly codecId: 'pg/json@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly links: {
+                  readonly dataType: 'pg/json';
+                  readonly codecId: 'pg/json@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly location: {
@@ -3000,6 +3007,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
               };
+              readonly links: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
+              };
               readonly location: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -3074,6 +3085,7 @@ type ContractBase = Omit<
                 readonly headline: { readonly column: 'headline' };
                 readonly id: { readonly column: 'id' };
                 readonly interests: { readonly column: 'interests' };
+                readonly links: { readonly column: 'links' };
                 readonly location: { readonly column: 'location' };
                 readonly lookingFor: { readonly column: 'lookingFor' };
                 readonly preferredCities: { readonly column: 'preferredCities' };

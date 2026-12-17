@@ -1,0 +1,62 @@
+[
+  {
+    "id": "column.public.Profile.links",
+    "label": "Add column \"links\" to \"Profile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "links",
+        "table": "Profile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"links\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Profile",
+          "links"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"links\" on \"Profile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"links\"",
+        "sql": "ALTER TABLE \"public\".\"Profile\" ADD COLUMN \"links\" json"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"links\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Profile",
+          "links"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"links\" on \"Profile\""
+        }
+      },
+      {
+        "description": "verify column \"links\" has type \"json\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Profile",
+          "links",
+          "json"
+        ]
+      }
+    ]
+  }
+]

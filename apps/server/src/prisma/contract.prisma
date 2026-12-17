@@ -110,6 +110,8 @@ model Profile {
     email String?
     headline String?
     location String?
+    // [{ label, url }]: "GitHub", "LinkedIn", ... or a label the user chose; null on older profiles
+    links Json?
     // [{ institution, degree, field, startYear, endYear }]
     education Json
     // [{ company, title, startYear, endYear, description }]
