@@ -106,6 +106,25 @@ export const cvProjects = (text: string): CvProject[] => {
 const words = (s: string) => new Set(s.toLowerCase().replace(/\.js\b/g, "").split(/[^a-z0-9]+/).filter((w) => w.length > 2));
 const STOP = new Set(["and", "the", "for", "with", "that", "from", "into", "its", "their", "your", "you", "are", "was", "built", "build", "using"]);
 
+interface SavedProject { name: string; description?: string; tech?: string[]; link?: string }
+
+/**
+ * The projects a draft may mention. A profile saved with the projects field uses exactly those (the
+ * user reviewed them, and an empty list means they removed them all). Older profiles have null there,
+ * so their projects are still read from the CV text.
+ */
+export const profileProjects = (saved: unknown, cvText: string): CvProject[] => {
+    if (!Array.isArray(saved)) return cvProjects(cvText);
+    return (saved as SavedProject[]).map((p) => ({
+        name: p.name,
+        tagline: "",
+        tech: p.tech ?? [],
+        // The description is the user's own text; split it into sentences so the writer sees separate points.
+        points: (p.description ?? "").split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean).slice(0, 3),
+        link: p.link ? p.link.replace(/^https?:\/\//i, "").replace(/\/$/, "") : null,
+    }));
+};
+
 /** Template fallback only: the project sharing the most words with the company. The model chooses for itself. */
 export const mostRelevantProject = (projects: CvProject[], company: string): CvProject | null => {
     if (projects.length === 0) return null;

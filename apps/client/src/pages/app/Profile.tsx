@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { SECTORS, profileSchema, type Education, type Experience, type ProfileInput } from "@repo/types";
-import { ClipboardPaste, FileUp, Loader2, Plus, Sparkles, Trash2 } from "lucide-react";
+import { PROFILE_LIMITS, SECTORS, profileSchema, type Education, type Experience, type ProfileInput, type Project } from "@repo/types";
+import { FileUp, Loader2, PenLine, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,17 +14,29 @@ import Pebble from "@/components/app/Pebble";
 import { useProfile } from "@/hooks/profile/useProfile";
 import { useExtractProfile } from "@/hooks/profile/useExtractProfile";
 import { useSaveProfile } from "@/hooks/profile/useSaveProfile";
+import { useGetProfile } from "@/hooks/auth/useGetProfile";
 import { errorMessage, toast } from "@/store/toast.store";
 import type { Extraction, Profile as ProfileType } from "@/types";
 
 const EMPTY: ProfileInput = {
-  fullName: "", headline: "", location: "", education: [], experience: [], skills: [], interests: [],
+  fullName: "", email: "", headline: "", location: "", education: [], experience: [], projects: [], achievements: [], skills: [], interests: [],
   targetRoles: [], preferredSectors: [], preferredCities: [], stagePreference: "any", lookingFor: "",
 };
 const ROLE_SUGGESTIONS = ["Software engineer", "Backend engineer", "Frontend engineer", "ML engineer", "Product", "Design", "Founder's office", "Growth"];
 const CITY_SUGGESTIONS = ["Bengaluru", "Hyderabad", "Mumbai", "Delhi NCR", "Pune", "Chennai", "Remote"];
 
 const toYear = (v: string) => (v.trim() ? Number(v) || null : null);
+
+// An existing full name: the first word is the first name, the rest the last name.
+const splitName = (full: string) => {
+  const [first = "", ...rest] = full.trim().split(/\s+/);
+  return { first, last: rest.join(" ") };
+};
+
+// People type "github.com/me/app"; the link must be a web address to be saved.
+const withScheme = (url: string) => (url.trim() && !/^https?:\/\//i.test(url.trim()) ? `https://${url.trim()}` : url.trim());
+
+const EMPTY_PROJECT: Project = { name: "", description: "", tech: [], link: "" };
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -47,7 +59,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 const toInput = (p: ProfileType): ProfileInput => {
   const { fullName, headline, location, education, experience, skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor } = p;
-  return { fullName, headline, location, education, experience, skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
+  // Profiles saved before these fields existed have null in them.
+  return { fullName, email: p.email ?? "", headline, location, education, experience, projects: p.projects ?? [], achievements: p.achievements ?? [], skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
 };
 
 export default function Profile() {
@@ -60,17 +73,27 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   const navigate = useNavigate();
   const extract = useExtractProfile();
   const save = useSaveProfile();
+  const account = useGetProfile().data?.data.user;
   const fileRef = useRef<HTMLInputElement>(null);
-  const [form, setForm] = useState<ProfileInput>(() => (saved ? toInput(saved) : EMPTY));
+  const formRef = useRef<HTMLDivElement>(null);
+  const [form, setForm] = useState<ProfileInput>(() => (saved ? toInput(saved) : { ...EMPTY, email: account?.email ?? "" }));
+  // Kept apart from fullName so a space typed into either box stays in that box.
+  const [name, setName] = useState(() => splitName(saved?.fullName ?? ""));
   const [cvText, setCvText] = useState<string | undefined>();
-  const [paste, setPaste] = useState("");
-  const [showPaste, setShowPaste] = useState(false);
   const [extraction, setExtraction] = useState<Extraction | null>(null);
   const [editing, setEditing] = useState(Boolean(saved));
+  // Most CVs have no achievements, so the section stays hidden until there is one or the user asks for it.
+  const [showAchievements, setShowAchievements] = useState(false);
   // Set when no AI model read the CV: a popup, not a toast, so the user can't miss that fields may be wrong.
   const [basicNotice, setBasicNotice] = useState<string | null>(null);
 
   const set = <K extends keyof ProfileInput>(k: K, v: ProfileInput[K]) => setForm((f) => ({ ...f, [k]: v }));
+
+  // "Enter manually" opens the form, then scrolls to it once it has rendered (the next frame).
+  const enterManually = () => {
+    setEditing(true);
+    requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   const applyExtraction = (x: Extraction) => {
     setExtraction(x);
@@ -79,20 +102,22 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
     // mix with the new one's projects. Your preferences (roles, sectors, cities, stage, what you're
     // looking for) aren't in a CV and stay. Name and city keep their old value only if the new CV has none.
     // Nothing is stored until Save.
-    const hadBackground = form.education.length + form.experience.length + form.skills.length > 0;
-    setForm((f) => {
-      const p = x.profile;
-      return {
-        ...f,
-        fullName: p.fullName || f.fullName,
-        location: p.location || f.location,
-        headline: p.headline ?? "",
-        education: p.education ?? [],
-        experience: p.experience ?? [],
-        skills: p.skills ?? [],
-        interests: p.interests ?? [],
-      };
-    });
+    const hadBackground = form.education.length + form.experience.length + form.projects.length + form.skills.length > 0;
+    const p = x.profile;
+    if (p.fullName) setName(splitName(p.fullName));
+    setForm((f) => ({
+      ...f,
+      fullName: p.fullName || f.fullName,
+      email: p.email || f.email,
+      location: p.location || f.location,
+      headline: p.headline ?? "",
+      education: p.education ?? [],
+      experience: p.experience ?? [],
+      projects: p.projects ?? [],
+      achievements: p.achievements ?? [],
+      skills: p.skills ?? [],
+      interests: p.interests ?? [],
+    }));
     setEditing(true);
     const replaced = hadBackground ? " It replaced your previous CV's details; nothing is saved until you press Save." : "";
     if (x.method === "llm") {
@@ -109,7 +134,13 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   };
 
   const onSave = () => {
-    const parsed = profileSchema.safeParse(form);
+    // Rows left completely empty are dropped rather than reported as errors.
+    const parsed = profileSchema.safeParse({
+      ...form,
+      fullName: [name.first, name.last].map((n) => n.trim()).filter(Boolean).join(" "),
+      projects: form.projects.filter((p) => p.name.trim() || p.description?.trim() || p.link?.trim() || p.tech?.length).map((p) => ({ ...p, link: withScheme(p.link ?? "") })),
+      achievements: form.achievements.map((a) => a.trim()).filter(Boolean),
+    });
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
       return toast.error("Check your profile", `${issue?.path.join(" › ") || "Field"}: ${issue?.message}`);
@@ -148,28 +179,16 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
           <Pebble tone="peach" mood="grin" className="size-16 shrink-0" />
           <div className="flex-1">
             <p className="text-xl font-bold tracking-tight">{saved ? "Update from a new CV" : "Upload your CV"}</p>
-            <p className="mt-1 text-sm leading-relaxed opacity-85">PDF up to 5 MB. We extract your education, companies, skills and interests, then you review them.</p>
+            <p className="mt-1 text-sm leading-relaxed opacity-85">PDF up to 5 MB. We extract your education, experience, projects and skills, then you review them. No CV? Enter your details yourself.</p>
           </div>
           <div className="flex gap-2">
             <input ref={fileRef} type="file" accept="application/pdf" className="hidden" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
             <Button className="cursor-pointer" onClick={() => fileRef.current?.click()} disabled={extract.isPending}>
               {extract.isPending ? <Loader2 className="animate-spin" /> : <FileUp />} {extract.isPending ? "Reading…" : "Upload PDF"}
             </Button>
-            <Button variant="outline" className="border-transparent cursor-pointer" onClick={() => setShowPaste((s) => !s)}><ClipboardPaste /> Paste text</Button>
+            <Button variant="outline" className="border-transparent cursor-pointer" onClick={enterManually}><PenLine /> Enter manually</Button>
           </div>
         </div>
-        {showPaste && (
-          <div className="mt-4 flex flex-col gap-2">
-            <Textarea rows={7} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="Paste your CV or LinkedIn 'About' and experience here…" />
-            <Button
-              className="self-end"
-              disabled={paste.trim().length < 40 || extract.isPending}
-              onClick={() => extract.mutate({ text: paste }, { onSuccess: (x) => { applyExtraction(x); setShowPaste(false); }, onError: (e) => toast.error("Couldn't read that", errorMessage(e)) })}
-            >
-              <Sparkles /> Extract
-            </Button>
-          </div>
-        )}
         {extraction && (
           <p className="mt-4 text-xs opacity-80">
             {extraction.method === "llm"
@@ -179,15 +198,13 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
         )}
       </section>
 
-      {!editing && !saved ? (
-        <button onClick={() => setEditing(true)} className="w-full cursor-pointer rounded-2xl border-2 border-dashed border-line-dashed p-6 text-[15px] text-muted-foreground hover:border-primary hover:text-foreground">
-          No CV handy? Fill it in by hand →
-        </button>
-      ) : (
-        <div className="flex flex-col gap-5">
+      {editing && (
+        <div ref={formRef} className="flex scroll-mt-6 flex-col gap-5">
           <Section title="About you">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Full name"><Input value={form.fullName} onChange={(e) => set("fullName", e.target.value)} /></Field>
+              <Field label="First name"><Input value={name.first} onChange={(e) => setName((n) => ({ ...n, first: e.target.value }))} placeholder="Asha" autoComplete="given-name" /></Field>
+              <Field label="Last name"><Input value={name.last} onChange={(e) => setName((n) => ({ ...n, last: e.target.value }))} placeholder="Rao" autoComplete="family-name" /></Field>
+              <Field label="Email"><Input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="asha@example.com" autoComplete="email" /></Field>
               <Field label="City"><Input value={form.location} onChange={(e) => set("location", e.target.value)} placeholder="Bengaluru" /></Field>
             </div>
             <Field label="One-line headline"><Input value={form.headline} onChange={(e) => set("headline", e.target.value)} placeholder="Final-year CS student at IIT Madras, ex-Razorpay intern" /></Field>
@@ -266,10 +283,17 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
                       <span className="text-xs font-medium text-muted-foreground">From (year)</span>
                       <Input placeholder="2025" inputMode="numeric" maxLength={4} value={ex.startYear ?? ""} onChange={(e) => edit({ startYear: toYear(e.target.value) })} />
                     </label>
-                    <label className="flex flex-col gap-1.5 sm:col-span-2">
-                      <span className="text-xs font-medium text-muted-foreground">To (year)</span>
-                      <Input placeholder="Present" inputMode="numeric" maxLength={4} value={ex.endYear ?? ""} onChange={(e) => edit({ endYear: toYear(e.target.value) })} />
-                    </label>
+                    <div className="flex flex-col gap-1.5 sm:col-span-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-muted-foreground">To (year)</span>
+                        {/* No end year is how drafts know this is your current job, so "Present" clears it. */}
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
+                          <input type="checkbox" className="size-3.5 accent-primary" checked={ex.endYear == null} onChange={(e) => edit({ endYear: e.target.checked ? null : new Date().getFullYear() })} />
+                          Present
+                        </label>
+                      </div>
+                      <Input placeholder="Present" inputMode="numeric" maxLength={4} disabled={ex.endYear == null} value={ex.endYear ?? ""} onFocus={(e) => e.target.select()} onChange={(e) => edit({ endYear: toYear(e.target.value) ?? ex.endYear })} aria-label="To (year)" />
+                    </div>
                     <label className="flex flex-col gap-1.5 sm:col-span-6">
                       <span className="text-xs font-medium text-muted-foreground">What you did <span className="font-normal">(optional)</span></span>
                       <Textarea rows={3} placeholder="Built REST APIs in Node.js for an analytics platform…" value={ex.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
@@ -282,6 +306,63 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
               <Plus /> Add experience
             </Button>
           </Section>
+
+          <Section title="Projects" hint="Things you built. Each email mentions the one closest to the company, with its link.">
+            {form.projects.map((pr, i) => {
+              const edit = (patch: Partial<Project>) => set("projects", form.projects.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+              return (
+                <div key={i} className="rounded-2xl border bg-background p-4 sm:p-5">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <p className="truncate text-sm font-semibold">{pr.name || `Project ${i + 1}`}</p>
+                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive" onClick={() => set("projects", form.projects.filter((_, j) => j !== i))} aria-label={`Remove ${pr.name || "this project"}`}>
+                      <Trash2 /> Remove
+                    </Button>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-6">
+                    <label className="flex flex-col gap-1.5 sm:col-span-3">
+                      <span className="text-xs font-medium text-muted-foreground">Project name</span>
+                      <Input placeholder="TaskBoard" value={pr.name} onChange={(e) => edit({ name: e.target.value })} />
+                    </label>
+                    <label className="flex flex-col gap-1.5 sm:col-span-3">
+                      <span className="text-xs font-medium text-muted-foreground">Link <span className="font-normal">(GitHub or live site, optional)</span></span>
+                      <Input placeholder="github.com/you/taskboard" value={pr.link ?? ""} onChange={(e) => edit({ link: e.target.value })} onBlur={(e) => edit({ link: withScheme(e.target.value) })} />
+                    </label>
+                    <div className="flex flex-col gap-1.5 sm:col-span-6">
+                      <span className="text-xs font-medium text-muted-foreground">Built with</span>
+                      <TagInput value={pr.tech ?? []} onChange={(v) => edit({ tech: v })} placeholder="React, Express, PostgreSQL…" />
+                    </div>
+                    <label className="flex flex-col gap-1.5 sm:col-span-6">
+                      <span className="text-xs font-medium text-muted-foreground">What it does</span>
+                      <Textarea rows={3} placeholder="A task app for small teams, with live updates. 40 people use it at my college." value={pr.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
+                    </label>
+                  </div>
+                </div>
+              );
+            })}
+            <Button variant="outline" size="sm" className="self-start" disabled={form.projects.length >= PROFILE_LIMITS.projects} onClick={() => set("projects", [...form.projects, { ...EMPTY_PROJECT }])}>
+              <Plus /> Add project
+            </Button>
+          </Section>
+
+          {form.achievements.length > 0 || showAchievements ? (
+            <Section title="Achievements" hint="Awards, rankings, hackathon wins. One per line.">
+              {form.achievements.map((a, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <Input value={a} placeholder="Winner, Smart India Hackathon 2024" maxLength={200} onChange={(e) => set("achievements", form.achievements.map((x, j) => (j === i ? e.target.value : x)))} aria-label={`Achievement ${i + 1}`} />
+                  <Button variant="ghost" size="icon" className="shrink-0 text-muted-foreground hover:text-destructive" onClick={() => set("achievements", form.achievements.filter((_, j) => j !== i))} aria-label={`Remove achievement ${i + 1}`}>
+                    <Trash2 />
+                  </Button>
+                </div>
+              ))}
+              <Button variant="outline" size="sm" className="self-start" disabled={form.achievements.length >= PROFILE_LIMITS.achievements} onClick={() => set("achievements", [...form.achievements, ""])}>
+                <Plus /> Add achievement
+              </Button>
+            </Section>
+          ) : (
+            <button type="button" onClick={() => { setShowAchievements(true); set("achievements", [""]); }} className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-dashed p-4 text-sm text-muted-foreground hover:border-primary hover:text-foreground">
+              <Plus className="size-4" /> Add achievements (optional)
+            </button>
+          )}
 
           <Section title="Skills and interests">
             <Field label="Skills and tools"><TagInput value={form.skills} onChange={(v) => set("skills", v)} placeholder="TypeScript, Postgres, PyTorch…" /></Field>

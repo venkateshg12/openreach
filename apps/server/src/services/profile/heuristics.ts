@@ -1,4 +1,5 @@
-import type { ExtractedProfile } from "@repo/types";
+import { PROFILE_LIMITS, type ExtractedProfile } from "@repo/types";
+import { cvProjects } from "../draft/cv";
 
 /*
   The no-model fallback for CV extraction. Deliberately conservative: it only fills what it can
@@ -42,7 +43,8 @@ const SECTIONS: [key: string, re: RegExp][] = [
     ["experience", /^(work experience|professional experience|experience|employment|internships?|work history)\b/i],
     ["skills", /^(technical skills|skills|tech stack|technologies|tools)\b/i],
     ["interests", /^(interests|areas of interest|hobbies)\b/i],
-    ["other", /^(projects?|achievements?|awards?|certifications?|publications?|positions? of responsibility|extra-?curricular|volunteering|summary|about|profile|objective|languages)\b/i],
+    ["achievements", /^(achievements?|awards?|honou?rs|accomplishments)\b/i],
+    ["other", /^(projects?|certifications?|publications?|positions? of responsibility|extra-?curricular|volunteering|summary|about|profile|objective|languages)\b/i],
 ];
 const headingOf = (line: string) =>
     line.length <= 40 && !/[.,]$/.test(line) ? SECTIONS.find(([, re]) => re.test(line.replace(/[:\s]+$/, "")))?.[0] : undefined;
@@ -109,11 +111,25 @@ const parseEducation = (lines: string[]) => {
     return out.slice(0, 4);
 };
 
+const BULLET = /^[•\-*–·▪◦]\s*/;
+const achievementLines = (lines: string[] = []) => {
+    const out: string[] = [];
+    for (const line of lines) {
+        const text = line.replace(BULLET, "").trim();
+        if (!text) continue;
+        if (out.length && !BULLET.test(line) && /^[a-z(]/.test(text)) out[out.length - 1] = `${out[out.length - 1]} ${text}`;
+        else out.push(text);
+    }
+    return out.filter((t) => t.length >= 6).map((t) => t.slice(0, 200)).slice(0, PROFILE_LIMITS.achievements);
+};
+
 export const heuristicExtract = (text: string): ExtractedProfile => {
-    const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+    // pdfToText appends the PDF's hyperlinks; they belong to no section (projects read them separately).
+    const lines = text.split("Links in this PDF:")[0]!.split("\n").map((l) => l.trim()).filter(Boolean);
     const sections = splitSections(lines);
     const head = sections.head ?? [];
     const fullName = head.find((l) => /^[A-Za-z][A-Za-z .'-]{2,40}$/.test(l) && l.split(" ").length <= 4 && !INSTITUTION_WORDS.test(l)) ?? "";
+    const email = /[\w.+-]+@[\w-]+(\.[\w-]+)+/.exec(head.join(" "))?.[0]?.toLowerCase() ?? "";
     const contactLine = head.find((l) => EMAIL_OR_URL.test(l) || /\+?\d[\d\s-]{8,}/.test(l)) ?? "";
     const location = CITIES.find((c) => new RegExp(`\\b${c}\\b`, "i").test(contactLine)) ?? "";
     // The first sentence-like line under the name and contacts reads as a headline.
@@ -126,11 +142,17 @@ export const heuristicExtract = (text: string): ExtractedProfile => {
 
     return {
         fullName,
+        email,
         headline,
         location,
         education,
         // Only entries that look like "Company — Title, year"; anything ambiguous is left for the user.
         experience: parseExperience(sections.experience),
+        projects: cvProjects(text)
+            .slice(0, PROFILE_LIMITS.projects)
+            .map((p) => ({ name: p.name.slice(0, 80), description: [p.tagline, ...p.points].filter(Boolean).join(" ").slice(0, 600), tech: p.tech.filter((t) => t.length <= 40).slice(0, 15), link: p.link ? (/^https?:\/\//i.test(p.link) ? p.link : `https://${p.link}`) : "" })),
+        // One line per bullet; a wrapped bullet's second line is short and carries no bullet, so it joins the one before.
+        achievements: achievementLines(sections.achievements),
         skills,
         interests: listItems(sections.interests).filter((t) => t.split(" ").length <= 5 && !/[.!?]$/.test(t)).slice(0, 20),
         targetRoles: [],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cvLinks, cvProjects, displayName, mostRelevantProject, senderStatus, shortCompany, urlsIn } from "./cv";
+import { cvLinks, cvProjects, displayName, profileProjects, mostRelevantProject, senderStatus, shortCompany, urlsIn } from "./cv";
 
 const CV = `VENKATESH GURUGUBELLI
 +91 8985281956 | dev@example.com | linkedin.com/in/venkatesh-g | github.com/venkatesh-g |
@@ -83,5 +83,23 @@ https://github.com/venkatesh-g/design-repo`;
     it("title-cases an all-caps name", () => {
         expect(displayName("VENKATESH GURUGUBELLI")).toBe("Venkatesh Gurugubelli");
         expect(displayName("Ravi Kumar")).toBe("Ravi Kumar");
+    });
+});
+
+describe("profileProjects", () => {
+    const CV = "PROJECTS\nTaskBoard | Team task app\nReact, Express\n• Built live updates.";
+
+    it("uses the saved projects, split into points, with the link in the CV's style", () => {
+        expect(profileProjects([{ name: "Notes", description: "Shared notes. Works offline! Syncs later.  Fourth.", tech: ["Vue"], link: "https://github.com/me/notes/" }], CV)).toEqual([
+            { name: "Notes", tagline: "", tech: ["Vue"], points: ["Shared notes.", "Works offline!", "Syncs later."], link: "github.com/me/notes" },
+        ]);
+    });
+
+    it("respects an empty saved list: the user removed every project", () => {
+        expect(profileProjects([], CV)).toEqual([]);
+    });
+
+    it("reads the CV text for profiles saved before projects had a field", () => {
+        expect(profileProjects(null, CV).map((p) => p.name)).toEqual(["TaskBoard"]);
     });
 });

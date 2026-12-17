@@ -107,12 +107,18 @@ model Profile {
     id Uuid @id @onCreate(uuid())
     userId Uuid @unique
     fullName String
+    email String?
     headline String?
     location String?
     // [{ institution, degree, field, startYear, endYear }]
     education Json
     // [{ company, title, startYear, endYear, description }]
     experience Json
+    // [{ name, description, tech, link }]; null on profiles saved before projects had a field, whose
+    // drafts still read projects from cvText
+    projects Json?
+    // ["Winner, Smart India Hackathon 2024", ...]
+    achievements Json?
     skills Json
     interests Json
     targetRoles Json

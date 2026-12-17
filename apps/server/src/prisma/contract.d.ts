@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'9ad8d142080f738019eba7318632512a668927dc135ff724bc709db22b380cf1'>;
+  StorageHashBase<'cd43778991407d6cd4987415b053acbc429d0f664c16ad0ce43c0f5fba4d3266'>;
 export type ExecutionHash =
   ExecutionHashBase<'f316ca21a7dfe9e229966c41ba430085809d30d2d13d0459b9008627f48d7dfe'>;
 export type ProfileHash =
@@ -478,9 +478,11 @@ export namespace Models {
     readonly [RelationKeys]?: 'founder' | 'user';
   };
   export type public_Profile = {
+    achievements: FieldOutputTypes['public']['Profile']['achievements'];
     createdAt: FieldOutputTypes['public']['Profile']['createdAt'];
     cvText: FieldOutputTypes['public']['Profile']['cvText'];
     education: FieldOutputTypes['public']['Profile']['education'];
+    email: FieldOutputTypes['public']['Profile']['email'];
     embedding: FieldOutputTypes['public']['Profile']['embedding'];
     experience: FieldOutputTypes['public']['Profile']['experience'];
     fullName: FieldOutputTypes['public']['Profile']['fullName'];
@@ -491,6 +493,7 @@ export namespace Models {
     lookingFor: FieldOutputTypes['public']['Profile']['lookingFor'];
     preferredCities: FieldOutputTypes['public']['Profile']['preferredCities'];
     preferredSectors: FieldOutputTypes['public']['Profile']['preferredSectors'];
+    projects: FieldOutputTypes['public']['Profile']['projects'];
     skills: FieldOutputTypes['public']['Profile']['skills'];
     source: FieldOutputTypes['public']['Profile']['source'];
     stagePreference: FieldOutputTypes['public']['Profile']['stagePreference'];
@@ -1506,6 +1509,12 @@ type ContractBase = Omit<
             };
             readonly Profile: {
               columns: {
+                readonly achievements: {
+                  readonly dataType: 'pg/json';
+                  readonly codecId: 'pg/json@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-string@1';
@@ -1523,6 +1532,12 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/json';
                   readonly codecId: 'pg/json@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly embedding: {
@@ -1583,6 +1598,12 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/json';
                   readonly codecId: 'pg/json@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly projects: {
+                  readonly dataType: 'pg/json';
+                  readonly codecId: 'pg/json@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly skills: {
@@ -2932,6 +2953,10 @@ type ContractBase = Omit<
           };
           readonly Profile: {
             readonly fields: {
+              readonly achievements: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -2946,6 +2971,10 @@ type ContractBase = Omit<
               readonly education: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
+              };
+              readonly email: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly embedding: {
                 readonly nullable: true;
@@ -2985,6 +3014,10 @@ type ContractBase = Omit<
               };
               readonly preferredSectors: {
                 readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
+              };
+              readonly projects: {
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
               };
               readonly skills: {
@@ -3030,9 +3063,11 @@ type ContractBase = Omit<
               readonly table: 'Profile';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly achievements: { readonly column: 'achievements' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly cvText: { readonly column: 'cvText' };
                 readonly education: { readonly column: 'education' };
+                readonly email: { readonly column: 'email' };
                 readonly embedding: { readonly column: 'embedding' };
                 readonly experience: { readonly column: 'experience' };
                 readonly fullName: { readonly column: 'fullName' };
@@ -3043,6 +3078,7 @@ type ContractBase = Omit<
                 readonly lookingFor: { readonly column: 'lookingFor' };
                 readonly preferredCities: { readonly column: 'preferredCities' };
                 readonly preferredSectors: { readonly column: 'preferredSectors' };
+                readonly projects: { readonly column: 'projects' };
                 readonly skills: { readonly column: 'skills' };
                 readonly source: { readonly column: 'source' };
                 readonly stagePreference: { readonly column: 'stagePreference' };

@@ -30,14 +30,30 @@ export type Experience = z.infer<typeof experienceSchema>;
 
 const tagList = z.array(z.string().trim().min(1).max(60)).max(40).default([]);
 
+/** Something the user built. Drafts pick one to mention, so every field here can end up in an email. */
+export const projectSchema = z.object({
+    name: z.string().trim().min(1).max(80),
+    description: z.string().trim().max(600).optional().default(""),
+    tech: z.array(z.string().trim().min(1).max(40)).max(15).optional().default([]),
+    // Empty, or a web address: the draft links it as written.
+    link: z.union([z.literal(""), z.url({ protocol: /^https?$/ }).max(300)]).optional().default(""),
+});
+export type Project = z.infer<typeof projectSchema>;
+
+export const PROFILE_LIMITS = { projects: 6, achievements: 10 } as const;
+
 export const STAGE_PREFERENCES = ["any", "early", "growth"] as const;
 
 export const profileSchema = z.object({
     fullName: z.string().trim().min(1).max(120),
+    email: z.union([z.literal(""), z.string().trim().toLowerCase().email().max(255)]).optional().default(""),
     headline: z.string().trim().max(200).optional().default(""),
     location: z.string().trim().max(120).optional().default(""),
     education: z.array(educationSchema).max(10).default([]),
     experience: z.array(experienceSchema).max(20).default([]),
+    projects: z.array(projectSchema).max(PROFILE_LIMITS.projects).default([]),
+    // One line each ("Winner, Smart India Hackathon 2024"). Most CVs have none, and that's fine.
+    achievements: z.array(z.string().trim().min(1).max(200)).max(PROFILE_LIMITS.achievements).default([]),
     skills: tagList,
     interests: tagList,
     targetRoles: tagList,

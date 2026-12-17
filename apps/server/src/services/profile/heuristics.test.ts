@@ -31,4 +31,19 @@ describe("heuristicExtract", () => {
         const p = heuristicExtract("Asha\nExperience\nI enjoy building things and have worked on many side projects since 2020.");
         expect(p.experience).toEqual([]);
     });
+
+    it("reads email, projects and achievements, and keeps the PDF's link list out of sections", () => {
+        const p = heuristicExtract(
+            "Asha Rao\nasha.rao@example.com | Bengaluru\nPROJECTS\nTaskBoard | Team task app Live GitHub\nReact, Express\n• Built live updates for 40 users.\nACHIEVEMENTS\n• Winner, Smart India Hackathon 2024\n• Top 5% in the national olympiad,\nout of 20,000 students\n\nLinks in this PDF:\nhttps://taskboard.example.com\nhttps://github.com/asha/taskboard",
+        );
+        expect(p.email).toBe("asha.rao@example.com");
+        expect(p.projects).toEqual([
+            { name: "TaskBoard", description: "Team task app Built live updates for 40 users.", tech: ["React", "Express"], link: "https://github.com/asha/taskboard" },
+        ]);
+        expect(p.achievements).toEqual(["Winner, Smart India Hackathon 2024", "Top 5% in the national olympiad, out of 20,000 students"]);
+    });
+
+    it("finds no achievements when the CV has no such section", () => {
+        expect(heuristicExtract(DEMO).achievements).toEqual([]);
+    });
 });

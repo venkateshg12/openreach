@@ -5,7 +5,7 @@ import { OutreachProducer } from "../jobs/producers/outreach.producer";
 import { orm } from "../prisma/db";
 import appAssert from "../utils/errors/appAssert";
 import { asJson } from "../utils/json";
-import { cvLinks, cvProjects, displayName, senderStatus, shortCompany } from "./draft/cv";
+import { cvLinks, displayName, profileProjects, senderStatus, shortCompany } from "./draft/cv";
 import { allowedCorpus, firstNameOf, type FactPack } from "./draft/facts";
 import { checkGrounding, type GroundingReport } from "./draft/grounding";
 import { DRAFT_PROMPT_VERSION, draftMessages } from "./draft/prompt";
@@ -43,7 +43,8 @@ export const buildFactPack = async (userId: string, founderId: string): Promise<
     appAssert(founder, NOT_FOUND, "Person not found");
     const shared = arr<MatchSignal>(match?.signals).filter((s) => s.type !== "semantic" && s.type !== "hiring" && s.type !== "stage_fit" && s.type !== "role_fit");
     const s = founder.startup;
-    // Projects and links come from the saved CV text, in code, so a draft can only mention ones that exist.
+    // Projects come from the saved profile (or, for older profiles, the CV text) and links from the CV
+    // text, so a draft can only mention ones the user has.
     const cvText = profile.cvText ?? "";
     const links = cvLinks(cvText);
     const education = arr<{ endYear?: number | null }>(profile.education);
@@ -59,7 +60,7 @@ export const buildFactPack = async (userId: string, founderId: string): Promise<
             targetRoles: arr(profile.targetRoles),
             lookingFor: profile.lookingFor ?? "",
             status: senderStatus(education, experience),
-            projects: cvProjects(cvText).slice(0, 4),
+            projects: profileProjects(profile.projects, cvText).slice(0, 4),
             links: { github: links.github, linkedin: links.linkedin },
         },
         them: { firstName: firstNameOf(founder.name), name: founder.name, role: founder.role, education: arr(founder.education), experience: arr(founder.experience), bio: founder.bio ?? "" },

@@ -1358,6 +1358,13 @@
           },
           "Profile": {
             "fields": {
+              "achievements": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/json@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -1376,6 +1383,13 @@
                 "nullable": false,
                 "type": {
                   "codecId": "pg/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "email": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1449,6 +1463,13 @@
                   "kind": "scalar"
                 }
               },
+              "projects": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/json@1",
+                  "kind": "scalar"
+                }
+              },
               "skills": {
                 "nullable": false,
                 "type": {
@@ -1512,6 +1533,9 @@
             },
             "storage": {
               "fields": {
+                "achievements": {
+                  "column": "achievements"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
@@ -1520,6 +1544,9 @@
                 },
                 "education": {
                   "column": "education"
+                },
+                "email": {
+                  "column": "email"
                 },
                 "embedding": {
                   "column": "embedding"
@@ -1550,6 +1577,9 @@
                 },
                 "preferredSectors": {
                   "column": "preferredSectors"
+                },
+                "projects": {
+                  "column": "projects"
                 },
                 "skills": {
                   "column": "skills"
@@ -3257,6 +3287,11 @@
             },
             "Profile": {
               "columns": {
+                "achievements": {
+                  "codecId": "pg/json@1",
+                  "dataType": "pg/json",
+                  "nullable": true
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-string@1",
                   "dataType": "pg/timestamptz",
@@ -3275,6 +3310,11 @@
                   "codecId": "pg/json@1",
                   "dataType": "pg/json",
                   "nullable": false
+                },
+                "email": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 },
                 "embedding": {
                   "codecId": "pg/json@1",
@@ -3325,6 +3365,11 @@
                   "codecId": "pg/json@1",
                   "dataType": "pg/json",
                   "nullable": false
+                },
+                "projects": {
+                  "codecId": "pg/json@1",
+                  "dataType": "pg/json",
+                  "nullable": true
                 },
                 "skills": {
                   "codecId": "pg/json@1",
@@ -3974,7 +4019,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9ad8d142080f738019eba7318632512a668927dc135ff724bc709db22b380cf1"
+    "storageHash": "cd43778991407d6cd4987415b053acbc429d0f664c16ad0ce43c0f5fba4d3266"
   },
   "execution": {
     "executionHash": "f316ca21a7dfe9e229966c41ba430085809d30d2d13d0459b9008627f48d7dfe",
