@@ -22,10 +22,10 @@ const MAX_CV_PAGES = 15;
 
 interface PdfTextItem { str: string; hasEOL: boolean; height: number; width: number; transform: number[] }
 
-/**
- * Text a reader can't see: smaller than 2 points, or placed outside the page. A real CV has neither,
- * and both are ways to hide instructions for the model. (White text on white can't be told apart
- * here: PDF.js doesn't report text colour. The prompt and output checks cover that case.)
+/*
+  Text a reader can't see: smaller than 2 points, or placed outside the page. A real CV has neither,
+  and both are ways to hide instructions for the model. (White text on white can't be told apart
+  here: PDF.js doesn't report text colour. The prompt and output checks cover that case.)
  */
 export const isHiddenText = (item: PdfTextItem, view: number[]): boolean => {
     if (!item.str.trim()) return false;

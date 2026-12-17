@@ -62,16 +62,16 @@ export const stripInjectionLines = (text: string): { text: string; removed: Remo
 // computed by whoever wrote the text. Without a configured secret, a per-process key still works.
 const BOUNDARY_KEY = process.env.JWT_SECRET || randomBytes(32).toString("hex");
 
-/** A 12-character marker for a block of untrusted text; the text can't contain its own closing marker. */
+/* A 12-character marker for a block of untrusted text; the text can't contain its own closing marker. */
 export const boundaryFor = (text: string): string => createHmac("sha256", BOUNDARY_KEY).update(text).digest("hex").slice(0, 12);
 
-/** Untrusted text between markers the text can't fake, for a prompt that says what the block is. */
+/* Untrusted text between markers the text can't fake, for a prompt that says what the block is. */
 export const fence = (label: string, text: string): string => {
     const id = boundaryFor(text);
     return `<${label} id="${id}">\n${text}\n</${label} id="${id}">`;
 };
 
-/** A short, single-line, quoted excerpt of untrusted text, safe to repeat inside a prompt. */
+/* A short, single-line, quoted excerpt of untrusted text, safe to repeat inside a prompt. */
 export const quoteUntrusted = (text: string, max = 60): string => {
     const one = sanitizeUntrusted(text).replace(/\s+/g, " ").replace(/"/g, "'").trim();
     return `"${one.length > max ? `${one.slice(0, max - 1)}…` : one}"`;
