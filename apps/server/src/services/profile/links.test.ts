@@ -32,7 +32,6 @@ describe("cvProfileLinks", () => {
             { label: "Portfolio", url: "https://asharao.vercel.app" },
             { label: "LinkedIn", url: "https://linkedin.com/in/asha-rao" },
             { label: "GitHub", url: "https://github.com/asha-rao" },
-            { label: "Medium", url: "https://medium.com/@asharao" },
             { label: "X (Twitter)", url: "https://x.com/asharao" },
         ]);
     });
@@ -44,7 +43,7 @@ describe("cvProfileLinks", () => {
     it("tells profiles from repositories and posts", () => {
         expect(platformOf("https://github.com/asha")).toBe("GitHub");
         expect(platformOf("https://github.com/asha/repo")).toBeNull();
-        expect(platformOf("https://asha.medium.com")).toBe("Medium");
+        expect(platformOf("https://asha.medium.com")).toBeNull(); // Medium isn't offered
         expect(platformOf("https://leetcode.com/u/asha/")).toBe("LeetCode");
     });
 });

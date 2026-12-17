@@ -86,7 +86,13 @@ const parseExperience = (lines: string[] = []) => {
         }
         // Description lines are sentences; entry lines are short and carry a year.
         if (!company || !hasYear || company.length > 60 || /[.]$/.test(company) || EMAIL_OR_URL.test(line)) {
-            if (out.length && line.length > 20 && !out[out.length - 1]!.description) out[out.length - 1]!.description = line.slice(0, 600);
+            // Every point under a role, one per line (a wrapped bullet's second line joins the one before).
+            if (out.length && line.length > 20) {
+                const last = out[out.length - 1]!;
+                const text = line.replace(/^[•\-*–·▪◦]\s*/, "");
+                const wrapped = last.description && !/^[•\-*–·▪◦]/.test(line) && /^[a-z(]/.test(text);
+                last.description = (last.description ? `${last.description}${wrapped ? " " : "\n"}${text}` : text).slice(0, PROFILE_LIMITS.description);
+            }
             continue;
         }
         out.push({ company, title, location: "", ...yearsOf(withYears), description: "" });
@@ -150,7 +156,7 @@ export const heuristicExtract = (text: string): ExtractedProfile => {
         experience: parseExperience(sections.experience),
         projects: cvProjects(text)
             .slice(0, PROFILE_LIMITS.projects)
-            .map((p) => ({ name: p.name.slice(0, 80), description: [p.tagline, ...p.points].filter(Boolean).join(" ").slice(0, 600), tech: p.tech.filter((t) => t.length <= 40).slice(0, 15), link: p.link ? (/^https?:\/\//i.test(p.link) ? p.link : `https://${p.link}`) : "" })),
+            .map((p) => ({ name: p.name.slice(0, 80), description: [p.tagline, ...p.points].filter(Boolean).join("\n").slice(0, PROFILE_LIMITS.description), tech: p.tech.filter((t) => t.length <= 40).slice(0, 15), link: p.link ? (/^https?:\/\//i.test(p.link) ? p.link : `https://${p.link}`) : "" })),
         // One line per bullet; a wrapped bullet's second line is short and carries no bullet, so it joins the one before.
         achievements: achievementLines(sections.achievements),
         skills,

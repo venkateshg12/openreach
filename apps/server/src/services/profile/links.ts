@@ -12,7 +12,6 @@ import { urlsIn } from "../draft/cv";
 const PLATFORMS: [label: string, re: RegExp][] = [
     ["LinkedIn", /^linkedin\.com\/in\/[^/]+$/i],
     ["GitHub", /^github\.com\/[^/]+$/i],
-    ["Medium", /^(medium\.com\/@[^/]+|[^./]+\.medium\.com)$/i],
     ["X (Twitter)", /^(twitter|x)\.com\/[^/]+$/i],
     ["LeetCode", /^leetcode\.com\/(u\/)?[^/]+$/i],
     ["Kaggle", /^kaggle\.com\/[^/]+$/i],

@@ -85,7 +85,7 @@ export const cvProjects = (text: string): CvProject[] => {
             expectTech = true;
         }
     }
-    const kept = projects.filter((p) => p.name.length > 1 && p.points.length > 0).map((p) => ({ ...p, points: p.points.slice(0, 3) }));
+    const kept = projects.filter((p) => p.name.length > 1 && p.points.length > 0).map((p) => ({ ...p, points: p.points.slice(0, 8) }));
 
     // A repo named differently from its project ("ShopyMart" → github.com/me/e-commerce-fullstack) can't be
     // matched by name. The PDF lists each project's links in order (live site, then repo), so when the
@@ -135,8 +135,13 @@ export const profileProjects = (saved: unknown, cvText: string): CvProject[] => 
         name: p.name,
         tagline: "",
         tech: p.tech ?? [],
-        // The description is the user's own text; split it into sentences so the writer sees separate points.
-        points: (p.description ?? "").split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean).slice(0, 3),
+        // The description is the user's own text, one point per line (older ones are a paragraph, split
+        // into sentences), so the writer sees separate points.
+        points: (p.description ?? "")
+            .split((p.description ?? "").includes("\n") ? /\n+/ : /(?<=[.!?])\s+/)
+            .map((x) => x.replace(/^[•\-*–·▪◦]\s*/, "").trim())
+            .filter(Boolean)
+            .slice(0, 4),
         link: p.link ? p.link.replace(/^https?:\/\//i, "").replace(/\/$/, "") : null,
     }));
 };

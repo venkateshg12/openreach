@@ -39,7 +39,7 @@ describe("CV extraction: projects, achievements and email", () => {
             fullName: "Asha Rao",
             email: "not an email",
             education: [{ institution: "ABC Institute" }],
-            projects: [{ description: "no name" }, { name: "TaskBoard", description: "x".repeat(700), tech: ["React", "y".repeat(50)], link: "github.com/asha/taskboard" }],
+            projects: [{ description: "no name" }, { name: "TaskBoard", description: "x".repeat(1700), tech: ["React", "y".repeat(50)], link: "github.com/asha/taskboard" }],
             achievements: ["Winner, Smart India Hackathon 2024", "z".repeat(250), ""],
         };
         const parsed = extractedProfileSchema.safeParse(tidyExtraction(dropNulls(answer)));
@@ -48,7 +48,7 @@ describe("CV extraction: projects, achievements and email", () => {
         expect(p.email).toBe("");
         expect(p.projects).toHaveLength(1);
         expect(p.projects?.[0]).toMatchObject({ name: "TaskBoard", tech: ["React", "y".repeat(40)], link: "https://github.com/asha/taskboard" });
-        expect(p.projects?.[0]?.description).toHaveLength(600);
+        expect(p.projects?.[0]?.description).toHaveLength(1500);
         expect(p.achievements).toEqual(["Winner, Smart India Hackathon 2024", "z".repeat(200)]);
     });
 

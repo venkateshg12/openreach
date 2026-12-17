@@ -38,12 +38,21 @@ describe("heuristicExtract", () => {
         );
         expect(p.email).toBe("asha.rao@example.com");
         expect(p.projects).toEqual([
-            { name: "TaskBoard", description: "Team task app Built live updates for 40 users.", tech: ["React", "Express"], link: "https://github.com/asha/taskboard" },
+            { name: "TaskBoard", description: "Team task app\nBuilt live updates for 40 users.", tech: ["React", "Express"], link: "https://github.com/asha/taskboard" },
         ]);
         expect(p.achievements).toEqual(["Winner, Smart India Hackathon 2024", "Top 5% in the national olympiad, out of 20,000 students"]);
     });
 
     it("finds no achievements when the CV has no such section", () => {
         expect(heuristicExtract(DEMO).achievements).toEqual([]);
+    });
+
+    it("keeps every point under a job, one per line, joining a wrapped line", () => {
+        const p = heuristicExtract(
+            "Asha Rao\nEXPERIENCE\nBytesfer — Full Stack Developer Intern, 2025\n• Develop REST APIs in Node.js and Express.js for an analytics platform,\ncollecting visitor data in MySQL.\n• Build NestJS controllers for the Scrum tool and LMS.\n• Debug frontend and backend issues in an agile Scrum team.",
+        );
+        expect(p.experience?.[0]?.description).toBe(
+            "Develop REST APIs in Node.js and Express.js for an analytics platform, collecting visitor data in MySQL.\nBuild NestJS controllers for the Scrum tool and LMS.\nDebug frontend and backend issues in an agile Scrum team.",
+        );
     });
 });

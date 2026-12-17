@@ -74,7 +74,7 @@ export const factLines = (p: FactPack): string => {
         `- Name: ${p.me.name}`,
         p.me.status && p.me.status !== "unknown" && `- Status: ${p.me.status}`,
         now && `- What I do now: ${now.title ? `${now.title} at ` : ""}${now.company}${yearRange(now.startYear, now.endYear)}`,
-        now?.description && `- In that role: ${now.description}`,
+        now?.description && `- In that role: ${now.description.split(/\s*\n\s*/).join("; ")}`,
         ...p.me.experience.filter((x) => x !== now).map((x) => `- Worked: ${x.title ? `${x.title} at ` : ""}${x.company}${yearRange(x.startYear, x.endYear)}`),
         ...p.me.education.map((e) => `- Studying/studied: ${[e.degree, e.field].filter(Boolean).join(" ")} at ${e.institution}${yearRange(e.startYear, e.endYear)}`),
         !now && !school && p.me.headline && `- Headline: ${p.me.headline}`,

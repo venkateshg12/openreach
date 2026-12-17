@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LINK_PLATFORMS, PROFILE_LIMITS, SECTORS, profileSchema, type Education, type Experience, type ProfileInput, type Project } from "@repo/types";
-import { FileUp, Loader2, PenLine, Plus, Sparkles, Trash2 } from "lucide-react";
+import { ExternalLink, FileUp, Loader2, PenLine, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,6 +44,20 @@ const LINK_PLACEHOLDERS: Record<string, string> = {
 };
 const isPlatform = (label: string) => (LINK_PLATFORMS as readonly string[]).includes(label);
 
+/** A small icon that opens the link in a new tab; hidden until the box holds something that looks like a web address. */
+function OpenLink({ url, label }: { url: string; label: string }) {
+  const href = withScheme(url);
+  if (!/^https?:\/\/[^\s/]+\.[^\s]+$/i.test(href)) return null;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" title={`Open ${label || "link"} in a new tab`} aria-label={`Open ${label || "link"} in a new tab`} className="inline-flex rounded p-0.5 text-muted-foreground transition-colors hover:text-primary">
+      <ExternalLink className="size-3.5" />
+    </a>
+  );
+}
+
+// "Built REST APIs.\nFixed bugs." needs a box tall enough to show every point without scrolling.
+const rowsFor = (text: string | undefined) => Math.min(10, Math.max(3, (text ?? "").split("\n").length + 1));
+
 const EMPTY_PROJECT: Project = { name: "", description: "", tech: [], link: "" };
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
@@ -68,7 +82,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 const toInput = (p: ProfileType): ProfileInput => {
   const { fullName, headline, location, education, experience, skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor } = p;
   // Profiles saved before these fields existed have null in them.
-  return { fullName, email: p.email ?? "", headline, location, links: p.links ?? [], education, experience, projects: p.projects ?? [], achievements: p.achievements ?? [], skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
+  return { fullName, email: p.email ?? "", headline, location, links: (p.links ?? []).filter((l) => l.label !== "Medium"), education, experience, projects: p.projects ?? [], achievements: p.achievements ?? [], skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
 };
 
 export default function Profile() {
@@ -250,36 +264,48 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
                 <Label className="text-sm font-medium">Links</Label>
                 <p className="mt-1 text-xs text-muted-foreground">Optional. Emails can point to your GitHub or LinkedIn.</p>
               </div>
+              {/* Custom links sit in the same grid and look the same; only their name is editable. */}
               <div className="grid gap-3 sm:grid-cols-2">
                 {LINK_PLATFORMS.map((label) => {
                   const url = form.links.find((l) => l.label === label)?.url ?? "";
                   const setUrl = (v: string) =>
                     set("links", form.links.some((l) => l.label === label) ? form.links.map((l) => (l.label === label ? { ...l, url: v } : l)) : [...form.links, { label, url: v }]);
                   return (
-                    <label key={label} className="flex flex-col gap-1.5">
-                      <span className="text-xs font-medium text-muted-foreground">{label}</span>
-                      <Input type="url" value={url} placeholder={LINK_PLACEHOLDERS[label]} onChange={(e) => setUrl(e.target.value)} onBlur={(e) => setUrl(withScheme(e.target.value))} />
-                    </label>
+                    <div key={label} className="flex flex-col gap-1.5">
+                      <div className="flex h-5 items-center gap-1">
+                        <label htmlFor={`link-${label}`} className="text-xs font-medium text-muted-foreground">{label}</label>
+                        <OpenLink url={url} label={label} />
+                      </div>
+                      <Input id={`link-${label}`} type="url" value={url} placeholder={LINK_PLACEHOLDERS[label]} onChange={(e) => setUrl(e.target.value)} onBlur={(e) => setUrl(withScheme(e.target.value))} />
+                    </div>
+                  );
+                })}
+                {form.links.map((l, i) => {
+                  if (isPlatform(l.label)) return null;
+                  const edit = (patch: Partial<typeof l>) => set("links", form.links.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+                  return (
+                    <div key={i} className="flex flex-col gap-1.5">
+                      <div className="flex h-5 items-center gap-1">
+                        <input
+                          value={l.label}
+                          placeholder="Name, e.g. LeetCode"
+                          maxLength={40}
+                          // As wide as its text, so the icons sit right after the name, as they do for GitHub.
+                          style={{ width: `${Math.max(4, (l.label || "Name, e.g. LeetCode").length) + 1}ch` }}
+                          onChange={(e) => edit({ label: e.target.value })}
+                          aria-label="Link name"
+                          className="min-w-0 rounded bg-transparent text-xs font-medium text-muted-foreground outline-none placeholder:text-muted-foreground/60 focus:text-foreground focus:ring-2 focus:ring-ring/20"
+                        />
+                        <OpenLink url={l.url} label={l.label} />
+                        <button type="button" onClick={() => set("links", form.links.filter((_, j) => j !== i))} aria-label={`Remove ${l.label || "this link"}`} title="Remove" className="ml-auto inline-flex cursor-pointer rounded p-0.5 text-muted-foreground transition-colors hover:text-destructive">
+                          <Trash2 className="size-3.5" />
+                        </button>
+                      </div>
+                      <Input type="url" value={l.url} placeholder="leetcode.com/u/yourname" aria-label={`${l.label || "Link"} address`} onChange={(e) => edit({ url: e.target.value })} onBlur={(e) => edit({ url: withScheme(e.target.value) })} />
+                    </div>
                   );
                 })}
               </div>
-              {form.links.map((l, i) =>
-                isPlatform(l.label) ? null : (
-                  <div key={i} className="grid items-end gap-2 sm:grid-cols-[1fr_2fr_auto]">
-                    <label className="flex flex-col gap-1.5">
-                      <span className="text-xs font-medium text-muted-foreground">Name</span>
-                      <Input value={l.label} placeholder="LeetCode" maxLength={40} onChange={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
-                    </label>
-                    <label className="flex flex-col gap-1.5">
-                      <span className="text-xs font-medium text-muted-foreground">Link</span>
-                      <Input type="url" value={l.url} placeholder="leetcode.com/u/yourname" onChange={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} onBlur={(e) => set("links", form.links.map((x, j) => (j === i ? { ...x, url: withScheme(e.target.value) } : x)))} />
-                    </label>
-                    <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => set("links", form.links.filter((_, j) => j !== i))} aria-label={`Remove ${l.label || "this link"}`}>
-                      <Trash2 />
-                    </Button>
-                  </div>
-                ),
-              )}
               <Button variant="outline" size="sm" className="self-start" disabled={form.links.length >= PROFILE_LIMITS.links} onClick={() => set("links", [...form.links, { label: "", url: "" }])}>
                 <Plus /> Add link
               </Button>
@@ -371,8 +397,8 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
                       <Input placeholder="Present" inputMode="numeric" maxLength={4} disabled={ex.endYear == null} value={ex.endYear ?? ""} onFocus={(e) => e.target.select()} onChange={(e) => edit({ endYear: toYear(e.target.value) ?? ex.endYear })} aria-label="To (year)" />
                     </div>
                     <label className="flex flex-col gap-1.5 sm:col-span-6">
-                      <span className="text-xs font-medium text-muted-foreground">What you did <span className="font-normal">(optional)</span></span>
-                      <Textarea rows={3} placeholder="Built REST APIs in Node.js for an analytics platform…" value={ex.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
+                      <span className="text-xs font-medium text-muted-foreground">What you did <span className="font-normal">(optional, one point per line)</span></span>
+                      <Textarea rows={rowsFor(ex.description)} maxLength={PROFILE_LIMITS.description} placeholder={"Built REST APIs in Node.js for an analytics platform.\nFixed frontend and backend bugs in a Scrum team."} value={ex.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
                     </label>
                   </div>
                 </div>
@@ -399,17 +425,20 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
                       <span className="text-xs font-medium text-muted-foreground">Project name</span>
                       <Input placeholder="TaskBoard" value={pr.name} onChange={(e) => edit({ name: e.target.value })} />
                     </label>
-                    <label className="flex flex-col gap-1.5 sm:col-span-3">
-                      <span className="text-xs font-medium text-muted-foreground">Link <span className="font-normal">(GitHub or live site, optional)</span></span>
-                      <Input placeholder="github.com/you/taskboard" value={pr.link ?? ""} onChange={(e) => edit({ link: e.target.value })} onBlur={(e) => edit({ link: withScheme(e.target.value) })} />
-                    </label>
+                    <div className="flex flex-col gap-1.5 sm:col-span-3">
+                      <div className="flex items-center gap-1">
+                        <label htmlFor={`project-link-${i}`} className="text-xs font-medium text-muted-foreground">Link <span className="font-normal">(GitHub or live site, optional)</span></label>
+                        <OpenLink url={pr.link ?? ""} label={pr.name || "project"} />
+                      </div>
+                      <Input id={`project-link-${i}`} placeholder="github.com/you/taskboard" value={pr.link ?? ""} onChange={(e) => edit({ link: e.target.value })} onBlur={(e) => edit({ link: withScheme(e.target.value) })} />
+                    </div>
                     <div className="flex flex-col gap-1.5 sm:col-span-6">
                       <span className="text-xs font-medium text-muted-foreground">Built with</span>
                       <TagInput value={pr.tech ?? []} onChange={(v) => edit({ tech: v })} placeholder="React, Express, PostgreSQL…" />
                     </div>
                     <label className="flex flex-col gap-1.5 sm:col-span-6">
-                      <span className="text-xs font-medium text-muted-foreground">What it does</span>
-                      <Textarea rows={3} placeholder="A task app for small teams, with live updates. 40 people use it at my college." value={pr.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
+                      <span className="text-xs font-medium text-muted-foreground">What it does <span className="font-normal">(one point per line)</span></span>
+                      <Textarea rows={rowsFor(pr.description)} maxLength={PROFILE_LIMITS.description} placeholder={"A task app for small teams, with live updates.\n40 people use it at my college."} value={pr.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
                     </label>
                   </div>
                 </div>

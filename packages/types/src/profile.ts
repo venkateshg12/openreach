@@ -5,6 +5,9 @@ import { z } from "zod";
   ever use what is saved here — so every claim an email makes about the sender traces back to it.
  */
 
+// A description holds every bullet point of a job or project, one per line.
+export const PROFILE_LIMITS = { projects: 6, achievements: 10, links: 12, description: 1500 } as const;
+
 const year = z.number().int().min(1950).max(2100).nullable().optional();
 const shortText = z.string().trim().max(200);
 
@@ -24,7 +27,7 @@ export const experienceSchema = z.object({
     location: shortText.optional().default(""),
     startYear: year,
     endYear: year,
-    description: z.string().trim().max(600).optional().default(""),
+    description: z.string().trim().max(PROFILE_LIMITS.description).optional().default(""),
 });
 export type Experience = z.infer<typeof experienceSchema>;
 
@@ -33,7 +36,7 @@ const tagList = z.array(z.string().trim().min(1).max(60)).max(40).default([]);
 /** Something the user built. Drafts pick one to mention, so every field here can end up in an email. */
 export const projectSchema = z.object({
     name: z.string().trim().min(1).max(80),
-    description: z.string().trim().max(600).optional().default(""),
+    description: z.string().trim().max(PROFILE_LIMITS.description).optional().default(""),
     tech: z.array(z.string().trim().min(1).max(40)).max(15).optional().default([]),
     // Empty, or a web address: the draft links it as written.
     link: z.union([z.literal(""), z.url({ protocol: /^https?$/ }).max(300)]).optional().default(""),
@@ -50,7 +53,6 @@ export type ProfileLink = z.infer<typeof profileLinkSchema>;
 /** Shown as fixed rows in the form; anything else is a custom link. */
 export const LINK_PLATFORMS = ["Portfolio", "LinkedIn", "GitHub", "X (Twitter)"] as const;
 
-export const PROFILE_LIMITS = { projects: 6, achievements: 10, links: 12 } as const;
 
 export const STAGE_PREFERENCES = ["any", "early", "growth"] as const;
 

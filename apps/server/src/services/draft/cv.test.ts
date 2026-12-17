@@ -90,9 +90,14 @@ describe("profileProjects", () => {
     const CV = "PROJECTS\nTaskBoard | Team task app\nReact, Express\n• Built live updates.";
 
     it("uses the saved projects, split into points, with the link in the CV's style", () => {
-        expect(profileProjects([{ name: "Notes", description: "Shared notes. Works offline! Syncs later.  Fourth.", tech: ["Vue"], link: "https://github.com/me/notes/" }], CV)).toEqual([
-            { name: "Notes", tagline: "", tech: ["Vue"], points: ["Shared notes.", "Works offline!", "Syncs later."], link: "github.com/me/notes" },
+        expect(profileProjects([{ name: "Notes", description: "Shared notes. Works offline! Syncs later.  Fourth. Fifth.", tech: ["Vue"], link: "https://github.com/me/notes/" }], CV)).toEqual([
+            { name: "Notes", tagline: "", tech: ["Vue"], points: ["Shared notes.", "Works offline!", "Syncs later.", "Fourth."], link: "github.com/me/notes" },
         ]);
+    });
+
+    it("treats each line of a description as one point, even with several sentences in it", () => {
+        const [p] = profileProjects([{ name: "Plano", description: "• Built a workspace. Teams edit live.\nDesigned a fallback chain.\n\nWrote 120 tests." }], CV);
+        expect(p!.points).toEqual(["Built a workspace. Teams edit live.", "Designed a fallback chain.", "Wrote 120 tests."]);
     });
 
     it("respects an empty saved list: the user removed every project", () => {
