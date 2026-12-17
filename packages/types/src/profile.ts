@@ -48,7 +48,7 @@ export const profileLinkSchema = z.object({
 export type ProfileLink = z.infer<typeof profileLinkSchema>;
 
 /** Shown as fixed rows in the form; anything else is a custom link. */
-export const LINK_PLATFORMS = ["Portfolio", "LinkedIn", "GitHub", "Medium", "X (Twitter)"] as const;
+export const LINK_PLATFORMS = ["Portfolio", "LinkedIn", "GitHub", "X (Twitter)"] as const;
 
 export const PROFILE_LIMITS = { projects: 6, achievements: 10, links: 12 } as const;
 

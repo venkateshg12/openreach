@@ -40,7 +40,6 @@ const LINK_PLACEHOLDERS: Record<string, string> = {
   Portfolio: "yourname.dev",
   LinkedIn: "linkedin.com/in/yourname",
   GitHub: "github.com/yourname",
-  Medium: "medium.com/@yourname",
   "X (Twitter)": "x.com/yourname",
 };
 const isPlatform = (label: string) => (LINK_PLATFORMS as readonly string[]).includes(label);
