@@ -43,8 +43,8 @@ I picked depth over breadth: about 114 startups with sourced facts rather than 5
 | Stage | Seed 46, Series A 21, Series B 19, Growth 10, Series C 6, Pre-seed 6, Public 2, unknown 4 |
 | Source links | 288 on startups, plus per-founder sources. Every fact has at least one |
 
-**Sources, all used within their terms:**
-- **YC's public directory**, via the MIT-licensed `yc-oss` dataset (232 companies with region India).
+**Sources:**
+- **YC's public directory**, via `yc-oss`, a public copy with no licence file (232 companies with region India).
 - Company websites (about/team/careers pages).
 - Wikipedia and Wikidata.
 - Founders' own sites.
@@ -191,7 +191,7 @@ Express 5 + TypeScript: route → controller → service → Prisma (Postgres on
   - a daily send cap;
   - rate limits on AI work (40 per 15 min) and sends (30 per hour);
   - a startup check that refuses `SEND_MODE=live` without an explicit second flag.
-- **Tests:** 110 Vitest tests cover scoring, grounding, the email quality checks, CV parsing and extraction, the template, email patterns and company-format detection, the send-mode guard and the LLM client.
+- **Tests:** 114 Vitest tests cover scoring, grounding, the email quality checks, CV parsing and extraction, the template, email patterns and company-format detection, the send-mode guard and the LLM client.
 
 ## Costs
 
@@ -227,7 +227,7 @@ So a few thousand users drafting a few thousand emails a month would cost tens o
 ## Limitations and trade-offs
 
 - **Unverified emails.** Port 25 is blocked where I can run code, so addresses are "likely", not confirmed. I chose to label them honestly rather than call a pattern verified.
-- **A small database.** 114 startups and 257 founders, hand-checked. Education or employer data is missing for about 40% of founders, so their matches lean on sector and topic. Scaling needs a refresh job (the YC dataset updates daily) and Wikidata for structured education facts. Embeddings would move to pgvector past ~10k rows.
+- **A small database.** 114 startups and 257 founders, researched with AI help, and not every fact is independently checked. Education or employer data is missing for about 40% of founders, so their matches lean on sector and topic. Scaling needs a refresh job (the YC dataset updates daily) and Wikidata for structured education facts. Embeddings would move to pgvector past ~10k rows.
 - **No reply detection.** Reading replies needs Gmail's restricted `gmail.readonly` scope and a security assessment, so moving a card to "Replied" is manual. With the verified scope it would be a thread watch on the sent message ID.
 - **The grounding check is lexical.** It catches invented names and numbers, not a paraphrase that overstates ("I led" vs "I helped with"). It also can't see two true facts merged into a false one. I hit this ("based in Hyderabad" plus "is hiring" became "hiring in Hyderabad") and fixed that case by no longer showing the model the city. That is why the user approves every send.
 - **Quality checks are rules, not judgement.** They catch length, filler phrases and missing proof, not whether an email is persuasive. There is no judge model, evaluation set or reply-rate data yet.
@@ -266,6 +266,6 @@ I compared openReach with the tools that write to founders and hiring managers f
 **What I took from them:**
 - **Same-thread follow-ups (built).** A follow-up that lands as a reply under the first email gives the founder the context in one place, and it is what Backdoor and lemlist do. openReach stores Gmail's thread id and its own `Message-ID` on every send, and the follow-up carries `In-Reply-To`/`References` and a matching "Re:" subject, as Gmail's threading rules require. It stays within the `gmail.send` scope.
 - **Stop follow-ups when the founder replies (next).** Detecting a reply needs permission to read Gmail (`gmail.metadata` at least). That means Google's stricter app review and gives up the "openReach can't read your mail" promise, so for now the user moves the card to Replied by hand. With the permission, a reply would move the card and cancel the scheduled follow-up automatically.
-- **Fresh triggers (next).** Backdoor starts from news ("raised last week", "hiring now"). openReach's `hiring` and funding facts are curated by hand at one point in time; a daily job that checks each company's careers page and its press page for changes would make "why now" a fact rather than a guess.
+- **Fresh triggers (next).** Backdoor starts from news ("raised last week", "hiring now"). openReach's `hiring` and funding facts were collected at one point in time; a daily job that checks each company's careers page and its press page for changes would make "why now" a fact rather than a guess.
 
 **Where openReach is different on purpose:** every claim in an email traces back to a fact with a source; addresses are labelled by how sure we are instead of all being called "verified"; and in this build every email goes to the user's own inbox.

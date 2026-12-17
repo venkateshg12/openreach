@@ -1,12 +1,12 @@
 # Data sourcing
 
-**What's in the database:** 114 Indian startups and 257 founders, hand-built in `data/startups/*.json` (four batches: AI/devtools, fintech, B2B SaaS, consumer/deeptech). `pnpm seed` loads them, and `SCHEMA.md` defines the format.
+**What's in the database:** 114 Indian startups and 257 founders, researched from public sources with Claude Code and stored in `data/startups/*.json` (four batches: AI/devtools, fintech, B2B SaaS, consumer/deeptech). `pnpm seed` loads them, and `SCHEMA.md` defines the format.
 
-## Sources, all within their terms
+## Sources
 
 | Source | Used for | Terms |
 |---|---|---|
-| YC company directory via [`yc-oss/api`](https://github.com/yc-oss/api) (232 India-region companies) | Company list, one-liner, batch, team size, website and founders' names | MIT dataset of YC's public directory |
+| YC company directory via [`yc-oss/api`](https://github.com/yc-oss/api) (232 India-region companies) | Company list, one-liner, batch, team size and website (it has no founder field; founder names come from YC company pages and the sources below) | Public copy of YC's directory; the repository has no licence file |
 | Company websites (about, team, careers) | Description, tech stack, hiring, founders | Public pages, read one at a time, robots.txt respected |
 | Wikipedia / Wikidata | Founding year, founders, education | CC BY-SA / CC0 |
 | Press (YourStory, Inc42, ET, TechCrunch) | Funding, roles, past employers | Read and cited, not copied |
@@ -44,7 +44,7 @@ The gaps are deliberate: unknown means null, never a guess. Every conflict betwe
 
 Add an object to a batch file following `SCHEMA.md`, then run `pnpm --filter server seed`, which upserts by slug. Then run `emails:find` for candidate addresses and `match` to re-rank every saved profile.
 
-## Scaling past hand-built
+## Scaling past the current database
 
 - **Refresh** from the YC dataset nightly (it updates daily).
 - **Education and employer histories** from Wikidata SPARQL (CC0, every fact citable).

@@ -54,7 +54,7 @@ Most cold emails fail because they're generic. openReach finds the founders you 
 
 | | |
 |---|---|
-| **Dataset** | 257 founders across 114 Indian startups, hand-built from public sources. Every fact has a source URL. |
+| **Dataset** | 257 founders across 114 Indian startups, researched from public sources with AI help. Every fact has a source URL. |
 | **Ranking** | Weighted, explainable signals. Each match shows *your* fact next to *their* fact. |
 | **Drafting** | A short four-part email (who you are → why this company → one project from your CV with its link → one question), written by an LLM from a fact pack only. Code checks the length, banned phrases and links, and a grounding check flags anything it can't back up. One retry, then a deterministic template, so it works with no API keys at all. |
 | **Email finding** | Published addresses first, then the company's real email format learned from its own website, then ranked name patterns, checked against the domain's mail servers. Every address shows how it was found. |
@@ -362,7 +362,7 @@ pnpm typecheck && pnpm lint && pnpm build
 pnpm --filter server test
 ```
 
-The Vitest suite (110 tests) covers the parts where a bug would do real harm:
+The Vitest suite (114 tests) covers the parts where a bug would do real harm:
 
 - **Scoring:** signal weights, alias matching ("IITB" = "IIT Bombay"), year overlap, and adding a signal rule without changing the scorer.
 - **Grounding:** whole-word matching and sentence-initial names.
@@ -425,7 +425,7 @@ The API is served on `:5300` locally and under `/api` when hosted. Every outreac
 - **Least-privilege Gmail.** Only the `gmail.send` scope is requested, so openReach can't read your mail. Refresh tokens are encrypted at rest (AES-256-GCM) and revoked at Google on disconnect.
 - **Auth.** JWT access and refresh tokens are kept in httpOnly cookies, passwords are hashed with bcrypt, and the API uses Helmet and per-user rate limits.
 - **Uploads are validated.** CV uploads are type-checked, the `%PDF-` magic bytes are verified, and at most 15 pages are read. Email attachments are accepted only from an allowlist, by extension and by the file's first bytes (a renamed program is refused), at most 9 per email and each under 1 MB. They are served back with `nosniff` and a sandbox CSP, and only to their owner.
-- **Public data only.** Founder facts come from company sites, the YC directory (via the MIT `yc-oss` dataset), Wikipedia, press and founders' own pages, each with its URL. No LinkedIn, Crunchbase or Tracxn, and no bulk scraping. Unknown values stay `null`.
+- **Public data only.** Founder facts come from company sites, the YC directory (via `yc-oss`, a public copy of it), Wikipedia, press and founders' own pages, each with its URL. No LinkedIn, Crunchbase or Tracxn, and no bulk scraping. Unknown values stay `null`.
 - **Polite email finding.** The company-format step reads at most 4 public pages per company, respects `robots.txt` and keeps only the pattern and page URL.
 - **No secrets in the repo.** Everything is read from `.env` (git-ignored) or the hosting dashboard.
 

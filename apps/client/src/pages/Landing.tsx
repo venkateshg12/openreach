@@ -109,7 +109,7 @@ export default function Landing() {
         {/* Honest numbers from the shipped data, not marketing ones. */}
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border bg-border shadow-card md:grid-cols-4">
           {[
-            ["114", "Indian startups, hand-sourced"],
+            ["114", "Indian startups, from public sources"],
             ["257", "founders, every fact linked"],
             ["41", "addresses in the company's own format"],
             ["0", "emails to real founders in test mode"],
