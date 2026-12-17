@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AlertPopup } from "@/components/ui/alert-popup";
 import PageHeader from "@/components/app/PageHeader";
 import TagInput from "@/components/app/TagInput";
 import Pebble from "@/components/app/Pebble";
@@ -66,6 +67,8 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   const [showPaste, setShowPaste] = useState(false);
   const [extraction, setExtraction] = useState<Extraction | null>(null);
   const [editing, setEditing] = useState(Boolean(saved));
+  // Set when no AI model read the CV: a popup, not a toast, so the user can't miss that fields may be wrong.
+  const [basicNotice, setBasicNotice] = useState<string | null>(null);
 
   const set = <K extends keyof ProfileInput>(k: K, v: ProfileInput[K]) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -92,10 +95,11 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
     });
     setEditing(true);
     const replaced = hadBackground ? " It replaced your previous CV's details; nothing is saved until you press Save." : "";
-    toast.success(
-      x.method === "llm" ? "Background extracted" : "Background extracted (basic mode)",
-      (x.method === "llm" ? `Read by ${x.model}. Check every field below before saving.` : "No language model was reachable, so we used pattern matching. Please check the fields carefully.") + replaced,
-    );
+    if (x.method === "llm") {
+      toast.success("Background extracted", `Read by ${x.model}. Check every field below before saving.${replaced}`);
+    } else {
+      setBasicNotice(`Our AI models couldn't read it just now (they may be busy), so we used a basic method. Some details may be missing or wrong. Please check every field before saving.${replaced}`);
+    }
   };
 
   const onFile = (file: File | undefined) => {
@@ -130,6 +134,15 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
         description="Everything openReach says about you in an email comes from this page. Nothing else is used, so make it accurate."
       />
 
+      <AlertPopup
+        isOpen={basicNotice !== null}
+        type="warning"
+        title="Please check your details"
+        description={basicNotice ?? ""}
+        actionLabel="Check my details"
+        onClose={() => setBasicNotice(null)}
+      />
+
       <section data-tour="cv-upload" className="mb-6 rounded-3xl bg-butter p-6 text-butter-ink sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           <Pebble tone="peach" mood="grin" className="size-16 shrink-0" />
@@ -159,7 +172,9 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
         )}
         {extraction && (
           <p className="mt-4 text-xs opacity-80">
-            Extracted with {extraction.method === "llm" ? extraction.model : "pattern matching"}. Anything the model said that isn't in your CV text was dropped.
+            {extraction.method === "llm"
+              ? `Extracted with ${extraction.model}. Anything the model said that isn't in your CV text was dropped.`
+              : "Extracted with basic pattern matching, so some details may be missing."}
           </p>
         )}
       </section>
