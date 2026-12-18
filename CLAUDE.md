@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 openReach is a cold-email tool for reaching founders of Indian startups. It was built for Proofr's founding-engineer assignment (due **Mon 7 Dec 2026, 6 PM IST**) and is kept as a resume project.
 
-**Flow:** CV → editable facts → explainable ranking → grounded drafts → self-only Gmail send → pipeline.
+**Flow:** CV → editable facts → explainable ranking → grounded drafts → Gmail send (test mode by default, live behind safety rules) → pipeline.
 
 **Stack:** a pnpm + Turborepo monorepo. React 19 + Vite client; Express 5 + Prisma API with an in-process BullMQ worker; Postgres on **Neon**; two Redis databases on **Redis Cloud** (a queue and a cache; Docker Compose can run them locally). Public docs are `README.md` and three files in `docs/` (see the docs map).
 
@@ -26,7 +26,14 @@ openReach is a cold-email tool for reaching founders of Indian startups. It was 
 
 These are non-negotiable. If a task seems to need breaking one, stop and ask the user.
 
-- **Never email a real founder.** `SEND_MODE=self_only` is enforced in `send.service.ts` (`resolveRecipient`). Don't weaken it. `live` needs `ALLOW_LIVE_SEND=yes-i-am-sure`, and only the user may set it.
+- **Real founders are emailed only in live mode, and only the user turns it on.** `self_only` is the default: every send goes to the user's own inbox (`resolveRecipient`). `live` needs `SEND_MODE=live` and `ALLOW_LIVE_SEND=yes-i-am-sure`. Never set or change these, and never send a real email yourself, even to test.
+- **Don't weaken the live-send rules** in `send.service.ts` (`liveSendBlock`, `paceWaitMs`, `channelsFor`), and keep their tests passing. Every rule is checked at scheduling and again when the email leaves:
+  - The email goes only from the user's own connected Gmail, never the app sender or a simulated send.
+  - Only published or verified addresses are sendable. Catch-all and unknown addresses need the user to confirm that exact address. Unchecked, `no_mx` and invalid addresses are never sent to.
+  - A founder whose pipeline card is `closed` is never emailed.
+  - One first email per founder. At most 2 follow-ups, 3 days apart, and none after the card says replied, meeting set or completed.
+  - At least `LIVE_SEND_GAP_SECONDS` (90) between sends; the daily cap still applies.
+  - A blocked or failed send goes back to drafts with the reason. Never retry it automatically.
 - **Founder data comes from public sources only,** each fact with a URL in `sourceUrls`. No LinkedIn, Crunchbase or Tracxn, and no bulk scraping. Unknown means `null`.
 - **No keys in tracked files.** Secrets live in `.env` (git-ignored) or the hosting dashboards. Never print key values in output.
 - **Drafts may only state facts from the fact pack** (`services/draft/facts.ts`). Changes to drafting must keep the grounding check (`grounding.ts`) and the template fallback.
@@ -63,7 +70,7 @@ The layout has the same shape as `~/Code/e-commerce`.
   - `services/match`: scoring and normalisation.
   - `services/draft`: CV facts (`cv.ts`), fact pack, prompt, assembly and quality checks (`quality.ts`), grounding, template fallback.
   - `services/email`: the company's email format from its own site (`siteFormat.ts`), name patterns, MX and SMTP verification.
-  - `services/send.service.ts`: the self-only guard, the daily cap, and follow-ups as replies in the first email's Gmail thread (`replyContext`).
+  - `services/send.service.ts`: the self-only guard, the live-send rules, pacing, the daily cap, and follow-ups as replies in the first email's Gmail thread (`replyContext`).
   - `services/attachment.service.ts`: draft attachments (at most 9, each under 1 MB; `ATTACHMENT_LIMITS` in `@repo/types`), typed by extension and first bytes. Mail with files goes through Gmail's upload endpoint.
   - `services/llm`: OpenAI-compatible provider chain, cache, call ledger.
   - `jobs/`: BullMQ queues: `outreach` (draft, send), `email`, `maintenance`.

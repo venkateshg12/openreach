@@ -20,7 +20,7 @@ Upload your CV, see Indian startup founders ranked by what you genuinely share w
 </div>
 
 > [!IMPORTANT]
-> **Test mode is enforced on the server.** This build never emails a founder. Every recipient is rewritten to the signed-in user's own address, and the email carries a banner naming the founder it would have reached.
+> **Test mode is the default, enforced on the server.** Every recipient is rewritten to the signed-in user's own address, and the email carries a banner naming the founder it would have reached. Real emails to founders go out only in live mode, which the operator turns on with `SEND_MODE=live` and `ALLOW_LIVE_SEND=yes-i-am-sure`, and every live send passes the [safety rules](#security-and-data-ethics).
 
 ## Table of contents
 
@@ -58,15 +58,15 @@ Most cold emails fail because they're generic. openReach finds the founders you 
 | **Ranking** | Weighted, explainable signals. Each match shows *your* fact next to *their* fact. |
 | **Drafting** | A short four-part email (who you are → why this company → one project from your CV with its link → one question), written by an LLM from a fact pack only. Code checks the length, banned phrases and links, and a grounding check flags anything it can't back up. One retry, then a deterministic template, so it works with no API keys at all. |
 | **Email finding** | Published addresses first, then the company's real email format learned from its own website, then ranked name patterns, checked against the domain's mail servers. Every address shows how it was found. |
-| **Sending** | Through your own Gmail with the `gmail.send` scope only. The server rewrites every recipient to you, and a daily cap applies. |
+| **Sending** | Through your own Gmail with the `gmail.send` scope only. In test mode the server rewrites every recipient to you. In live mode it sends only to published or verified addresses (or ones you confirm), never twice as a first email, spaced at least 90 seconds apart, under a daily cap. |
 
 ## Features
 
 | Step | What happens |
 |---|---|
-| **1. Add your background** | Upload a CV (PDF) or paste text. An LLM extracts schools, employers, skills and interests, with a rules-based fallback, and drops any value not found in the CV text. You review each school and job (name, degree or role, location, years) on a labelled form, then answer four questions: role, sectors, cities and stage. Uploading a new CV replaces the old CV's schools, jobs and skills instead of merging them, and keeps your answers to the four questions. |
+| **1. Add your background** | Upload a CV (PDF) or paste text. An LLM extracts schools, employers, projects, skills and interests, plus achievements and certification names if the CV has them, with a rules-based fallback, and drops any value not found in the CV text. A bullet that wraps onto a second line in the PDF is kept as one point. You review each school, job and project on a labelled form (achievements and certifications are optional and sit after skills), then answer four questions: role, sectors, cities and stage. Uploading a new CV replaces the old CV's schools, jobs and skills instead of merging them, and keeps your answers to the four questions. |
 | **2. Find people** | Founders are ranked by weighted signals, each with evidence. A dossier shows the founder's experience and education, the startup, their email and how it was found, and every source link. Filter by sector, stage, city, connection and role. |
-| **3. Review and send** | A background job drafts each email in a fixed shape: intro, why this company, one relevant project with its link, and a single question, signed with your GitHub and LinkedIn. You see grounding flags, can edit or regenerate, send a test to yourself, or schedule it. The editor works like a mail compose window: attach files or photos by button, drag-and-drop or paste (at most 9 per email, each under 1 MB; images, PDF, Word, Excel, PowerPoint and text). |
+| **3. Review and send** | A background job drafts each email in a fixed shape: intro, why this company, one relevant project with its link, and a single question, signed with your GitHub and LinkedIn. You see grounding flags, can edit or regenerate, send it (a test to yourself in test mode; in live mode, after a dialog that shows the founder's real address and how sure we are of it), or schedule it. The editor works like a mail compose window: attach files or photos by button, drag-and-drop or paste (at most 9 per email, each under 1 MB; images, PDF, Word, Excel, PowerPoint and text). |
 | **4. Track** | Every send opens a pipeline card (Contacted → Replied → Meeting set → Met) on a drag-and-drop board. Follow-ups are suggested after 5 days and, once approved, go out as a reply in the first email's Gmail thread. Meetings appear on a calendar. The dashboard shows sends against the daily cap, the funnel and a 12-week activity map. |
 
 ## Architecture
@@ -154,8 +154,9 @@ sequenceDiagram
     W->>A: Save draft (status: draft) with flags
     U->>C: Review, edit and send
     C->>A: POST /drafts/:id/send
-    A->>A: resolveRecipient() rewrites the recipient to the user (self_only)
-    A->>A: claimSendSlot(): atomic daily-cap check
+    A->>A: Live mode: liveSendBlock() checks sender, address, pipeline stage and history
+    A->>A: resolveRecipient(): the user (self_only) or the founder (live)
+    A->>A: claimSendSlot(): atomic daily cap (+ 90 s gap in live mode, else queued)
     A->>G: Send as the user
     A->>A: Open a pipeline card (Contacted)
     A-->>C: Sent
@@ -212,7 +213,7 @@ Each part that is likely to grow has one interface and a list of implementations
 |---|---|---|
 | A ranking signal | `SIGNAL_RULES` in [`match/score.ts`](apps/server/src/services/match/score.ts) | `scorePerson`, the UI's "why you match" list |
 | An LLM provider | `SPECS` in [`llm/providers.ts`](apps/server/src/services/llm/providers.ts) | The chain, retries, cache, call ledger and daily quotas |
-| A way to send mail | `CHANNELS` in [`send.service.ts`](apps/server/src/services/send.service.ts) | The self-only guard, daily cap and threading |
+| A way to send mail | `CHANNELS` in [`send.service.ts`](apps/server/src/services/send.service.ts) | The recipient guard, live-send rules, daily cap and threading |
 | A background job | A queue, producer, worker and processor under [`jobs/`](apps/server/src/jobs) | The API routes |
 
 **How it scales.** The API is stateless: sessions are JWT cookies and all state is in Postgres and Redis, so more API instances can run behind a load balancer. Drafting and sending already run as BullMQ jobs; setting `RUN_WORKER_IN_API=false` and starting workers separately lets them scale apart from the API. Model answers are cached, so repeated drafts cost no extra calls, and each provider's daily cap keeps usage inside its free tier. Ranking is computed per user and stored in `Match`, so the People page reads rows rather than recomputing. For a much larger founder database, the next steps are pgvector for the topic match and scoring candidates in batches instead of all at once.
@@ -325,7 +326,9 @@ All configuration is read from environment variables. The full list, with commen
 | `REDIS_TLS` / `CACHE_REDIS_TLS` | | `false` | Leave `false` for Redis Cloud's free databases, which don't accept TLS |
 | `JWT_SECRET` / `JWT_REFRESH_SECRET` | ✅ | — | Access and refresh token signing (different values) |
 | `TOKEN_ENCRYPTION_KEY` | ✅ | — | AES-256-GCM key for stored Gmail refresh tokens |
-| `SEND_MODE` | | `self_only` | `self_only` rewrites every recipient to the user |
+| `SEND_MODE` | | `self_only` | `self_only` rewrites every recipient to the user; `live` sends to founders |
+| `ALLOW_LIVE_SEND` | | — | Must be `yes-i-am-sure` for `SEND_MODE=live`, or the API refuses to start |
+| `LIVE_SEND_GAP_SECONDS` | | `90` | Live mode: the least time between two real emails from one user |
 | `DAILY_SEND_CAP` | | `25` | Per-user sends per day |
 | `LLM_ORDER` | | `groq,nvidia,openrouter` | Order in which model providers are tried |
 | `NVIDIA_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` | | — | Model providers. Any provider without a key is skipped. |
@@ -362,18 +365,18 @@ pnpm typecheck && pnpm lint && pnpm build
 pnpm --filter server test
 ```
 
-The Vitest suite (186 tests) covers the parts where a bug would do real harm:
+The Vitest suite (207 tests) covers the parts where a bug would do real harm:
 
 - **Scoring:** signal weights, alias matching ("IITB" = "IIT Bombay"), year overlap, and adding a signal rule without changing the scorer.
 - **Grounding:** whole-word matching and sentence-initial names.
 - **Draft quality checks:** word count, banned phrases, one question, subject shape and CV-only links.
-- **CV parsing:** projects, their links and the sender's current status.
-- **Send guard:** recipient rewriting, the atomic daily cap and choosing the delivery channel.
+- **CV parsing:** projects, their links, the sender's current status, and wrapped PDF bullets rejoined into one point.
+- **Send guard:** recipient rewriting, the atomic daily cap, choosing the delivery channel, every live-send rule and the gap between sends.
 - **Attachments:** allowed types checked by name and first bytes, the 1 MB limit, file-name cleaning, `multipart/mixed` output and header-injection checks.
 - **Session cache:** expiry and immediate logout.
 - **Follow-up threading:** reply subject, thread id, `In-Reply-To`/`References`, and header-injection checks.
 - **Email patterns and company-format detection.**
-- **CV extraction and LLM response parsing.**
+- **CV extraction and LLM response parsing,** including achievements and certifications (kept only if the name is in the CV).
 
 ## Project structure
 
@@ -420,7 +423,15 @@ The API is served on `:5300` locally and under `/api` when hosted. Every outreac
 
 ## Security and data ethics
 
-- **Self-only sending is enforced on the server** in `resolveRecipient` ([`send.service.ts`](apps/server/src/services/send.service.ts)). `SEND_MODE=live` is refused unless `ALLOW_LIVE_SEND=yes-i-am-sure` is also set.
+- **Test mode by default, enforced on the server** in `resolveRecipient` ([`send.service.ts`](apps/server/src/services/send.service.ts)). `SEND_MODE=live` is refused unless `ALLOW_LIVE_SEND=yes-i-am-sure` is also set.
+- **Live sends pass `liveSendBlock` twice,** when scheduled and again when the email leaves:
+  - only from the user's own connected Gmail, never the app's sender or a simulated send;
+  - only to published or verified addresses; catch-all and unknown addresses need the user to confirm that exact address, and unchecked, no-mail-server or rejected addresses are never used;
+  - never to a founder marked closed in the pipeline;
+  - one first email per founder, at most two follow-ups three days apart, and none once the founder has replied;
+  - at least `LIVE_SEND_GAP_SECONDS` between sends: a send that comes too soon is queued, not dropped.
+
+  A blocked or failed send goes back to drafts with the reason and is never retried automatically.
 - **Atomic daily cap.** `claimSendSlot` takes a per-user advisory lock, so parallel sends can't exceed the cap. Scheduled sends re-check it.
 - **Least-privilege Gmail.** Only the `gmail.send` scope is requested, so openReach can't read your mail. Refresh tokens are encrypted at rest (AES-256-GCM) and revoked at Google on disconnect.
 - **Auth.** JWT access and refresh tokens are kept in httpOnly cookies, passwords are hashed with bcrypt, and the API uses Helmet and per-user rate limits.
@@ -446,14 +457,15 @@ The client is served by Vercel and proxies `/api/*` to Render, so cookies stay f
 
 - **Email addresses are mostly inferred.** Of 257 founders, 2 addresses are published, 41 follow their company's format as seen on its own website, 209 are a pattern guess on a domain with a valid MX record and 5 have no MX. The SMTP probe is off because outbound port 25 is blocked on most hosts.
 - **The dataset is curated, not crawled.** 114 startups were chosen for quality and sourcing over volume. New ones are added through `data/startups/*.json`.
-- **Replies are marked by hand.** openReach only has Gmail's send permission, so it can't see replies; you move the card to Replied yourself.
+- **Replies are marked by hand.** openReach only has Gmail's send permission, so it can't see replies or bounces; you move the card to Replied yourself, which stops live follow-ups.
+- **Few addresses can go out in live mode unconfirmed.** Live sends go only to published or verified addresses, and with the SMTP probe off most are pattern guesses, so most live sends need you to confirm the address first.
 - **Free-tier hosting.** Render's free instance sleeps when idle, and the client shows a "waking up the server" notice on the first request.
 
 More trade-offs are covered in [docs/METHODOLOGY.md](docs/METHODOLOGY.md#limitations-and-trade-offs).
 
 ## Roadmap
 
-- **Stop follow-ups when the founder replies.** Needs Gmail's read-metadata permission and Google's app review; a reply would then move the card and cancel the follow-up.
+- **Detect replies and bounces automatically.** Needs Gmail's read-metadata permission and Google's app review; a reply would then move the card and cancel the follow-up without the user marking it.
 - **Confirm addresses.** Run the built-in SMTP check from a server that allows port 25 (about $6.50/month), or a bulk verifier at about $1–2 per 1,000.
 - **Fresh "why now" signals.** A daily check of each company's careers and press pages, so hiring and funding facts stay current.
 - **Learn the ranking weights from replies** once enough outcomes are tracked.
