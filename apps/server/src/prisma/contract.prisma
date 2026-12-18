@@ -121,6 +121,8 @@ model Profile {
     projects Json?
     // ["Winner, Smart India Hackathon 2024", ...]
     achievements Json?
+    // ["AWS Certified Cloud Practitioner", ...]: names only
+    certifications Json?
     skills Json
     interests Json
     targetRoles Json

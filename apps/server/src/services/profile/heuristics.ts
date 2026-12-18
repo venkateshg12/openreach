@@ -44,7 +44,8 @@ const SECTIONS: [key: string, re: RegExp][] = [
     ["skills", /^(technical skills|skills|tech stack|technologies|tools)\b/i],
     ["interests", /^(interests|areas of interest|hobbies)\b/i],
     ["achievements", /^(achievements?|awards?|honou?rs|accomplishments)\b/i],
-    ["other", /^(projects?|certifications?|publications?|positions? of responsibility|extra-?curricular|volunteering|summary|about|profile|objective|languages)\b/i],
+    ["certifications", /^(certifications?|certificates?|licen[cs]es (?:and|&) certifications)\b/i],
+    ["other", /^(projects?|publications?|positions? of responsibility|extra-?curricular|volunteering|summary|about|profile|objective|languages)\b/i],
 ];
 const headingOf = (line: string) =>
     line.length <= 40 && !/[.,]$/.test(line) ? SECTIONS.find(([, re]) => re.test(line.replace(/[:\s]+$/, "")))?.[0] : undefined;
@@ -118,7 +119,7 @@ const parseEducation = (lines: string[]) => {
 };
 
 const BULLET = /^[•\-*–·▪◦]\s*/;
-const achievementLines = (lines: string[] = []) => {
+const achievementLines = (lines: string[] = [], max: number = PROFILE_LIMITS.achievements) => {
     const out: string[] = [];
     for (const line of lines) {
         const text = line.replace(BULLET, "").trim();
@@ -126,7 +127,7 @@ const achievementLines = (lines: string[] = []) => {
         if (out.length && !BULLET.test(line) && /^[a-z(]/.test(text)) out[out.length - 1] = `${out[out.length - 1]} ${text}`;
         else out.push(text);
     }
-    return out.filter((t) => t.length >= 6).map((t) => t.slice(0, 200)).slice(0, PROFILE_LIMITS.achievements);
+    return out.filter((t) => t.length >= 6).map((t) => t.slice(0, 200)).slice(0, max);
 };
 
 export const heuristicExtract = (text: string): ExtractedProfile => {
@@ -159,6 +160,8 @@ export const heuristicExtract = (text: string): ExtractedProfile => {
             .map((p) => ({ name: p.name.slice(0, 80), description: [p.tagline, ...p.points].filter(Boolean).join("\n").slice(0, PROFILE_LIMITS.description), tech: p.tech.filter((t) => t.length <= 40).slice(0, 15), link: p.link ? (/^https?:\/\//i.test(p.link) ? p.link : `https://${p.link}`) : "" })),
         // One line per bullet; a wrapped bullet's second line is short and carries no bullet, so it joins the one before.
         achievements: achievementLines(sections.achievements),
+        // Names only: a trailing " – Coursera, 2024" or " (2024)" is the issuer and date, not the name.
+        certifications: achievementLines(sections.certifications, PROFILE_LIMITS.certifications).map((c) => c.replace(/\s+[–—|-]\s+.*$/, "").replace(/\s*\(\d{4}\)$/, "").trim()).filter(Boolean),
         skills,
         interests: listItems(sections.interests).filter((t) => t.split(" ").length <= 5 && !/[.!?]$/.test(t)).slice(0, 20),
         targetRoles: [],

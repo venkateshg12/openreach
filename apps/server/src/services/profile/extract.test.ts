@@ -72,4 +72,12 @@ describe("CV extraction: projects, achievements and email", () => {
         ]);
         expect(keepOnlyGrounded({ fullName: "Asha Rao", email: "someone@else.com" }, CV).email).toBe("");
     });
+
+    it("keeps only certificates whose name is in the CV, and fits them to the schema", () => {
+        const cv = "Asha Rao\nCERTIFICATIONS\nAWS Certified Cloud Practitioner\nGoogle Data Analytics";
+        const p = keepOnlyGrounded({ fullName: "Asha Rao", certifications: ["AWS Certified  Cloud Practitioner", "Google Cloud Professional Architect"] }, cv);
+        expect(p.certifications).toEqual(["AWS Certified  Cloud Practitioner"]);
+        const tidy = extractedProfileSchema.parse(tidyExtraction({ fullName: "Asha", certifications: ["Google Data Analytics", "c".repeat(250), "", 7] }));
+        expect(tidy.certifications).toEqual(["Google Data Analytics", "c".repeat(200)]);
+    });
 });

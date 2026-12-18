@@ -1,0 +1,62 @@
+[
+  {
+    "id": "column.public.Profile.certifications",
+    "label": "Add column \"certifications\" to \"Profile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "certifications",
+        "table": "Profile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"certifications\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Profile",
+          "certifications"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"certifications\" on \"Profile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"certifications\"",
+        "sql": "ALTER TABLE \"public\".\"Profile\" ADD COLUMN \"certifications\" json"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"certifications\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Profile",
+          "certifications"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"certifications\" on \"Profile\""
+        }
+      },
+      {
+        "description": "verify column \"certifications\" has type \"json\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Profile",
+          "certifications",
+          "json"
+        ]
+      }
+    ]
+  }
+]

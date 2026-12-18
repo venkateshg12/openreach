@@ -19,7 +19,7 @@ import { errorMessage, toast } from "@/store/toast.store";
 import type { Extraction, Profile as ProfileType } from "@/types";
 
 const EMPTY: ProfileInput = {
-  fullName: "", email: "", headline: "", location: "", links: [], education: [], experience: [], projects: [], achievements: [], skills: [], interests: [],
+  fullName: "", email: "", headline: "", location: "", links: [], education: [], experience: [], projects: [], achievements: [], certifications: [], skills: [], interests: [],
   targetRoles: [], preferredSectors: [], preferredCities: [], stagePreference: "any", lookingFor: "",
 };
 const ROLE_SUGGESTIONS = ["Software engineer", "Backend engineer", "Frontend engineer", "ML engineer", "Product", "Design", "Founder's office", "Growth"];
@@ -82,7 +82,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 const toInput = (p: ProfileType): ProfileInput => {
   const { fullName, headline, location, education, experience, skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor } = p;
   // Profiles saved before these fields existed have null in them.
-  return { fullName, email: p.email ?? "", headline, location, links: (p.links ?? []).filter((l) => l.label !== "Medium"), education, experience, projects: p.projects ?? [], achievements: p.achievements ?? [], skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
+  return { fullName, email: p.email ?? "", headline, location, links: (p.links ?? []).filter((l) => l.label !== "Medium"), education, experience, projects: p.projects ?? [], achievements: p.achievements ?? [], certifications: p.certifications ?? [], skills, interests, targetRoles, preferredSectors, preferredCities, stagePreference, lookingFor };
 };
 
 export default function Profile() {
@@ -102,10 +102,10 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   // Kept apart from fullName so a space typed into either box stays in that box.
   const [name, setName] = useState(() => splitName(saved?.fullName ?? ""));
   const [cvText, setCvText] = useState<string | undefined>();
-  const [extraction, setExtraction] = useState<Extraction | null>(null);
   const [editing, setEditing] = useState(Boolean(saved));
   // Most CVs have no achievements, so the section stays hidden until there is one or the user asks for it.
   const [showAchievements, setShowAchievements] = useState(false);
+  const [showCertifications, setShowCertifications] = useState(false);
   // Set when no AI model read the CV, or when text in it was ignored: a popup, not a toast, so the
   // user can't miss that the fields need checking.
   const [notice, setNotice] = useState<{ title: string; lines: string[]; removed: string[]; footer: string } | null>(null);
@@ -119,7 +119,6 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   };
 
   const applyExtraction = (x: Extraction) => {
-    setExtraction(x);
     setCvText(x.cvText);
     // A new CV replaces everything that comes from a CV, so the old CV's schools, jobs and skills can't
     // mix with the new one's projects. Your preferences (roles, sectors, cities, stage, what you're
@@ -140,6 +139,7 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
       experience: p.experience ?? [],
       projects: p.projects ?? [],
       achievements: p.achievements ?? [],
+      certifications: p.certifications ?? [],
       skills: p.skills ?? [],
       interests: p.interests ?? [],
     }));
@@ -175,6 +175,7 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
       fullName: [name.first, name.last].map((n) => n.trim()).filter(Boolean).join(" "),
       projects: form.projects.filter((p) => p.name.trim() || p.description?.trim() || p.link?.trim() || p.tech?.length).map((p) => ({ ...p, link: withScheme(p.link ?? "") })),
       achievements: form.achievements.map((a) => a.trim()).filter(Boolean),
+      certifications: form.certifications.map((c) => c.trim()).filter(Boolean),
       links: form.links.filter((l) => l.url.trim()).map((l) => ({ label: l.label.trim() || "Link", url: withScheme(l.url) })),
     });
     if (!parsed.success) {
@@ -240,13 +241,6 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             <Button variant="outline" className="border-transparent cursor-pointer" onClick={enterManually}><PenLine /> Enter manually</Button>
           </div>
         </div>
-        {extraction && (
-          <p className="mt-4 text-xs opacity-80">
-            {extraction.method === "llm"
-              ? `Extracted with ${extraction.model}. Anything the model said that isn't in your CV text was dropped.`
-              : "Extracted with basic pattern matching, so some details may be missing."}
-          </p>
-        )}
       </section>
 
       {editing && (
@@ -449,6 +443,11 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             </Button>
           </Section>
 
+          <Section title="Skills and interests">
+            <Field label="Skills and tools"><TagInput value={form.skills} onChange={(v) => set("skills", v)} placeholder="TypeScript, Postgres, PyTorch…" /></Field>
+            <Field label="Topics you care about"><TagInput value={form.interests} onChange={(v) => set("interests", v)} placeholder="developer tools, payments, LLM evaluation…" /></Field>
+          </Section>
+
           {form.achievements.length > 0 || showAchievements ? (
             <Section title="Achievements" hint="Awards, rankings, hackathon wins. One per line.">
               {form.achievements.map((a, i) => (
@@ -469,10 +468,25 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             </button>
           )}
 
-          <Section title="Skills and interests">
-            <Field label="Skills and tools"><TagInput value={form.skills} onChange={(v) => set("skills", v)} placeholder="TypeScript, Postgres, PyTorch…" /></Field>
-            <Field label="Topics you care about"><TagInput value={form.interests} onChange={(v) => set("interests", v)} placeholder="developer tools, payments, LLM evaluation…" /></Field>
-          </Section>
+          {form.certifications.length > 0 || showCertifications ? (
+            <Section title="Certifications" hint="Optional. Just the name of each certificate.">
+              {form.certifications.map((c, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <Input value={c} placeholder="AWS Certified Cloud Practitioner" maxLength={200} onChange={(e) => set("certifications", form.certifications.map((x, j) => (j === i ? e.target.value : x)))} aria-label={`Certification ${i + 1}`} />
+                  <Button variant="ghost" size="icon" className="shrink-0 text-muted-foreground hover:text-destructive" onClick={() => set("certifications", form.certifications.filter((_, j) => j !== i))} aria-label={`Remove certification ${i + 1}`}>
+                    <Trash2 />
+                  </Button>
+                </div>
+              ))}
+              <Button variant="outline" size="sm" className="self-start" disabled={form.certifications.length >= PROFILE_LIMITS.certifications} onClick={() => set("certifications", [...form.certifications, ""])}>
+                <Plus /> Add certification
+              </Button>
+            </Section>
+          ) : (
+            <button type="button" onClick={() => { setShowCertifications(true); set("certifications", [""]); }} className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-dashed p-4 text-sm text-muted-foreground hover:border-primary hover:text-foreground">
+              <Plus className="size-4" /> Add certifications (optional)
+            </button>
+          )}
 
           <Section title="A few questions" hint="These shape who we rank first and what the email asks for.">
             <Field label="What role are you looking for?"><TagInput value={form.targetRoles} onChange={(v) => set("targetRoles", v)} suggestions={ROLE_SUGGESTIONS} /></Field>

@@ -6,7 +6,7 @@ import { z } from "zod";
  */
 
 // A description holds every bullet point of a job or project, one per line.
-export const PROFILE_LIMITS = { projects: 6, achievements: 10, links: 12, description: 1500 } as const;
+export const PROFILE_LIMITS = { projects: 6, achievements: 10, certifications: 10, links: 12, description: 1500 } as const;
 
 const year = z.number().int().min(1950).max(2100).nullable().optional();
 const shortText = z.string().trim().max(200);
@@ -67,6 +67,8 @@ export const profileSchema = z.object({
     projects: z.array(projectSchema).max(PROFILE_LIMITS.projects).default([]),
     // One line each ("Winner, Smart India Hackathon 2024"). Most CVs have none, and that's fine.
     achievements: z.array(z.string().trim().min(1).max(200)).max(PROFILE_LIMITS.achievements).default([]),
+    // Just the certificate's name ("AWS Certified Cloud Practitioner"). Optional, like achievements.
+    certifications: z.array(z.string().trim().min(1).max(200)).max(PROFILE_LIMITS.certifications).default([]),
     skills: tagList,
     interests: tagList,
     targetRoles: tagList,

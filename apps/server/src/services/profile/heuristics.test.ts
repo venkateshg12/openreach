@@ -47,6 +47,15 @@ describe("heuristicExtract", () => {
         expect(heuristicExtract(DEMO).achievements).toEqual([]);
     });
 
+    it("reads certificate names only, without issuer or year, and none when there's no section", () => {
+        const p = heuristicExtract(
+            "Asha Rao\nasha.rao@example.com\nCERTIFICATIONS\n• AWS Certified Cloud Practitioner – Amazon Web Services, 2024\n• Meta Front-End Developer (2023)\n• Google Data Analytics\nSKILLS\nReact, Go",
+        );
+        expect(p.certifications).toEqual(["AWS Certified Cloud Practitioner", "Meta Front-End Developer", "Google Data Analytics"]);
+        expect(p.skills).toEqual(expect.arrayContaining(["React"]));
+        expect(heuristicExtract(DEMO).certifications).toEqual([]);
+    });
+
     it("keeps every point under a job, one per line, joining a wrapped line", () => {
         const p = heuristicExtract(
             "Asha Rao\nEXPERIENCE\nBytesfer — Full Stack Developer Intern, 2025\n• Develop REST APIs in Node.js and Express.js for an analytics platform,\ncollecting visitor data in MySQL.\n• Build NestJS controllers for the Scrum tool and LMS.\n• Debug frontend and backend issues in an agile Scrum team.",

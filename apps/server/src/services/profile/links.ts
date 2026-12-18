@@ -27,7 +27,7 @@ const PLATFORMS: [label: string, re: RegExp][] = [
 const NOT_PORTFOLIO = /^(github|gitlab|bitbucket|linkedin|medium|twitter|x|leetcode|kaggle|youtube|google|docs\.google|drive\.google|wa|t)\.(com|me|org|co)\b/i;
 
 // Headings that end the header block (name, contacts, links) at the top of a CV.
-const HEADING = /^(summary|about|profile|objective|education|academics?|experience|work experience|professional experience|employment|internships?|projects?|personal projects|skills|technical skills|achievements?|awards?|certifications?)\b[:\s]*$/i;
+const HEADING = /^(summary|about|profile|objective|education|academics?|experience|work experience|professional experience|employment|internships?|projects?|personal projects|skills|technical skills|achievements?|awards?|certifications?|certificates?)\b[:\s]*$/i;
 
 /** "https://www.github.com/Asha/" → "github.com/Asha" */
 const bare = (u: string) => u.trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/[)\].,;|]+$/, "").replace(/\/+$/, "");

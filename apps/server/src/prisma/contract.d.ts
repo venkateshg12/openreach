@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'00f9b1285ee0e45f4b2b41898cd78bc7678a955e2640ebf7fe057b5b5604fc5f'>;
+  StorageHashBase<'ec5df9ce42b4466970787a2865b9351934ada7ceae3f6c783fb6a1af92e338b8'>;
 export type ExecutionHash =
   ExecutionHashBase<'f316ca21a7dfe9e229966c41ba430085809d30d2d13d0459b9008627f48d7dfe'>;
 export type ProfileHash =
@@ -479,6 +479,7 @@ export namespace Models {
   };
   export type public_Profile = {
     achievements: FieldOutputTypes['public']['Profile']['achievements'];
+    certifications: FieldOutputTypes['public']['Profile']['certifications'];
     createdAt: FieldOutputTypes['public']['Profile']['createdAt'];
     cvText: FieldOutputTypes['public']['Profile']['cvText'];
     education: FieldOutputTypes['public']['Profile']['education'];
@@ -1511,6 +1512,12 @@ type ContractBase = Omit<
             readonly Profile: {
               columns: {
                 readonly achievements: {
+                  readonly dataType: 'pg/json';
+                  readonly codecId: 'pg/json@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly certifications: {
                   readonly dataType: 'pg/json';
                   readonly codecId: 'pg/json@1';
                   readonly nullable: true;
@@ -2964,6 +2971,10 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
               };
+              readonly certifications: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -3075,6 +3086,7 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly achievements: { readonly column: 'achievements' };
+                readonly certifications: { readonly column: 'certifications' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly cvText: { readonly column: 'cvText' };
                 readonly education: { readonly column: 'education' };
