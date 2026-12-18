@@ -10,4 +10,6 @@ export enum appErrorCode {
     // openReach
     ProfileRequired = "PROFILE_REQUIRED",
     SendCapReached = "SEND_CAP_REACHED",
+    SendBlocked = "SEND_BLOCKED",
+    AddressUnconfirmed = "ADDRESS_UNCONFIRMED",
 }

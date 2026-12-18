@@ -19,4 +19,6 @@ export interface DraftPayload {
 // One approved draft to send now (or at its scheduled time: the job is delayed).
 export interface SendPayload {
   draftId: string;
+  // Live mode: the unverified address the user confirmed when scheduling it.
+  confirmAddress?: string;
 }

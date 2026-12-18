@@ -79,10 +79,6 @@ export default function AppLayout() {
   const section = useLocation().pathname.split("/")[1];
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center">
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-peach-tag" />
-        <span className="relative hidden rounded-b-xl bg-peach-tag px-4 py-1 text-xs font-semibold text-peach-ink sm:inline">Test mode · every email comes to you</span>
-      </div>
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
         <NavList />
       </aside>

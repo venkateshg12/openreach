@@ -1,6 +1,7 @@
 import { Briefcase, ExternalLink, GraduationCap, Globe, Link2, MapPin } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePerson } from "@/hooks/people/usePerson";
+import { useSystemStatus } from "@/hooks/system/useSystemStatus";
 import { stageLabel, years } from "@/lib/format";
 import { EmailStatus, Initials, SignalList } from "./PersonBits";
 
@@ -11,6 +12,7 @@ const host = (u: string) => {
 /** The dossier: why you match, who they are, the startup, how we found their email, and every source. */
 export default function PersonProfile({ founderId, compact = false }: { founderId: string; compact?: boolean }) {
   const { data: p, isLoading, isError } = usePerson(founderId);
+  const { data: status } = useSystemStatus();
   if (isLoading) return <div className="flex flex-col gap-3 p-1"><Skeleton className="h-16" /><Skeleton className="h-40" /><Skeleton className="h-40" /></div>;
   if (isError || !p) return <p className="p-6 text-sm text-muted-foreground">Couldn't load this person.</p>;
   const s = p.startup;
@@ -119,7 +121,7 @@ export default function PersonProfile({ founderId, compact = false }: { founderI
             ))}
           </ul>
         )}
-        <p className="mt-2 text-[11px] text-muted-foreground">Test mode: openReach never sends to this address. Your test sends go to you.</p>
+        {status?.sendMode !== "live" && <p className="mt-2 text-[11px] text-muted-foreground">Test mode: openReach never sends to this address. Your test sends go to you.</p>}
       </section>
 
       {!compact && (

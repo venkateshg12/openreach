@@ -94,7 +94,7 @@ const Signup = () => {
                         {isPending ? <LoadingDots /> : "Create account"}
                     </Button>
                     <GoogleSignInButton />
-                    <p className="text-center text-sm leading-relaxed text-muted-foreground">Test mode: openReach only ever emails you, never a founder.</p>
+                    <p className="text-center text-sm leading-relaxed text-muted-foreground">openReach starts in test mode: every email comes to you until live sending is turned on.</p>
                 </form>
                 <Squiggle />
                 <button type="button" onClick={() => navigate("/login")} className="mx-auto block text-[17px] font-medium text-muted-foreground hover:text-foreground">

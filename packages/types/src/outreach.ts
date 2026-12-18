@@ -52,6 +52,8 @@ export type UpdateDraftInput = z.infer<typeof updateDraftSchema>;
 export const sendDraftSchema = z.object({
     // ISO time in the future to schedule; absent sends now
     scheduledAt: z.string().datetime({ offset: true }).optional(),
+    // Live mode: the unverified (catch-all or unknown) address the user confirmed they checked.
+    confirmAddress: z.email().max(254).optional(),
 });
 export type SendDraftInput = z.infer<typeof sendDraftSchema>;
 

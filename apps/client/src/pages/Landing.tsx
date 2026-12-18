@@ -165,8 +165,8 @@ export default function Landing() {
         <section className="flex flex-col items-start gap-5 rounded-3xl bg-card p-8 shadow-card sm:flex-row sm:items-center">
           <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-success text-success-ink"><ShieldCheck className="size-6" /></span>
           <div className="flex-1">
-            <p className="text-lg font-bold">Test mode is on</p>
-            <p className="mt-1 text-[15px] text-muted-foreground">This build never emails a founder. Every send goes to your own inbox, with a banner showing who it would have reached.</p>
+            <p className="text-lg font-bold">Safe by default</p>
+            <p className="mt-1 text-[15px] text-muted-foreground">It starts in test mode, where every send comes to your own inbox. Real emails go from your own Gmail, only to checked addresses, with a confirmation and a daily limit.</p>
           </div>
           <Button size="lg" asChild><Link to="/register">Try it <ArrowRight /></Link></Button>
         </section>

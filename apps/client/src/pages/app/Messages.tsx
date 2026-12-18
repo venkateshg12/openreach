@@ -20,6 +20,10 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { errorMessage, toast } from "@/store/toast.store";
 import type { Draft } from "@/types";
 
+// How sure we are of the founder's address, in words; live sends to the last two need the user's confirmation.
+const ADDRESS_WORDS: Record<string, string> = { public: "published", valid: "verified", catch_all: "unverified (catch-all)", unknown: "unverified" };
+const NEEDS_CONFIRM = new Set(["catch_all", "unknown"]);
+
 const STATUS_TONE: Record<Draft["status"], string> = {
   generating: "bg-sky text-sky-ink",
   draft: "bg-lime text-lime-ink",
@@ -165,6 +169,9 @@ function DraftForm({ draft }: { draft: Draft }) {
   const [subject, setSubject] = useState(draft.subject);
   const [body, setBody] = useState(draft.body);
   const [scheduleOpen, setScheduleOpen] = useState(false);
+  // Live mode: the send waiting for the user's go-ahead (scheduledAt is set for a scheduled one).
+  const [confirmSend, setConfirmSend] = useState<{ scheduledAt?: string } | null>(null);
+  const [addressChecked, setAddressChecked] = useState(false);
   const [scheduleAt, setScheduleAt] = useState(() => localInput(new Date(Date.now() + 60 * 60_000)));
   const [uploading, setUploading] = useState<{ name: string; size: number }[]>([]);
   const [removingId, setRemovingId] = useState<string | null>(null);
@@ -175,7 +182,12 @@ function DraftForm({ draft }: { draft: Draft }) {
   const attachments = draft.attachments ?? [];
   const dirty = subject !== draft.subject || body !== draft.body;
   const editable = ["draft", "failed", "scheduled"].includes(draft.status);
-  const gmailReady = status ? status.gmail.connected || status.gmail.appSender || status.gmail.simulated : false;
+  const live = status?.sendMode === "live";
+  // Real emails only leave from the user's own Gmail; test sends can use the app sender or a simulation.
+  const gmailReady = status ? status.gmail.connected || (!live && (status.gmail.appSender || status.gmail.simulated)) : false;
+  const addressStatus = draft.intendedStatus ?? null;
+  const addressWords = addressStatus ? ADDRESS_WORDS[addressStatus] ?? null : null;
+  const needsConfirm = Boolean(addressStatus && NEEDS_CONFIRM.has(addressStatus));
   const busy = update.isPending || send.isPending || regenerate.isPending || uploading.length > 0;
   const fileCount = attachments.length + uploading.length;
   const full = fileCount >= ATTACHMENT_LIMITS.maxFiles;
@@ -204,13 +216,25 @@ function DraftForm({ draft }: { draft: Draft }) {
   const doSend = async (scheduledAt?: string) => {
     try {
       await saveFirst();
-      const r = await send.mutateAsync({ id: draft.id, input: scheduledAt ? { scheduledAt } : {} });
-      if (r.status === "scheduled") toast.success("Scheduled", `Sends ${when(r.scheduledAt ?? null)}, to your own inbox.`);
+      const confirmAddress = live && needsConfirm && addressChecked && draft.intendedTo ? draft.intendedTo : undefined;
+      const r = await send.mutateAsync({ id: draft.id, input: { ...(scheduledAt ? { scheduledAt } : {}), ...(confirmAddress ? { confirmAddress } : {}) } });
+      if (r.queued) toast.success("Queued", `Sends ${when(r.scheduledAt ?? null)}, to keep a gap between your emails.`);
+      else if (r.status === "scheduled") toast.success("Scheduled", `Sends ${when(r.scheduledAt ?? null)}${live ? "" : ", to your own inbox"}.`);
+      else if (live) toast.success("Email sent", `Delivered to ${r.sentTo}. Added to your pipeline.`);
       else toast.success("Test email sent", `Delivered to ${r.sentTo}${r.channel === "simulated" ? " (simulated: Gmail isn't connected)" : ""}. Added to your pipeline.`);
       setScheduleOpen(false);
+      setConfirmSend(null);
     } catch (e) {
       toast.error("Couldn't send", errorMessage(e));
     }
+  };
+
+  // In live mode nothing leaves without a look at the real recipient first.
+  const startSend = (scheduledAt?: string) => {
+    if (!live) return void doSend(scheduledAt);
+    setScheduleOpen(false);
+    setAddressChecked(false);
+    setConfirmSend(scheduledAt ? { scheduledAt } : {});
   };
 
   const onSave = () => update.mutate({ id: draft.id, input: { subject, body } }, { onSuccess: () => toast.success("Saved"), onError: (e) => toast.error("Couldn't save", errorMessage(e)) });
@@ -262,9 +286,13 @@ function DraftForm({ draft }: { draft: Draft }) {
             <span className="font-medium">{draft.person?.name ?? "Founder"}</span>{" "}
             {draft.intendedTo && <span className="font-mono text-[13px] text-muted-foreground">&lt;{draft.intendedTo}&gt;</span>}
           </span>
-          <span title="Test mode: every email is delivered to your own inbox instead." className="shrink-0 rounded-full bg-peach-tag px-2 py-0.5 text-[11px] font-semibold text-peach-ink">
-            {draft.status === "sent" ? `went to ${draft.sentTo}` : "test: comes to you"}
-          </span>
+          {draft.status === "sent" ? (
+            <span className="shrink-0 rounded-full bg-peach-tag px-2 py-0.5 text-[11px] font-semibold text-peach-ink">went to {draft.sentTo}</span>
+          ) : live ? (
+            addressWords && <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${needsConfirm ? "bg-butter text-butter-ink" : "bg-success text-success-ink"}`}>{addressWords}</span>
+          ) : (
+            <span title="Test mode: every email is delivered to your own inbox instead." className="shrink-0 rounded-full bg-peach-tag px-2 py-0.5 text-[11px] font-semibold text-peach-ink">test: comes to you</span>
+          )}
         </div>
 
         {/* Subject */}
@@ -336,11 +364,11 @@ function DraftForm({ draft }: { draft: Draft }) {
               <div className="mr-1.5 flex shrink-0 items-stretch overflow-hidden rounded-full bg-cta text-primary-foreground shadow-sm" data-tour="send-test">
                 <button
                   type="button"
-                  onClick={() => void doSend()}
+                  onClick={() => startSend()}
                   disabled={busy || !gmailReady}
                   className="flex cursor-pointer items-center gap-2 py-2 pr-3.5 pl-4 text-sm font-semibold whitespace-nowrap transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {send.isPending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />} Send<span className="hidden sm:inline"> test</span>
+                  {send.isPending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />} Send{!live && <span className="hidden sm:inline"> test</span>}
                 </button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -385,9 +413,9 @@ function DraftForm({ draft }: { draft: Draft }) {
         )}
       </div>
 
-      {editable && status && !status.gmail.connected && !status.gmail.appSender && (
+      {editable && status && !status.gmail.connected && (live || !status.gmail.appSender) && (
         <p className="text-xs text-muted-foreground">
-          {status.gmail.simulated ? "Gmail isn't connected, so sends are simulated (logged, not delivered). " : "Gmail isn't connected, so sending is off. "}
+          {live ? "Real emails go out from your own Gmail, so sending is off until you connect it. " : status.gmail.simulated ? "Gmail isn't connected, so sends are simulated (logged, not delivered). " : "Gmail isn't connected, so sending is off. "}
           {status.gmail.configured && <Link to="/settings" className="text-primary hover:underline">Connect Gmail</Link>}
         </p>
       )}
@@ -398,12 +426,40 @@ function DraftForm({ draft }: { draft: Draft }) {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Schedule this send</DialogTitle>
-            <DialogDescription>Tuesday to Thursday mornings get the most replies. In test mode it still comes to you.</DialogDescription>
+            <DialogDescription>Tuesday to Thursday mornings get the most replies.{live ? "" : " In test mode it still comes to you."}</DialogDescription>
           </DialogHeader>
           <Input type="datetime-local" value={scheduleAt} min={localInput(new Date())} onChange={(e) => setScheduleAt(e.target.value)} />
           <DialogFooter>
             <Button variant="outline" onClick={() => setScheduleOpen(false)}>Cancel</Button>
-            <Button onClick={() => doSend(new Date(scheduleAt).toISOString())} disabled={send.isPending || new Date(scheduleAt) <= new Date()}>Schedule</Button>
+            <Button onClick={() => startSend(new Date(scheduleAt).toISOString())} disabled={send.isPending || new Date(scheduleAt) <= new Date()}>Schedule</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={confirmSend !== null} onOpenChange={(open) => !open && setConfirmSend(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{confirmSend?.scheduledAt ? "Schedule" : "Send"} this email to {draft.person?.name ?? "the founder"}?</DialogTitle>
+            <DialogDescription>
+              It goes to a real person from {status?.gmail.email ?? "your Gmail"}{confirmSend?.scheduledAt ? `, ${when(confirmSend.scheduledAt)}` : ""}. A sent email can't be taken back.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-wrap items-center gap-2 rounded-xl bg-muted px-3 py-2.5 text-sm">
+            <span className="text-muted-foreground">To</span>
+            <span className="font-mono text-[13px]">{draft.intendedTo ?? "no address on file"}</span>
+            {addressWords && <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${needsConfirm ? "bg-butter text-butter-ink" : "bg-success text-success-ink"}`}>{addressWords}</span>}
+          </div>
+          {needsConfirm && (
+            <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+              <input type="checkbox" checked={addressChecked} onChange={(e) => setAddressChecked(e.target.checked)} className="mt-0.5 size-4 accent-primary" />
+              <span>This address isn't verified. I've checked that it's right.</span>
+            </label>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirmSend(null)}>Cancel</Button>
+            <Button onClick={() => doSend(confirmSend?.scheduledAt)} disabled={send.isPending || !draft.intendedTo || (needsConfirm && !addressChecked)}>
+              {send.isPending ? <Loader2 className="animate-spin" /> : <Send />} {confirmSend?.scheduledAt ? "Schedule" : "Send email"}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

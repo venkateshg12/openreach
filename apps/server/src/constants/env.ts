@@ -90,6 +90,10 @@ export const TOKEN_ENCRYPTION_KEY = getEnv("TOKEN_ENCRYPTION_KEY", "");
 export const GMAIL_SENDER_REFRESH_TOKEN = getEnv("GMAIL_SENDER_REFRESH_TOKEN", "");
 export const GMAIL_SENDER_EMAIL = getEnv("GMAIL_SENDER_EMAIL", "");
 
+// Live mode only: the least time between two real emails from one user, so a batch doesn't go out in a burst.
+export const LIVE_SEND_GAP_SECONDS = getEnv("LIVE_SEND_GAP_SECONDS", "90");
+
 if (SEND_MODE !== "self_only" && !(SEND_MODE === "live" && ALLOW_LIVE_SEND === "yes-i-am-sure")) {
     throw new Error('SEND_MODE must be "self_only" (or "live" with ALLOW_LIVE_SEND=yes-i-am-sure)');
 }
+if (SEND_MODE === "live") console.warn("[send] LIVE MODE: emails go to real founders. Set SEND_MODE=self_only to stop.");

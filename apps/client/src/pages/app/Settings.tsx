@@ -155,7 +155,7 @@ export default function Settings() {
         {status && (
           <div className="flex flex-col gap-2 text-sm">
             <p>
-              <span className="rounded-full bg-peach-tag px-2.5 py-0.5 text-xs font-semibold text-peach-ink">{status.sendMode === "self_only" ? "Test mode" : status.sendMode}</span>
+              <span className="rounded-full bg-peach-tag px-2.5 py-0.5 text-xs font-semibold text-peach-ink">{status.sendMode === "self_only" ? "Test mode" : "Live"}</span>
               <span className="ml-2 text-muted-foreground">Every email goes to your own address, with a banner showing the founder it was meant for. The server enforces this; the app can't switch it off.</span>
             </p>
             <p className="text-xs text-muted-foreground">Daily cap: {status.dailySendCap} sends. New Gmail senders that go past ~50 cold emails a day start landing in spam.</p>

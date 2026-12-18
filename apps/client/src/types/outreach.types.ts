@@ -74,6 +74,8 @@ export interface Draft {
   checkReport: CheckReport;
   modelUsed: string;
   intendedTo: string | null;
+  /** On a single draft: how sure we are of intendedTo ("public", "valid", "catch_all", "unknown", …). */
+  intendedStatus?: string | null;
   sentTo: string | null;
   scheduledAt: string | null;
   sentAt: string | null;

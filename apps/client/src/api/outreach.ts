@@ -32,7 +32,7 @@ export const createDrafts = (input: CreateDraftsInput) => data<{ created: number
 export const updateDraft = (id: string, input: UpdateDraftInput) => data<Draft>(API.patch(`/drafts/${id}`, input));
 export const regenerateDraft = (id: string) => data<{ id: string; status: string }>(API.post(`/drafts/${id}/regenerate`));
 export const sendDraft = (id: string, input: SendDraftInput) =>
-  data<{ id: string; status: string; sentTo?: string; channel?: string; scheduledAt?: string }>(API.post(`/drafts/${id}/send`, input));
+  data<{ id: string; status: string; sentTo?: string; channel?: string; scheduledAt?: string; queued?: boolean }>(API.post(`/drafts/${id}/send`, input));
 export const unscheduleDraft = (id: string) => data<{ id: string }>(API.post(`/drafts/${id}/unschedule`));
 export const deleteDraft = (id: string) => API.delete(`/drafts/${id}`);
 export const createFollowUp = (founderId: string) => data<Draft>(API.post(`/people/${founderId}/follow-up`));

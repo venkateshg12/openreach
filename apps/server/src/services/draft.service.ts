@@ -84,7 +84,7 @@ export const buildFactPack = async (userId: string, founderId: string): Promise<
 /** The founder's best address, shown as "would go to". Never used as a real recipient in self_only. */
 const intendedAddress = async (founderId: string) => {
     const emails = await orm.FounderEmail.where({ founderId }).all();
-    const order = ["valid", "catch_all", "unknown", "unchecked", "no_mx", "invalid"];
+    const order = ["public", "valid", "catch_all", "unknown", "unchecked", "no_mx", "invalid"];
     return [...emails].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || b.confidence - a.confidence)[0]?.address ?? null;
 };
 
@@ -257,7 +257,9 @@ export const getDraft = async (userId: string, draftId: string) => {
     ]);
     appAssert(d, NOT_FOUND, "Draft not found");
     const person = d.founder ? { name: d.founder.name, role: d.founder.role, startup: d.founder.startup?.name ?? "" } : null;
-    return { ...draftView(d), person, attachments };
+    // How sure we are of the founder's address: live sends use it to decide whether to ask the user to confirm.
+    const email = d.intendedTo ? await orm.FounderEmail.where({ founderId: d.founderId, address: d.intendedTo }).select("status").first() : null;
+    return { ...draftView(d), intendedStatus: email?.status ?? null, person, attachments };
 };
 
 export const updateDraft = async (userId: string, draftId: string, input: unknown) => {
