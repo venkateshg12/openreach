@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AlertPopup } from "@/components/ui/alert-popup";
 import PageHeader from "@/components/app/PageHeader";
+import PointsInput from "@/components/app/PointsInput";
+import { cleanPoints } from "@/lib/points";
 import TagInput from "@/components/app/TagInput";
 import Pebble from "@/components/app/Pebble";
 import { useProfile } from "@/hooks/profile/useProfile";
@@ -55,8 +57,6 @@ function OpenLink({ url, label }: { url: string; label: string }) {
   );
 }
 
-// "Built REST APIs.\nFixed bugs." needs a box tall enough to show every point without scrolling.
-const rowsFor = (text: string | undefined) => Math.min(10, Math.max(3, (text ?? "").split("\n").length + 1));
 
 const EMPTY_PROJECT: Project = { name: "", description: "", tech: [], link: "" };
 
@@ -173,7 +173,9 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
     const parsed = profileSchema.safeParse({
       ...form,
       fullName: [name.first, name.last].map((n) => n.trim()).filter(Boolean).join(" "),
-      projects: form.projects.filter((p) => p.name.trim() || p.description?.trim() || p.link?.trim() || p.tech?.length).map((p) => ({ ...p, link: withScheme(p.link ?? "") })),
+      // Empty points (Enter pressed twice) aren't saved.
+      experience: form.experience.map((e) => ({ ...e, description: cleanPoints(e.description) })),
+      projects: form.projects.filter((p) => p.name.trim() || p.description?.trim() || p.link?.trim() || p.tech?.length).map((p) => ({ ...p, description: cleanPoints(p.description), link: withScheme(p.link ?? "") })),
       achievements: form.achievements.map((a) => a.trim()).filter(Boolean),
       certifications: form.certifications.map((c) => c.trim()).filter(Boolean),
       links: form.links.filter((l) => l.url.trim()).map((l) => ({ label: l.label.trim() || "Link", url: withScheme(l.url) })),
@@ -391,8 +393,8 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
                       <Input placeholder="Present" inputMode="numeric" maxLength={4} disabled={ex.endYear == null} value={ex.endYear ?? ""} onFocus={(e) => e.target.select()} onChange={(e) => edit({ endYear: toYear(e.target.value) ?? ex.endYear })} aria-label="To (year)" />
                     </div>
                     <label className="flex flex-col gap-1.5 sm:col-span-6">
-                      <span className="text-xs font-medium text-muted-foreground">What you did <span className="font-normal">(optional, one point per line)</span></span>
-                      <Textarea rows={rowsFor(ex.description)} maxLength={PROFILE_LIMITS.description} placeholder={"Built REST APIs in Node.js for an analytics platform.\nFixed frontend and backend bugs in a Scrum team."} value={ex.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
+                      <span className="text-xs font-medium text-muted-foreground">What you did <span className="font-normal">(optional)</span></span>
+                      <PointsInput aria-label="What you did" maxLength={PROFILE_LIMITS.description} placeholder={"Built REST APIs in Node.js for an analytics platform.\nFixed frontend and backend bugs in a Scrum team."} value={ex.description ?? ""} onChange={(v) => edit({ description: v })} />
                     </label>
                   </div>
                 </div>
@@ -431,8 +433,8 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
                       <TagInput value={pr.tech ?? []} onChange={(v) => edit({ tech: v })} placeholder="React, Express, PostgreSQL…" />
                     </div>
                     <label className="flex flex-col gap-1.5 sm:col-span-6">
-                      <span className="text-xs font-medium text-muted-foreground">What it does <span className="font-normal">(one point per line)</span></span>
-                      <Textarea rows={rowsFor(pr.description)} maxLength={PROFILE_LIMITS.description} placeholder={"A task app for small teams, with live updates.\n40 people use it at my college."} value={pr.description ?? ""} onChange={(e) => edit({ description: e.target.value })} />
+                      <span className="text-xs font-medium text-muted-foreground">What it does</span>
+                      <PointsInput aria-label="What it does" maxLength={PROFILE_LIMITS.description} placeholder={"A task app for small teams, with live updates.\n40 people use it at my college."} value={pr.description ?? ""} onChange={(v) => edit({ description: v })} />
                     </label>
                   </div>
                 </div>
