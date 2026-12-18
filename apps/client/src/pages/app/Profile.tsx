@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LINK_PLATFORMS, PROFILE_LIMITS, SECTORS, profileSchema, type Education, type Experience, type ProfileInput, type Project } from "@repo/types";
-import { ExternalLink, FileUp, Loader2, PenLine, Plus, Sparkles, Trash2 } from "lucide-react";
+import { CheckCircle2, ExternalLink, FileUp, Loader2, PenLine, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertPopup } from "@/components/ui/alert-popup";
 import PageHeader from "@/components/app/PageHeader";
 import PointsInput from "@/components/app/PointsInput";
+import ProfileNav from "@/components/app/ProfileNav";
 import { cleanPoints } from "@/lib/points";
 import TagInput from "@/components/app/TagInput";
 import Pebble from "@/components/app/Pebble";
@@ -60,9 +61,9 @@ function OpenLink({ url, label }: { url: string; label: string }) {
 
 const EMPTY_PROJECT: Project = { name: "", description: "", tech: [], link: "" };
 
-function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+function Section({ id, title, hint, children }: { id?: string; title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[20px] border bg-card p-6 shadow-card">
+    <section id={id} className="scroll-mt-8 rounded-[20px] border border-border/70 bg-card p-6 shadow-card">
       <h3 className="text-lg font-bold tracking-tight">{title}</h3>
       {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
       <div className="mt-5 flex flex-col gap-4">{children}</div>
@@ -109,6 +110,10 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   // Set when no AI model read the CV, or when text in it was ignored: a popup, not a toast, so the
   // user can't miss that the fields need checking.
   const [notice, setNotice] = useState<{ title: string; lines: string[]; removed: string[]; footer: string } | null>(null);
+
+  // What the form held when the page opened, so the save bar can say whether anything changed.
+  const [baseline] = useState(() => JSON.stringify([form, name]));
+  const dirty = !saved || JSON.stringify([form, name]) !== baseline;
 
   const set = <K extends keyof ProfileInput>(k: K, v: ProfileInput[K]) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -197,7 +202,8 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
   };
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl xl:max-w-[63rem]">
+      <div className="xl:max-w-3xl">
       <PageHeader
         title={saved ? "My background" : "Let's start with you"}
         tag={<span className="rounded-full bg-butter-tag px-2.5 py-1 text-[12px] font-semibold text-butter-ink">Your facts</span>}
@@ -244,10 +250,12 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
           </div>
         </div>
       </section>
+      </div>
 
       {editing && (
-        <div ref={formRef} className="flex scroll-mt-6 flex-col gap-5">
-          <Section title="About you">
+        <div className="xl:grid xl:grid-cols-[minmax(0,48rem)_12rem] xl:gap-10">
+        <div ref={formRef} className="flex min-w-0 scroll-mt-6 flex-col gap-5">
+          <Section id="about" title="About you">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="First name"><Input value={name.first} onChange={(e) => setName((n) => ({ ...n, first: e.target.value }))} placeholder="Asha" autoComplete="given-name" /></Field>
               <Field label="Last name"><Input value={name.last} onChange={(e) => setName((n) => ({ ...n, last: e.target.value }))} placeholder="Rao" autoComplete="family-name" /></Field>
@@ -308,11 +316,11 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             </div>
           </Section>
 
-          <Section title="Education" hint="The college name is the strongest signal we match on, so use its full name.">
+          <Section id="education" title="Education" hint="The college name is the strongest signal we match on, so use its full name.">
             {form.education.map((ed, i) => {
               const edit = (patch: Partial<Education>) => set("education", form.education.map((x, j) => (j === i ? { ...x, ...patch } : x)));
               return (
-                <div key={i} className="rounded-2xl border bg-background p-4 sm:p-5">
+                <div key={i} className="rounded-2xl bg-background/80 p-4 ring-1 ring-border/60 transition-shadow duration-200 hover:ring-input animate-in fade-in slide-in-from-top-1 animation-duration-300 sm:p-5">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <p className="truncate text-sm font-semibold">{ed.institution || `Education ${i + 1}`}</p>
                     <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive" onClick={() => set("education", form.education.filter((_, j) => j !== i))} aria-label={`Remove ${ed.institution || "this education"}`}>
@@ -353,11 +361,11 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             </Button>
           </Section>
 
-          <Section title="Experience" hint="Internships count. A shared past employer is the second-strongest signal.">
+          <Section id="experience" title="Experience" hint="Internships count. A shared past employer is the second-strongest signal.">
             {form.experience.map((ex, i) => {
               const edit = (patch: Partial<Experience>) => set("experience", form.experience.map((x, j) => (j === i ? { ...x, ...patch } : x)));
               return (
-                <div key={i} className="rounded-2xl border bg-background p-4 sm:p-5">
+                <div key={i} className="rounded-2xl bg-background/80 p-4 ring-1 ring-border/60 transition-shadow duration-200 hover:ring-input animate-in fade-in slide-in-from-top-1 animation-duration-300 sm:p-5">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <p className="truncate text-sm font-semibold">{[ex.title, ex.company].filter(Boolean).join(" · ") || `Experience ${i + 1}`}</p>
                     <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive" onClick={() => set("experience", form.experience.filter((_, j) => j !== i))} aria-label={`Remove ${ex.company || "this experience"}`}>
@@ -405,11 +413,11 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             </Button>
           </Section>
 
-          <Section title="Projects" hint="Things you built. Each email mentions the one closest to the company, with its link.">
+          <Section id="projects" title="Projects" hint="Things you built. Each email mentions the one closest to the company, with its link.">
             {form.projects.map((pr, i) => {
               const edit = (patch: Partial<Project>) => set("projects", form.projects.map((x, j) => (j === i ? { ...x, ...patch } : x)));
               return (
-                <div key={i} className="rounded-2xl border bg-background p-4 sm:p-5">
+                <div key={i} className="rounded-2xl bg-background/80 p-4 ring-1 ring-border/60 transition-shadow duration-200 hover:ring-input animate-in fade-in slide-in-from-top-1 animation-duration-300 sm:p-5">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <p className="truncate text-sm font-semibold">{pr.name || `Project ${i + 1}`}</p>
                     <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive" onClick={() => set("projects", form.projects.filter((_, j) => j !== i))} aria-label={`Remove ${pr.name || "this project"}`}>
@@ -445,11 +453,12 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             </Button>
           </Section>
 
-          <Section title="Skills and interests">
+          <Section id="skills" title="Skills and interests">
             <Field label="Skills and tools"><TagInput value={form.skills} onChange={(v) => set("skills", v)} placeholder="TypeScript, Postgres, PyTorch…" /></Field>
             <Field label="Topics you care about"><TagInput value={form.interests} onChange={(v) => set("interests", v)} placeholder="developer tools, payments, LLM evaluation…" /></Field>
           </Section>
 
+          <div id="achievements" className="scroll-mt-8">
           {form.achievements.length > 0 || showAchievements ? (
             <Section title="Achievements" hint="Awards, rankings, hackathon wins. One per line.">
               {form.achievements.map((a, i) => (
@@ -465,11 +474,13 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
               </Button>
             </Section>
           ) : (
-            <button type="button" onClick={() => { setShowAchievements(true); set("achievements", [""]); }} className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-dashed p-4 text-sm text-muted-foreground hover:border-primary hover:text-foreground">
+            <button type="button" onClick={() => { setShowAchievements(true); set("achievements", [""]); }} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-dashed p-4 text-sm text-muted-foreground transition-colors duration-150 hover:border-primary/60 hover:bg-card hover:text-foreground">
               <Plus className="size-4" /> Add achievements (optional)
             </button>
           )}
+          </div>
 
+          <div id="certifications" className="scroll-mt-8">
           {form.certifications.length > 0 || showCertifications ? (
             <Section title="Certifications" hint="Optional. Just the name of each certificate.">
               {form.certifications.map((c, i) => (
@@ -485,12 +496,13 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
               </Button>
             </Section>
           ) : (
-            <button type="button" onClick={() => { setShowCertifications(true); set("certifications", [""]); }} className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-dashed p-4 text-sm text-muted-foreground hover:border-primary hover:text-foreground">
+            <button type="button" onClick={() => { setShowCertifications(true); set("certifications", [""]); }} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-dashed p-4 text-sm text-muted-foreground transition-colors duration-150 hover:border-primary/60 hover:bg-card hover:text-foreground">
               <Plus className="size-4" /> Add certifications (optional)
             </button>
           )}
+          </div>
 
-          <Section title="A few questions" hint="These shape who we rank first and what the email asks for.">
+          <Section id="questions" title="A few questions" hint="These shape who we rank first and what the email asks for.">
             <Field label="What role are you looking for?"><TagInput value={form.targetRoles} onChange={(v) => set("targetRoles", v)} suggestions={ROLE_SUGGESTIONS} /></Field>
             <Field label="Which sectors excite you?"><TagInput value={form.preferredSectors} onChange={(v) => set("preferredSectors", v)} suggestions={SECTORS} /></Field>
             <Field label="Where would you work?"><TagInput value={form.preferredCities} onChange={(v) => set("preferredCities", v)} suggestions={CITY_SUGGESTIONS} /></Field>
@@ -508,11 +520,32 @@ function ProfileForm({ saved }: { saved: ProfileType | null }) {
             </Field>
           </Section>
 
-          <div className="sticky bottom-4 flex justify-end">
-            <Button size="lg" onClick={onSave} disabled={save.isPending} className="shadow-pop">
-              {save.isPending ? <Loader2 className="animate-spin" /> : <Sparkles />} {saved ? "Save and re-rank" : "Find my people"}
+          {/* The save bar follows the page and says whether there's anything to save. */}
+          <div className="sticky bottom-4 z-10 flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card/90 py-2.5 pr-2.5 pl-4 shadow-pop backdrop-blur-md">
+            <p className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
+              {dirty ? (
+                <><span className="size-2 shrink-0 rounded-full bg-butter-tag ring-4 ring-butter/60" /> <span className="truncate">{saved ? "Unsaved changes" : "Not saved yet"}</span></>
+              ) : (
+                <><CheckCircle2 className="size-4 shrink-0 text-success-ink" /> <span className="truncate sm:hidden">Saved</span><span className="hidden truncate sm:inline">All changes saved</span></>
+              )}
+            </p>
+            <Button size="lg" onClick={onSave} disabled={save.isPending} className="shadow-sm">
+              {save.isPending ? <Loader2 className="animate-spin" /> : <Sparkles />} {saved ? <><span className="sm:hidden">Save</span><span className="hidden sm:inline">Save and re-rank</span></> : "Find my people"}
             </Button>
           </div>
+        </div>
+        <ProfileNav
+          sections={[
+            { id: "about", label: "About you", done: Boolean(name.first.trim() && form.email.trim()) },
+            { id: "education", label: "Education", done: form.education.length > 0 },
+            { id: "experience", label: "Experience", done: form.experience.length > 0 },
+            { id: "projects", label: "Projects", done: form.projects.length > 0 },
+            { id: "skills", label: "Skills and interests", done: form.skills.length > 0 },
+            { id: "achievements", label: "Achievements", done: form.achievements.some((a) => a.trim()), optional: true },
+            { id: "certifications", label: "Certifications", done: form.certifications.some((c) => c.trim()), optional: true },
+            { id: "questions", label: "A few questions", done: form.targetRoles.length > 0 },
+          ]}
+        />
         </div>
       )}
     </div>

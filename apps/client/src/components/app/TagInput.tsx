@@ -12,7 +12,7 @@ export default function TagInput({ value, onChange, placeholder, suggestions = [
   const unused = suggestions.filter((s) => !value.some((v) => v.toLowerCase() === s.toLowerCase()));
   return (
     <div>
-      <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-xl border border-input bg-card px-2.5 py-2 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20">
+      <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-2 shadow-[0_1px_2px_rgb(29_36_51/0.04)] transition-[border-color,box-shadow] duration-150 hover:border-input focus-within:border-ring focus-within:ring-4 focus-within:ring-ring/15">
         {value.map((v) => (
           <span key={v} className="inline-flex items-center gap-1 rounded-full bg-lavender px-2.5 py-1 text-xs font-medium text-lavender-ink">
             {v}

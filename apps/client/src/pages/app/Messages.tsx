@@ -322,7 +322,7 @@ function DraftForm({ draft }: { draft: Draft }) {
           rows={14}
           aria-label="Message"
           placeholder="Write your message"
-          className="min-h-[18rem] w-full resize-y bg-transparent px-4 py-3 text-[14.5px] leading-relaxed outline-none placeholder:text-muted-foreground disabled:opacity-80"
+          className="min-h-[18rem] w-full resize-none bg-transparent px-4 py-3 text-[14.5px] leading-relaxed outline-none placeholder:text-muted-foreground disabled:opacity-80"
         />
 
         {/* Attachments */}
