@@ -44,7 +44,7 @@ function ProductMock() {
                 <p className="text-lg font-bold tracking-tight">People</p>
                 <p className="text-[11px] text-muted-foreground">257 founders, ranked by what you share</p>
               </div>
-              <span className="bg-cta inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white"><Sparkles className="size-3" /> Draft top 10</span>
+              <span className="bg-cta inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white"><Sparkles className="size-3" /> Draft for selected</span>
             </div>
             <div className="mt-3 overflow-hidden rounded-2xl border bg-card shadow-card">
               {rows.map((r, i) => (

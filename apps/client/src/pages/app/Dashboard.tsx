@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Clock, Loader2, Mail, PenLine, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Mail, PenLine, Send, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import ActivityHeatmap from "@/components/app/ActivityHeatmap";
@@ -8,7 +8,7 @@ import Pebble from "@/components/app/Pebble";
 import { Initials } from "@/components/app/PersonBits";
 import { startTour } from "@/components/app/tour";
 import { useDashboard } from "@/hooks/pipeline/usePipeline";
-import { useCreateDrafts, useCreateFollowUp } from "@/hooks/drafts/useDraftMutations";
+import { useCreateFollowUp } from "@/hooks/drafts/useDraftMutations";
 import { errorMessage, toast } from "@/store/toast.store";
 
 const FUNNEL = [
@@ -21,7 +21,6 @@ const FUNNEL = [
 export default function Dashboard() {
   const navigate = useNavigate();
   const { data, isLoading } = useDashboard();
-  const createDrafts = useCreateDrafts();
   const followUp = useCreateFollowUp();
 
   useEffect(() => {
@@ -48,18 +47,6 @@ export default function Dashboard() {
   }
 
   const max = Math.max(1, ...FUNNEL.map(([k]) => data.funnel[k] ?? 0));
-  const draftTop = () =>
-    createDrafts.mutate(
-      { top: 10 },
-      {
-        onSuccess: (r) => {
-          toast.success(r.created ? `Writing ${r.created} drafts` : "Nothing new to draft", r.created ? "They'll appear in Messages in a few seconds." : "Your top people already have drafts or were contacted.");
-          if (r.created) navigate("/messages");
-        },
-        onError: (e) => toast.error("Couldn't start drafts", errorMessage(e)),
-      },
-    );
-
   const first = data.name ? data.name.split(" ")[0] : "";
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-12">
@@ -69,15 +56,13 @@ export default function Dashboard() {
           <p className="mt-2 text-[15px] text-muted-foreground">
             {data.readyToSend.count > 0
               ? `${data.readyToSend.count} draft${data.readyToSend.count > 1 ? "s are" : " is"} ready for your review.`
-              : `${data.ranked} founders are ranked for you. Start with the ten you have most in common with.`}
+              : `${data.ranked} founders are ranked for you. Pick the people you want to write to.`}
           </p>
         </div>
         {data.readyToSend.count > 0 ? (
           <Button size="lg" asChild><Link to="/messages"><Mail /> Review drafts</Link></Button>
         ) : (
-          <Button size="lg" onClick={draftTop} disabled={createDrafts.isPending}>
-            {createDrafts.isPending ? <Loader2 className="animate-spin" /> : <Sparkles />} Draft today's top 10
-          </Button>
+          <Button size="lg" asChild><Link to="/people"><Users /> Find people</Link></Button>
         )}
       </div>
 

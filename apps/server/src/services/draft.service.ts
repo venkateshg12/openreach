@@ -92,7 +92,7 @@ const intendedAddress = async (founderId: string) => {
 
 const OPEN_STATUSES = ["generating", "draft", "scheduled", "sending"];
 
-/** Queues drafts for explicit people, or for the next `top` ranked people with no draft or card yet. */
+/** Queues drafts for the people the user picked, skipping anyone with an open or sent first email. */
 export const createDrafts = async (userId: string, input: unknown) => {
     const body = createDraftsSchema.parse(input);
     const profile = await orm.Profile.where({ userId }).select("id").first();
@@ -100,18 +100,10 @@ export const createDrafts = async (userId: string, input: unknown) => {
 
     const existing = await orm.Draft.where({ userId }).select("founderId", "status", "kind").all();
     const busy = new Set(existing.filter((d) => d.kind === "initial" && (OPEN_STATUSES.includes(d.status) || d.status === "sent")).map((d) => d.founderId));
-    const cards = new Set((await orm.PipelineCard.where({ userId }).select("founderId").all()).map((c) => c.founderId));
-
-    let founderIds: string[];
-    if (body.founderIds?.length) {
-        founderIds = [...new Set(body.founderIds)].filter((id) => !busy.has(id));
-    } else {
-        const ranked = await orm.Match.where({ userId }).select("founderId").orderBy((m) => m.rank.asc()).all();
-        founderIds = ranked.map((m) => m.founderId).filter((id) => !busy.has(id) && !cards.has(id)).slice(0, body.top);
-    }
+    const founderIds = [...new Set(body.founderIds)].filter((id) => !busy.has(id));
 
     // All drafts are prepared at once (each is a few round trips to the database), then written by
-    // the background worker. Before, ten drafts took ten times as long before the button responded.
+    // the background worker, so the button responds quickly even for several people.
     const created = await Promise.all(
         founderIds.map(async (founderId) => {
             const [pack, intendedTo] = await Promise.all([buildFactPack(userId, founderId), intendedAddress(founderId)]);
@@ -128,7 +120,7 @@ export const createDrafts = async (userId: string, input: unknown) => {
             return draft.id;
         }),
     );
-    return { created: created.length, skipped: (body.founderIds?.length ?? body.top ?? 0) - created.length, draftIds: created };
+    return { created: created.length, skipped: body.founderIds.length - created.length, draftIds: created };
 };
 
 export const createFollowUp = async (userId: string, founderId: string) => {

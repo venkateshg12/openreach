@@ -133,7 +133,7 @@ sequenceDiagram
     participant L as LLM chain
     participant G as Gmail API
 
-    U->>C: Draft today's top 10
+    U->>C: Pick people, Draft for selected
     C->>A: POST /drafts
     A->>A: Create drafts (status: generating)
     A->>Q: Enqueue draft jobs

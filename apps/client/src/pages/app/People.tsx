@@ -67,7 +67,7 @@ export default function People() {
   const toggle = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const filtered = Boolean(query.q || query.sector || query.stage || query.city || query.connection || query.role);
 
-  const draft = (input: { founderIds?: string[]; top?: number }) =>
+  const draft = (input: { founderIds: string[] }) =>
     createDrafts.mutate(input, {
       onSuccess: (r) => {
         setSelected(new Set());
@@ -155,11 +155,6 @@ export default function People() {
         title="People"
         tag={<span className="rounded-full bg-lavender-tag px-2.5 py-1 text-[12px] font-semibold text-lavender-ink">Ranked for you</span>}
         description={meta ? `${meta.poolSize} founders of Indian startups, ranked by what you share with them. Click anyone to see the evidence.` : undefined}
-        actions={
-          <Button onClick={() => draft({ top: 10 })} disabled={createDrafts.isPending} data-tour="draft-top">
-            {createDrafts.isPending ? <Loader2 className="animate-spin" /> : <Sparkles />} Draft top 10
-          </Button>
-        }
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-2">

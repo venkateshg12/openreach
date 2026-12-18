@@ -37,10 +37,9 @@ export const peopleQuerySchema = z.object({
 export type PeopleQuery = z.infer<typeof peopleQuerySchema>;
 
 export const createDraftsSchema = z.object({
-    // explicit founders, or the next `top` best-ranked people not contacted or drafted yet
-    founderIds: z.array(z.string().uuid()).max(25).optional(),
-    top: z.number().int().min(1).max(25).optional(),
-}).refine((v) => (v.founderIds?.length ?? 0) > 0 || v.top, { message: "founderIds or top is required" });
+    // the people the user picked; drafting is never automatic
+    founderIds: z.array(z.string().uuid()).min(1).max(25),
+});
 export type CreateDraftsInput = z.infer<typeof createDraftsSchema>;
 
 export const updateDraftSchema = z.object({
